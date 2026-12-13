@@ -74,7 +74,15 @@ class ProviderError(RuntimeError):
 
 
 class StructuredOutputError(ProviderError):
-    """The model returned text that does not parse as the requested JSON."""
+    """The model returned text that does not parse as the requested JSON.
+
+    ``response`` carries the raw completion when one was received: the call
+    was still billed, so callers must account for its usage.
+    """
+
+    def __init__(self, message: str, *, response: CompletionResponse | None = None) -> None:
+        super().__init__(message)
+        self.response = response
 
 
 class LLMProvider(abc.ABC):
@@ -90,10 +98,14 @@ class LLMProvider(abc.ABC):
         start = time.perf_counter()
         response = await self._complete(request)
         latency = (time.perf_counter() - start) * 1000.0
+        response = response.model_copy(update={"latency_ms": latency})
         parsed = response.parsed
         if request.response_schema is not None and parsed is None and not response.refused:
-            parsed = parse_json_payload(response.text)
-        return response.model_copy(update={"latency_ms": latency, "parsed": parsed})
+            try:
+                parsed = parse_json_payload(response.text)
+            except StructuredOutputError as exc:
+                raise StructuredOutputError(str(exc), response=response) from exc
+        return response.model_copy(update={"parsed": parsed})
 
     async def aclose(self) -> None:  # noqa: B027 - optional hook
         """Release network resources."""

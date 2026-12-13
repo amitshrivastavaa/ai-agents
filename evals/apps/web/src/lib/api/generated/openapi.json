@@ -39,6 +39,592 @@
         "title": "AgentIdentity",
         "type": "object"
       },
+      "AllocationMethod": {
+        "enum": ["proportional", "equal", "neyman"],
+        "title": "AllocationMethod",
+        "type": "string"
+      },
+      "AuditCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "passed", "detail"],
+        "title": "AuditCheck",
+        "type": "object"
+      },
+      "AuditReport": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/AuditCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["dataset", "version", "passed", "checks"],
+        "title": "AuditReport",
+        "type": "object"
+      },
+      "Baseline": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_spec": {
+            "title": "Agent Spec",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/CaseOutcome"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "run": {
+            "$ref": "#/components/schemas/EvalRun"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "dataset",
+          "version",
+          "fingerprint",
+          "split",
+          "agent_spec",
+          "seed",
+          "created_at",
+          "git_sha",
+          "run",
+          "outcomes"
+        ],
+        "title": "Baseline",
+        "type": "object"
+      },
+      "BaselineDiff": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "bootstrap_p": {
+            "title": "Bootstrap P",
+            "type": "number"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "delta_lower": {
+            "title": "Delta Lower",
+            "type": "number"
+          },
+          "delta_upper": {
+            "title": "Delta Upper",
+            "type": "number"
+          },
+          "fixes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fixes",
+            "type": "array"
+          },
+          "mcnemar_p": {
+            "title": "Mcnemar P",
+            "type": "number"
+          },
+          "n_paired": {
+            "title": "N Paired",
+            "type": "integer"
+          },
+          "only_in_a": {
+            "title": "Only In A",
+            "type": "integer"
+          },
+          "only_in_b": {
+            "title": "Only In B",
+            "type": "integer"
+          },
+          "pass_rate_a": {
+            "title": "Pass Rate A",
+            "type": "number"
+          },
+          "pass_rate_b": {
+            "title": "Pass Rate B",
+            "type": "number"
+          },
+          "regressions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Regressions",
+            "type": "array"
+          },
+          "same_dataset": {
+            "title": "Same Dataset",
+            "type": "boolean"
+          },
+          "strata": {
+            "items": {
+              "$ref": "#/components/schemas/StratumDelta"
+            },
+            "title": "Strata",
+            "type": "array"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "n_paired",
+          "pass_rate_a",
+          "pass_rate_b",
+          "delta",
+          "delta_lower",
+          "delta_upper",
+          "bootstrap_p",
+          "mcnemar_p",
+          "regressions",
+          "fixes",
+          "only_in_a",
+          "only_in_b",
+          "strata",
+          "same_dataset"
+        ],
+        "title": "BaselineDiff",
+        "type": "object"
+      },
+      "BaselineSummary": {
+        "properties": {
+          "agent_spec": {
+            "title": "Agent Spec",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "run": {
+            "$ref": "#/components/schemas/EvalRun"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "dataset",
+          "version",
+          "fingerprint",
+          "split",
+          "agent_spec",
+          "seed",
+          "created_at",
+          "git_sha",
+          "run"
+        ],
+        "title": "BaselineSummary",
+        "type": "object"
+      },
+      "BuildConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation": {
+            "$ref": "#/components/schemas/AllocationMethod",
+            "default": "equal"
+          },
+          "build_date": {
+            "default": "2026-12-01T00:00:00Z",
+            "description": "Stamped into provenance; fixed so rebuilds are byte-identical.",
+            "format": "date-time",
+            "title": "Build Date",
+            "type": "string"
+          },
+          "categories": {
+            "default": ["compliance", "dosage", "ndc", "po_extraction", "spend"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "description": {
+            "default": "Graded pharma-procurement tasks: compliance decisions, dosage arithmetic, NDC normalisation, purchase-order extraction and spend analytics.",
+            "title": "Description",
+            "type": "string"
+          },
+          "difficulties": {
+            "default": ["easy", "medium", "hard"],
+            "items": {
+              "$ref": "#/components/schemas/Difficulty"
+            },
+            "title": "Difficulties",
+            "type": "array"
+          },
+          "max_reference_overlap": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Max Reference Overlap",
+            "type": "integer"
+          },
+          "min_holdout": {
+            "default": 100,
+            "minimum": 0.0,
+            "title": "Min Holdout",
+            "type": "integer"
+          },
+          "min_per_stratum": {
+            "default": 30,
+            "minimum": 0.0,
+            "title": "Min Per Stratum",
+            "type": "integer"
+          },
+          "name": {
+            "default": "procurement-golden",
+            "pattern": "^[a-z0-9][a-z0-9_\\-]{1,63}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "near_dup_max_df": {
+            "default": 0.05,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Near Dup Max Df",
+            "type": "number"
+          },
+          "near_dup_threshold": {
+            "default": 0.8,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Near Dup Threshold",
+            "type": "number"
+          },
+          "oversample": {
+            "default": 1.6,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Oversample",
+            "type": "number"
+          },
+          "pilot_pass_rates": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pilot Pass Rates"
+          },
+          "reference_globs": {
+            "default": ["agents/**/*.py", "agents/**/*.md"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Reference Globs",
+            "type": "array"
+          },
+          "reference_ngram": {
+            "default": 13,
+            "minimum": 5.0,
+            "title": "Reference Ngram",
+            "type": "integer"
+          },
+          "same_answer_dup_threshold": {
+            "default": 0.6,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Same Answer Dup Threshold",
+            "type": "number"
+          },
+          "seed": {
+            "default": 20260101,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "shingle_size": {
+            "default": 5,
+            "minimum": 1.0,
+            "title": "Shingle Size",
+            "type": "integer"
+          },
+          "size": {
+            "default": 500,
+            "minimum": 1.0,
+            "title": "Size",
+            "type": "integer"
+          },
+          "splits": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Split"
+            },
+            "title": "Splits",
+            "type": "object"
+          },
+          "version": {
+            "default": "1.0.0",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "BuildConfig",
+        "type": "object"
+      },
+      "CaseOut": {
+        "properties": {
+          "context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "redacted": {
+            "title": "Redacted",
+            "type": "boolean"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "strata": {
+            "$ref": "#/components/schemas/Strata"
+          }
+        },
+        "required": [
+          "id",
+          "strata",
+          "split",
+          "redacted",
+          "input",
+          "context",
+          "expected",
+          "provenance"
+        ],
+        "title": "CaseOut",
+        "type": "object"
+      },
+      "CaseOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": ["case_id", "stratum", "verdict", "score"],
+        "title": "CaseOutcome",
+        "type": "object"
+      },
+      "CasePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "items"],
+        "title": "CasePage",
+        "type": "object"
+      },
       "CaseResultOut": {
         "properties": {
           "grade": {
@@ -57,6 +643,293 @@
         },
         "required": ["grade", "trajectory"],
         "title": "CaseResultOut",
+        "type": "object"
+      },
+      "ContaminationReport": {
+        "additionalProperties": false,
+        "properties": {
+          "canary": {
+            "title": "Canary",
+            "type": "string"
+          },
+          "canary_probes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Canary Probes",
+            "type": "array"
+          },
+          "candidates": {
+            "title": "Candidates",
+            "type": "integer"
+          },
+          "exact_duplicates": {
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroup"
+            },
+            "title": "Exact Duplicates",
+            "type": "array"
+          },
+          "near_duplicates": {
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroup"
+            },
+            "title": "Near Duplicates",
+            "type": "array"
+          },
+          "reference_hits": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceHit"
+            },
+            "title": "Reference Hits",
+            "type": "array"
+          },
+          "reference_ngrams": {
+            "default": 0,
+            "title": "Reference Ngrams",
+            "type": "integer"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceSource"
+            },
+            "title": "References",
+            "type": "array"
+          }
+        },
+        "required": ["candidates", "canary"],
+        "title": "ContaminationReport",
+        "type": "object"
+      },
+      "Counts": {
+        "additionalProperties": false,
+        "properties": {
+          "by_answer_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Answer Type",
+            "type": "object"
+          },
+          "by_split": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Split",
+            "type": "object"
+          },
+          "by_split_stratum": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "By Split Stratum",
+            "type": "object"
+          },
+          "by_stratum": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Stratum",
+            "type": "object"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "by_stratum", "by_split", "by_answer_type", "by_split_stratum"],
+        "title": "Counts",
+        "type": "object"
+      },
+      "DatasetManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Allocation",
+            "type": "object"
+          },
+          "cases_sha256": {
+            "title": "Cases Sha256",
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/BuildConfig"
+          },
+          "config_hash": {
+            "title": "Config Hash",
+            "type": "string"
+          },
+          "contamination": {
+            "$ref": "#/components/schemas/ContaminationReport"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "generator_version": {
+            "title": "Generator Version",
+            "type": "string"
+          },
+          "lineage": {
+            "items": {
+              "$ref": "#/components/schemas/LineageEntry"
+            },
+            "title": "Lineage",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pii": {
+            "$ref": "#/components/schemas/PIIReport"
+          },
+          "signature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "description",
+          "created_at",
+          "generator_version",
+          "config",
+          "config_hash",
+          "fingerprint",
+          "cases_sha256",
+          "counts",
+          "allocation",
+          "pii",
+          "contamination"
+        ],
+        "title": "DatasetManifest",
+        "type": "object"
+      },
+      "DatasetSummary": {
+        "properties": {
+          "by_split": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Split",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "lineage": {
+            "title": "Lineage",
+            "type": "integer"
+          },
+          "n_strata": {
+            "title": "N Strata",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "packaged": {
+            "title": "Packaged",
+            "type": "boolean"
+          },
+          "signed": {
+            "title": "Signed",
+            "type": "boolean"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "description",
+          "packaged",
+          "created_at",
+          "fingerprint",
+          "total",
+          "by_split",
+          "n_strata",
+          "signed",
+          "lineage"
+        ],
+        "title": "DatasetSummary",
+        "type": "object"
+      },
+      "Difficulty": {
+        "enum": ["easy", "medium", "hard", "adversarial"],
+        "title": "Difficulty",
+        "type": "string"
+      },
+      "DuplicateGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "dropped": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dropped",
+            "type": "array"
+          },
+          "kept": {
+            "title": "Kept",
+            "type": "string"
+          },
+          "similarity": {
+            "title": "Similarity",
+            "type": "number"
+          }
+        },
+        "required": ["kept", "dropped", "similarity"],
+        "title": "DuplicateGroup",
         "type": "object"
       },
       "ErrorStep": {
@@ -410,6 +1283,57 @@
         "title": "Health",
         "type": "object"
       },
+      "LineageEntry": {
+        "additionalProperties": false,
+        "description": "A change applied on top of the generated build (e.g. an ingest of external cases).",
+        "properties": {
+          "added": {
+            "title": "Added",
+            "type": "integer"
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "parent_fingerprint": {
+            "title": "Parent Fingerprint",
+            "type": "string"
+          },
+          "parent_version": {
+            "title": "Parent Version",
+            "type": "string"
+          },
+          "rejected": {
+            "title": "Rejected",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "source_sha256": {
+            "title": "Source Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "parent_version",
+          "parent_fingerprint",
+          "source",
+          "source_sha256",
+          "added",
+          "rejected",
+          "at"
+        ],
+        "title": "LineageEntry",
+        "type": "object"
+      },
       "MessageStep": {
         "additionalProperties": false,
         "properties": {
@@ -493,6 +1417,37 @@
         "title": "MetricScore",
         "type": "object"
       },
+      "PIIReport": {
+        "additionalProperties": false,
+        "properties": {
+          "cases_with_pii": {
+            "title": "Cases With Pii",
+            "type": "integer"
+          },
+          "detected": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Detected",
+            "type": "object"
+          },
+          "method": {
+            "default": "typed placeholders; keyed HMAC-SHA256 identity within a case, no originals kept",
+            "title": "Method",
+            "type": "string"
+          },
+          "residual": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Residual",
+            "type": "object"
+          }
+        },
+        "required": ["detected", "cases_with_pii", "residual"],
+        "title": "PIIReport",
+        "type": "object"
+      },
       "ProjectInfo": {
         "properties": {
           "build": {
@@ -540,6 +1495,46 @@
         "enum": ["planned", "in_progress", "ready"],
         "title": "ProjectStatus",
         "type": "string"
+      },
+      "ReferenceHit": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "title": "Candidate",
+            "type": "string"
+          },
+          "overlapping_ngrams": {
+            "title": "Overlapping Ngrams",
+            "type": "integer"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "total_ngrams": {
+            "title": "Total Ngrams",
+            "type": "integer"
+          }
+        },
+        "required": ["candidate", "stratum", "overlapping_ngrams", "total_ngrams"],
+        "title": "ReferenceHit",
+        "type": "object"
+      },
+      "ReferenceSource": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": ["path", "sha256"],
+        "title": "ReferenceSource",
+        "type": "object"
       },
       "RunStatus": {
         "enum": ["pending", "running", "succeeded", "failed", "cancelled"],
@@ -598,6 +1593,11 @@
       "Severity": {
         "enum": ["info", "minor", "major", "critical"],
         "title": "Severity",
+        "type": "string"
+      },
+      "Split": {
+        "enum": ["train", "dev", "test", "holdout"],
+        "title": "Split",
         "type": "string"
       },
       "StateMutationStep": {
@@ -664,6 +1664,59 @@
         },
         "required": ["index", "resource", "operation"],
         "title": "StateMutationStep",
+        "type": "object"
+      },
+      "Strata": {
+        "additionalProperties": false,
+        "description": "Dimensions used for stratified sampling and per-slice reporting.",
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/Difficulty",
+            "default": "medium"
+          },
+          "tags": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": ["category"],
+        "title": "Strata",
+        "type": "object"
+      },
+      "StratumDelta": {
+        "additionalProperties": false,
+        "properties": {
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "pass_rate_a": {
+            "title": "Pass Rate A",
+            "type": "number"
+          },
+          "pass_rate_b": {
+            "title": "Pass Rate B",
+            "type": "number"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": ["stratum", "n", "pass_rate_a", "pass_rate_b", "delta"],
+        "title": "StratumDelta",
         "type": "object"
       },
       "TokenUsage": {
@@ -967,6 +2020,478 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/golden/baselines": {
+      "get": {
+        "operationId": "get_baselines_api_v1_golden_baselines_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dataset",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BaselineSummary"
+                  },
+                  "title": "Response Get Baselines Api V1 Golden Baselines Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Baselines",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/baselines/{run_id}": {
+      "get": {
+        "operationId": "get_baseline_api_v1_golden_baselines__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Baseline"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Baseline",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/datasets": {
+      "get": {
+        "operationId": "list_datasets_api_v1_golden_datasets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DatasetSummary"
+                  },
+                  "title": "Response List Datasets Api V1 Golden Datasets Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Datasets",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/datasets/{name}/{version}": {
+      "get": {
+        "operationId": "get_manifest_api_v1_golden_datasets__name___version__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetManifest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Manifest",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/datasets/{name}/{version}/audit": {
+      "get": {
+        "operationId": "get_audit_api_v1_golden_datasets__name___version__audit_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Audit",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/datasets/{name}/{version}/cases": {
+      "get": {
+        "operationId": "list_cases_api_v1_golden_datasets__name___version__cases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "split",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Split"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "difficulty",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Difficulty"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Difficulty"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tag"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CasePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Cases",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/datasets/{name}/{version}/cases/{case_id}": {
+      "get": {
+        "operationId": "get_case_api_v1_golden_datasets__name___version__cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Case",
+        "tags": ["golden-dataset"]
+      }
+    },
+    "/api/v1/golden/diff": {
+      "get": {
+        "operationId": "get_diff_api_v1_golden_diff_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "a",
+            "required": true,
+            "schema": {
+              "title": "A",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "b",
+            "required": true,
+            "schema": {
+              "title": "B",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaselineDiff"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Diff",
+        "tags": ["golden-dataset"]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health_api_v1_health_get",

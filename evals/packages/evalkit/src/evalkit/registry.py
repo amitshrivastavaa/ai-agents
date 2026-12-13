@@ -41,6 +41,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "stratified sampling that establishes a deterministic baseline score.",
         shows="Measures AI quality with math and rigorous data curation, not vibes.",
         key_metrics=("baseline_pass_rate", "ci_width", "pii_findings", "contamination_rate"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=2,

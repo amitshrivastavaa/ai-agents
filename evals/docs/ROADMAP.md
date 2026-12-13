@@ -6,8 +6,8 @@ a UI view, and flips the project's `status` in `evalkit.registry`.
 
 | Phase | Project | Depends on | Notes |
 | --- | --- | --- | --- |
-| 0 | **Foundation** — `evalkit`, API, UI shell, CI | — | ✅ this commit |
-| 1 | 01 Golden Dataset & Baseline Engine | evalkit | Produces the dataset every other project evaluates on. |
+| 0 | **Foundation** — `evalkit`, API, UI shell, CI | — | ✅ done |
+| 1 | 01 Golden Dataset & Baseline Engine | evalkit | ✅ done — `procurement-golden@1.0.0` (500 cases) committed. |
 | 2 | 02 Step-Level Trajectory Grader | 01 | First real SUT adapter (compliance_checker). |
 | 3 | 06 CI/CD Regression Gate | 01, 02 | Replays golden trajectories; GitHub Action. |
 | 4 | 03 Calibrated LLM-as-a-Judge Pipeline | 01 | Adds OpenAI + Google providers. |

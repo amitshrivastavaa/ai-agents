@@ -1,5 +1,6 @@
 """Canonical data contracts. Import from here, not from submodules."""
 
+from evalkit.schemas._base import Contract, utcnow
 from evalkit.schemas.case import (
     AnswerType,
     Dataset,
@@ -31,6 +32,7 @@ __all__ = [
     "AgentIdentity",
     "AnswerType",
     "ArgMatch",
+    "Contract",
     "Dataset",
     "Difficulty",
     "ErrorStep",
@@ -57,4 +59,5 @@ __all__ = [
     "ToolResultStep",
     "Trajectory",
     "Verdict",
+    "utcnow",
 ]

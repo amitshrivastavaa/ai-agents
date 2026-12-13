@@ -4,6 +4,142 @@
  */
 
 export interface paths {
+  "/api/v1/golden/baselines": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Baselines */
+    get: operations["get_baselines_api_v1_golden_baselines_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/baselines/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Baseline */
+    get: operations["get_baseline_api_v1_golden_baselines__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/datasets": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Datasets */
+    get: operations["list_datasets_api_v1_golden_datasets_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/datasets/{name}/{version}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Manifest */
+    get: operations["get_manifest_api_v1_golden_datasets__name___version__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/datasets/{name}/{version}/audit": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Audit */
+    get: operations["get_audit_api_v1_golden_datasets__name___version__audit_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/datasets/{name}/{version}/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Cases */
+    get: operations["list_cases_api_v1_golden_datasets__name___version__cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/datasets/{name}/{version}/cases/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Case */
+    get: operations["get_case_api_v1_golden_datasets__name___version__cases__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/golden/diff": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Diff */
+    get: operations["get_diff_api_v1_golden_diff_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/health": {
     parameters: {
       query?: never
@@ -121,10 +257,411 @@ export interface components {
       /** Version */
       version: string
     }
+    /**
+     * AllocationMethod
+     * @enum {string}
+     */
+    AllocationMethod: "proportional" | "equal" | "neyman"
+    /** AuditCheck */
+    AuditCheck: {
+      /** Detail */
+      detail: string
+      /** Failures */
+      failures?: string[]
+      /** Name */
+      name: string
+      /** Passed */
+      passed: boolean
+    }
+    /** AuditReport */
+    AuditReport: {
+      /** Checks */
+      checks: components["schemas"]["AuditCheck"][]
+      /** Dataset */
+      dataset: string
+      /** Passed */
+      passed: boolean
+      /** Version */
+      version: string
+    }
+    /** Baseline */
+    Baseline: {
+      /** Agent Spec */
+      agent_spec: string
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Dataset */
+      dataset: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Git Sha */
+      git_sha: string | null
+      /** Outcomes */
+      outcomes: components["schemas"]["CaseOutcome"][]
+      run: components["schemas"]["EvalRun"]
+      /** Run Id */
+      run_id: string
+      /** Seed */
+      seed: number
+      split: components["schemas"]["Split"] | null
+      /** Version */
+      version: string
+    }
+    /** BaselineDiff */
+    BaselineDiff: {
+      /** A */
+      a: string
+      /** B */
+      b: string
+      /** Bootstrap P */
+      bootstrap_p: number
+      /** Delta */
+      delta: number
+      /** Delta Lower */
+      delta_lower: number
+      /** Delta Upper */
+      delta_upper: number
+      /** Fixes */
+      fixes: string[]
+      /** Mcnemar P */
+      mcnemar_p: number
+      /** N Paired */
+      n_paired: number
+      /** Only In A */
+      only_in_a: number
+      /** Only In B */
+      only_in_b: number
+      /** Pass Rate A */
+      pass_rate_a: number
+      /** Pass Rate B */
+      pass_rate_b: number
+      /** Regressions */
+      regressions: string[]
+      /** Same Dataset */
+      same_dataset: boolean
+      /** Strata */
+      strata: components["schemas"]["StratumDelta"][]
+    }
+    /** BaselineSummary */
+    BaselineSummary: {
+      /** Agent Spec */
+      agent_spec: string
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Dataset */
+      dataset: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Git Sha */
+      git_sha: string | null
+      run: components["schemas"]["EvalRun"]
+      /** Run Id */
+      run_id: string
+      /** Seed */
+      seed: number
+      split: components["schemas"]["Split"] | null
+      /** Version */
+      version: string
+    }
+    /** BuildConfig */
+    BuildConfig: {
+      /** @default equal */
+      allocation: components["schemas"]["AllocationMethod"]
+      /**
+       * Build Date
+       * Format: date-time
+       * @description Stamped into provenance; fixed so rebuilds are byte-identical.
+       * @default 2026-12-01T00:00:00Z
+       */
+      build_date: string
+      /**
+       * Categories
+       * @default [
+       *       "compliance",
+       *       "dosage",
+       *       "ndc",
+       *       "po_extraction",
+       *       "spend"
+       *     ]
+       */
+      categories: string[]
+      /**
+       * Description
+       * @default Graded pharma-procurement tasks: compliance decisions, dosage arithmetic, NDC normalisation, purchase-order extraction and spend analytics.
+       */
+      description: string
+      /**
+       * Difficulties
+       * @default [
+       *       "easy",
+       *       "medium",
+       *       "hard"
+       *     ]
+       */
+      difficulties: components["schemas"]["Difficulty"][]
+      /**
+       * Max Reference Overlap
+       * @default 0
+       */
+      max_reference_overlap: number
+      /**
+       * Min Holdout
+       * @default 100
+       */
+      min_holdout: number
+      /**
+       * Min Per Stratum
+       * @default 30
+       */
+      min_per_stratum: number
+      /**
+       * Name
+       * @default procurement-golden
+       */
+      name: string
+      /**
+       * Near Dup Max Df
+       * @default 0.05
+       */
+      near_dup_max_df: number
+      /**
+       * Near Dup Threshold
+       * @default 0.8
+       */
+      near_dup_threshold: number
+      /**
+       * Oversample
+       * @default 1.6
+       */
+      oversample: number
+      /** Pilot Pass Rates */
+      pilot_pass_rates?: {
+        [key: string]: number
+      } | null
+      /**
+       * Reference Globs
+       * @default [
+       *       "agents/**\/*.py",
+       *       "agents/**\/*.md"
+       *     ]
+       */
+      reference_globs: string[]
+      /**
+       * Reference Ngram
+       * @default 13
+       */
+      reference_ngram: number
+      /**
+       * Same Answer Dup Threshold
+       * @default 0.6
+       */
+      same_answer_dup_threshold: number
+      /**
+       * Seed
+       * @default 20260101
+       */
+      seed: number
+      /**
+       * Shingle Size
+       * @default 5
+       */
+      shingle_size: number
+      /**
+       * Size
+       * @default 500
+       */
+      size: number
+      /** Splits */
+      splits?: {
+        [key: string]: number
+      }
+      /**
+       * Version
+       * @default 1.0.0
+       */
+      version: string
+    }
+    /** CaseOut */
+    CaseOut: {
+      /** Context */
+      context: {
+        [key: string]: unknown
+      } | null
+      /** Expected */
+      expected: {
+        [key: string]: unknown
+      } | null
+      /** Id */
+      id: string
+      /** Input */
+      input: string | null
+      /** Provenance */
+      provenance: {
+        [key: string]: unknown
+      }
+      /** Redacted */
+      redacted: boolean
+      split: components["schemas"]["Split"]
+      strata: components["schemas"]["Strata"]
+    }
+    /** CaseOutcome */
+    CaseOutcome: {
+      /** Case Id */
+      case_id: string
+      /** Findings */
+      findings?: string[]
+      /** Score */
+      score: number
+      /** Stratum */
+      stratum: string
+      verdict: components["schemas"]["Verdict"]
+    }
+    /** CasePage */
+    CasePage: {
+      /** Items */
+      items: components["schemas"]["CaseOut"][]
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Total */
+      total: number
+    }
     /** CaseResultOut */
     CaseResultOut: {
       grade: components["schemas"]["Grade"]
       trajectory: components["schemas"]["Trajectory"] | null
+    }
+    /** ContaminationReport */
+    ContaminationReport: {
+      /** Canary */
+      canary: string
+      /** Canary Probes */
+      canary_probes?: {
+        [key: string]: unknown
+      }[]
+      /** Candidates */
+      candidates: number
+      /** Exact Duplicates */
+      exact_duplicates?: components["schemas"]["DuplicateGroup"][]
+      /** Near Duplicates */
+      near_duplicates?: components["schemas"]["DuplicateGroup"][]
+      /** Reference Hits */
+      reference_hits?: components["schemas"]["ReferenceHit"][]
+      /**
+       * Reference Ngrams
+       * @default 0
+       */
+      reference_ngrams: number
+      /** References */
+      references?: components["schemas"]["ReferenceSource"][]
+    }
+    /** Counts */
+    Counts: {
+      /** By Answer Type */
+      by_answer_type: {
+        [key: string]: number
+      }
+      /** By Split */
+      by_split: {
+        [key: string]: number
+      }
+      /** By Split Stratum */
+      by_split_stratum: {
+        [key: string]: {
+          [key: string]: number
+        }
+      }
+      /** By Stratum */
+      by_stratum: {
+        [key: string]: number
+      }
+      /** Total */
+      total: number
+    }
+    /** DatasetManifest */
+    DatasetManifest: {
+      /** Allocation */
+      allocation: {
+        [key: string]: number
+      }
+      /** Cases Sha256 */
+      cases_sha256: string
+      config: components["schemas"]["BuildConfig"]
+      /** Config Hash */
+      config_hash: string
+      contamination: components["schemas"]["ContaminationReport"]
+      counts: components["schemas"]["Counts"]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Description */
+      description: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Generator Version */
+      generator_version: string
+      /** Lineage */
+      lineage?: components["schemas"]["LineageEntry"][]
+      /** Name */
+      name: string
+      pii: components["schemas"]["PIIReport"]
+      /** Signature */
+      signature?: string | null
+      /** Version */
+      version: string
+    }
+    /** DatasetSummary */
+    DatasetSummary: {
+      /** By Split */
+      by_split: {
+        [key: string]: number
+      }
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Description */
+      description: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Lineage */
+      lineage: number
+      /** N Strata */
+      n_strata: number
+      /** Name */
+      name: string
+      /** Packaged */
+      packaged: boolean
+      /** Signed */
+      signed: boolean
+      /** Total */
+      total: number
+      /** Version */
+      version: string
+    }
+    /**
+     * Difficulty
+     * @enum {string}
+     */
+    Difficulty: "easy" | "medium" | "hard" | "adversarial"
+    /** DuplicateGroup */
+    DuplicateGroup: {
+      /** Dropped */
+      dropped: string[]
+      /** Kept */
+      kept: string
+      /** Similarity */
+      similarity: number
     }
     /** ErrorStep */
     ErrorStep: {
@@ -294,6 +831,31 @@ export interface components {
       /** Version */
       version: string
     }
+    /**
+     * LineageEntry
+     * @description A change applied on top of the generated build (e.g. an ingest of external cases).
+     */
+    LineageEntry: {
+      /** Added */
+      added: number
+      /**
+       * At
+       * Format: date-time
+       */
+      at: string
+      /** Operation */
+      operation: string
+      /** Parent Fingerprint */
+      parent_fingerprint: string
+      /** Parent Version */
+      parent_version: string
+      /** Rejected */
+      rejected: number
+      /** Source */
+      source: string
+      /** Source Sha256 */
+      source_sha256: string
+    }
     /** MessageStep */
     MessageStep: {
       /** Content */
@@ -339,6 +901,24 @@ export interface components {
        */
       weight: number
     }
+    /** PIIReport */
+    PIIReport: {
+      /** Cases With Pii */
+      cases_with_pii: number
+      /** Detected */
+      detected: {
+        [key: string]: number
+      }
+      /**
+       * Method
+       * @default typed placeholders; keyed HMAC-SHA256 identity within a case, no originals kept
+       */
+      method: string
+      /** Residual */
+      residual: {
+        [key: string]: number
+      }
+    }
     /** ProjectInfo */
     ProjectInfo: {
       /** Build */
@@ -366,6 +946,24 @@ export interface components {
      * @enum {string}
      */
     ProjectStatus: "planned" | "in_progress" | "ready"
+    /** ReferenceHit */
+    ReferenceHit: {
+      /** Candidate */
+      candidate: string
+      /** Overlapping Ngrams */
+      overlapping_ngrams: number
+      /** Stratum */
+      stratum: string
+      /** Total Ngrams */
+      total_ngrams: number
+    }
+    /** ReferenceSource */
+    ReferenceSource: {
+      /** Path */
+      path: string
+      /** Sha256 */
+      sha256: string
+    }
     /**
      * RunStatus
      * @enum {string}
@@ -400,6 +998,11 @@ export interface components {
      * @enum {string}
      */
     Severity: "info" | "minor" | "major" | "critical"
+    /**
+     * Split
+     * @enum {string}
+     */
+    Split: "train" | "dev" | "test" | "holdout"
     /**
      * StateMutationStep
      * @description An observed change to external state caused by a tool call.
@@ -441,6 +1044,34 @@ export interface components {
        * Format: date-time
        */
       timestamp?: string
+    }
+    /**
+     * Strata
+     * @description Dimensions used for stratified sampling and per-slice reporting.
+     */
+    Strata: {
+      /** Category */
+      category: string
+      /** @default medium */
+      difficulty: components["schemas"]["Difficulty"]
+      /**
+       * Tags
+       * @default []
+       */
+      tags: string[]
+    }
+    /** StratumDelta */
+    StratumDelta: {
+      /** Delta */
+      delta: number
+      /** N */
+      n: number
+      /** Pass Rate A */
+      pass_rate_a: number
+      /** Pass Rate B */
+      pass_rate_b: number
+      /** Stratum */
+      stratum: string
     }
     /** TokenUsage */
     TokenUsage: {
@@ -608,6 +1239,257 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
+  get_baselines_api_v1_golden_baselines_get: {
+    parameters: {
+      query?: {
+        dataset?: string | null
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["BaselineSummary"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_baseline_api_v1_golden_baselines__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Baseline"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  list_datasets_api_v1_golden_datasets_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DatasetSummary"][]
+        }
+      }
+    }
+  }
+  get_manifest_api_v1_golden_datasets__name___version__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        name: string
+        version: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DatasetManifest"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_audit_api_v1_golden_datasets__name___version__audit_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        name: string
+        version: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["AuditReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  list_cases_api_v1_golden_datasets__name___version__cases_get: {
+    parameters: {
+      query?: {
+        split?: components["schemas"]["Split"] | null
+        category?: string | null
+        difficulty?: components["schemas"]["Difficulty"] | null
+        tag?: string | null
+        q?: string | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        name: string
+        version: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CasePage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_case_api_v1_golden_datasets__name___version__cases__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        name: string
+        version: string
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CaseOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_diff_api_v1_golden_diff_get: {
+    parameters: {
+      query: {
+        a: string
+        b: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["BaselineDiff"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
   health_api_v1_health_get: {
     parameters: {
       query?: never

@@ -37,3 +37,13 @@ export function unwrap<T>(result: { data?: T; error?: unknown; response: Respons
   }
   return result.data
 }
+
+// Project 01 — Golden Dataset
+export type DatasetSummary = Schemas["DatasetSummary"]
+export type DatasetManifest = Schemas["DatasetManifest"]
+export type AuditReport = Schemas["AuditReport"]
+export type CasePage = Schemas["CasePage"]
+export type CaseOut = Schemas["CaseOut"]
+export type BaselineSummary = Schemas["BaselineSummary"]
+export type Baseline = Schemas["Baseline"]
+export type BaselineDiff = Schemas["BaselineDiff"]

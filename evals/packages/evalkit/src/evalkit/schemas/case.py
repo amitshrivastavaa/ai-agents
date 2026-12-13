@@ -108,13 +108,20 @@ class EvalCase(Contract):
     input: str = Field(min_length=1, description="The user-facing prompt given to the agent.")
     context: dict[str, Any] = Field(
         default_factory=dict,
-        description="Structured side inputs (tenant context, fixtures, documents).",
+        description="Structured side inputs (tenant context, fixtures, documents). Keys "
+        "starting with '_' are harness metadata (canaries, grader notes) and must never be "
+        "shown to the agent; use `agent_context`.",
     )
     expected: Expected
     strata: Strata
     split: Split = Split.TEST
     provenance: Provenance
     schema_version: str = SCHEMA_VERSION
+
+    @property
+    def agent_context(self) -> dict[str, Any]:
+        """The context an agent may see: every key except ``_``-prefixed harness metadata."""
+        return {k: v for k, v in self.context.items() if not k.startswith("_")}
 
     @property
     def content_hash(self) -> str:

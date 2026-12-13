@@ -63,6 +63,18 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = Field(default=None, alias="OPENAI_API_KEY")
     google_api_key: SecretStr | None = Field(default=None, alias="GOOGLE_API_KEY")
 
+    signing_key: SecretStr | None = Field(
+        default=None,
+        description="HMAC key for signing artefact manifests (datasets, baselines). "
+        "When unset, manifests carry a SHA-256 integrity digest but no signature.",
+    )
+
+    expose_holdout: bool = Field(
+        default=False,
+        description="Serve holdout-split case contents over the API. Off by default: a "
+        "holdout that people can browse stops being a holdout.",
+    )
+
     api_cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 
     @property

@@ -6,7 +6,18 @@ implements :class:`AgentUnderTest` and emits a :class:`Trajectory` via
 :class:`TrajectoryRecorder`.
 """
 
+from evalkit.sut.model_agent import ModelAgent, answer_schema
 from evalkit.sut.protocol import AgentUnderTest, RunContext
 from evalkit.sut.recorder import TrajectoryRecorder
+from evalkit.sut.reference import NoisyOracleAgent, OracleAgent, corrupt_answer
 
-__all__ = ["AgentUnderTest", "RunContext", "TrajectoryRecorder"]
+__all__ = [
+    "AgentUnderTest",
+    "ModelAgent",
+    "NoisyOracleAgent",
+    "OracleAgent",
+    "RunContext",
+    "TrajectoryRecorder",
+    "answer_schema",
+    "corrupt_answer",
+]
