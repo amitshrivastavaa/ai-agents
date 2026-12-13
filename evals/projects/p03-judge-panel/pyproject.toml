@@ -1,0 +1,19 @@
+[project]
+name = "judge-panel"
+version = "0.1.0"
+description = "Agent Eval Platform — Project 03."
+requires-python = ">=3.12"
+dependencies = ["evalkit"]
+
+[project.scripts]
+judge-panel = "judge_panel.cli:main"
+
+[tool.uv.sources]
+evalkit = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/judge_panel"]

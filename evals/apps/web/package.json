@@ -1,0 +1,55 @@
+{
+  "name": "@agent-evals/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gen:types": "openapi-typescript src/lib/api/generated/openapi.json -o src/lib/api/generated/schema.d.ts",
+    "gen:contract": "cd ../.. && uv run python -m evals_api.export_contract && cd apps/web && pnpm gen:types && prettier --write src/lib/api/generated"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "next-themes": "^0.4.6",
+    "openapi-fetch": "^0.17.0",
+    "radix-ui": "^1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.8.0",
+    "shadcn": "^4.24.1",
+    "sonner": "^2.0.8",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^31.3.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

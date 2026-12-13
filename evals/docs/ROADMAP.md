@@ -1,0 +1,27 @@
+# Roadmap
+
+Projects are built in dependency order: later projects reuse artefacts and
+graders from earlier ones. Each phase ships with tests, CLI, API endpoints and
+a UI view, and flips the project's `status` in `evalkit.registry`.
+
+| Phase | Project | Depends on | Notes |
+| --- | --- | --- | --- |
+| 0 | **Foundation** — `evalkit`, API, UI shell, CI | — | ✅ this commit |
+| 1 | 01 Golden Dataset & Baseline Engine | evalkit | Produces the dataset every other project evaluates on. |
+| 2 | 02 Step-Level Trajectory Grader | 01 | First real SUT adapter (compliance_checker). |
+| 3 | 06 CI/CD Regression Gate | 01, 02 | Replays golden trajectories; GitHub Action. |
+| 4 | 03 Calibrated LLM-as-a-Judge Pipeline | 01 | Adds OpenAI + Google providers. |
+| 5 | 08 Human-Judge Disagreement Miner | 03 | Needs judge outputs + human labels. |
+| 6 | 04 API Chaos & Mocking Harness | 02 | Fault-injecting mock of the procurement APIs. |
+| 7 | 05 Multi-Turn State & Memory Eval | 02 | Long-conversation simulator. |
+| 8 | 11 Domain-Specific Execution Sandbox | 01 | Docker-isolated SQL/Python execution. |
+| 9 | 09 FinOps Pareto Curve Generator | 01, 03 | Sweeps 5 model/prompt configs. |
+| 10 | 07 Adversarial Red-Team Fuzzer | 02, 04 | Canary/tripwire-based success detection. |
+| 11 | 10 Shadow Traffic Online Eval | 02, 03 | Sequential testing, alerting. |
+| 12 | 12 Public Framework Teardown | all | Pre-registered methodology + publication. |
+
+Open decisions (to confirm before the relevant phase):
+
+* **Project 3** — which two non-Anthropic frontier models make up the panel.
+* **Project 12** — which open-source agent framework to study.
+* **Project 10** — the production traffic source (log replay vs. live proxy).

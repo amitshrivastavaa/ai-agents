@@ -1,0 +1,88 @@
+# Agent Eval Platform — uv workspace root.
+#
+# Each member under packages/, projects/ and apps/ is an independently
+# versioned Python distribution. Tooling config (ruff, mypy, pytest) lives
+# here so every member is linted and type-checked to the same bar.
+
+[project]
+name = "agent-evals-workspace"
+version = "0.1.0"
+description = "Workspace root for the Agent Eval Platform (12 eval projects + API + UI)."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "projects/*", "apps/api"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.115",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "httpx>=0.28",
+]
+
+# ── ruff ──────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/web"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F",   # pycodestyle / pyflakes
+  "I",             # isort
+  "B",             # bugbear
+  "UP",            # pyupgrade
+  "SIM",           # simplify
+  "RUF",           # ruff-specific
+  "N",             # pep8-naming
+  "S",             # bandit (security)
+  "PT",            # pytest style
+  "TID",           # tidy imports
+]
+ignore = ["S101"]  # asserts are fine; tests and invariants use them
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "N802"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "evalkit", "evals_api", "golden_dataset", "trajectory_grader", "judge_panel",
+  "chaos_harness", "memory_eval", "regression_gate", "redteam_fuzzer",
+  "disagreement_miner", "finops_pareto", "shadow_eval", "exec_sandbox",
+  "framework_teardown",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+# ── mypy ──────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/packages/evalkit/src:$MYPY_CONFIG_FILE_DIR/apps/api/src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["anthropic.*", "openai.*", "google.*"]
+ignore_missing_imports = true
+
+# ── pytest ────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["packages", "projects", "apps/api"]
+markers = [
+  "live: hits a real LLM provider (needs API keys; skipped in CI by default)",
+  "slow: long-running test",
+]

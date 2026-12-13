@@ -1,0 +1,33 @@
+# Local full stack: API on :8000, UI on :3000.
+#   docker compose up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EVALKIT_ENV: dev
+      EVALKIT_API_CORS_ORIGINS: '["http://localhost:3000"]'
+    volumes:
+      - evals-data:/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: apps/web
+    environment:
+      # Rewrites are resolved at build time for static routes and at runtime
+      # for the proxy; both point at the api service.
+      EVALS_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  evals-data:

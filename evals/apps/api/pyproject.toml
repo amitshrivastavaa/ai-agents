@@ -1,0 +1,47 @@
+[project]
+name = "evals-api"
+version = "0.1.0"
+description = "HTTP API for the Agent Eval Platform (serves the web UI)."
+requires-python = ">=3.12"
+dependencies = [
+  "evalkit[anthropic]",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "golden-dataset",
+  "trajectory-grader",
+  "judge-panel",
+  "chaos-harness",
+  "memory-eval",
+  "regression-gate",
+  "redteam-fuzzer",
+  "disagreement-miner",
+  "finops-pareto",
+  "shadow-eval",
+  "exec-sandbox",
+  "framework-teardown",
+]
+
+[project.scripts]
+evals-api = "evals_api.main:run"
+
+[tool.uv.sources]
+evalkit = { workspace = true }
+golden-dataset = { workspace = true }
+trajectory-grader = { workspace = true }
+judge-panel = { workspace = true }
+chaos-harness = { workspace = true }
+memory-eval = { workspace = true }
+regression-gate = { workspace = true }
+redteam-fuzzer = { workspace = true }
+disagreement-miner = { workspace = true }
+finops-pareto = { workspace = true }
+shadow-eval = { workspace = true }
+exec-sandbox = { workspace = true }
+framework-teardown = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evals_api"]

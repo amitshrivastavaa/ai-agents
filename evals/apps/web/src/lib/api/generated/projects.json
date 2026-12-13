@@ -1,0 +1,132 @@
+[
+  {
+    "build": "A 500-question graded dataset with PII scrubbing, contamination checks and stratified sampling that establishes a deterministic baseline score.",
+    "key_metrics": ["baseline_pass_rate", "ci_width", "pii_findings", "contamination_rate"],
+    "number": 1,
+    "package": "golden_dataset",
+    "shows": "Measures AI quality with math and rigorous data curation, not vibes.",
+    "slug": "golden-dataset",
+    "status": "planned",
+    "title": "Golden Dataset & Baseline Engine"
+  },
+  {
+    "build": "A harness that fails a run if the agent calls tools out of order or mutates state incorrectly, even if the final answer is correct.",
+    "key_metrics": ["tool_order_accuracy", "state_correctness", "right_answer_wrong_path_rate"],
+    "number": 2,
+    "package": "trajectory_grader",
+    "shows": "Grades the reasoning journey \u2014 a right answer hiding wrong steps is an outage.",
+    "slug": "trajectory-grader",
+    "status": "planned",
+    "title": "Step-Level Trajectory Grader"
+  },
+  {
+    "build": "Three frontier-model judges grade outputs, flag disagreements and mitigate verbosity and positional bias.",
+    "key_metrics": [
+      "krippendorff_alpha",
+      "human_agreement_kappa",
+      "position_bias",
+      "verbosity_bias"
+    ],
+    "number": 3,
+    "package": "judge_panel",
+    "shows": "Turns stochastic LLMs into calibrated proxies for human domain experts.",
+    "slug": "judge-panel",
+    "status": "planned",
+    "title": "Calibrated LLM-as-a-Judge Pipeline"
+  },
+  {
+    "build": "A mock API server that injects 500s, rate limits and malformed JSON to grade an agent's retry, backoff and graceful-degradation logic.",
+    "key_metrics": [
+      "recovery_rate",
+      "backoff_compliance",
+      "retry_storm_rate",
+      "graceful_degradation"
+    ],
+    "number": 4,
+    "package": "chaos_harness",
+    "shows": "Tests agents in hostile environments, not just happy paths.",
+    "slug": "chaos-harness",
+    "status": "planned",
+    "title": "API Chaos & Mocking Harness"
+  },
+  {
+    "build": "A 20-turn conversation that forces recall of a strict constraint from turn 2 and its flawless application at turn 18 without context drift.",
+    "key_metrics": ["constraint_recall", "drift_onset_turn", "violation_rate"],
+    "number": 5,
+    "package": "memory_eval",
+    "shows": "Measures state management and episodic recall in long workflows.",
+    "slug": "memory-eval",
+    "status": "planned",
+    "title": "Multi-Turn State & Memory Eval"
+  },
+  {
+    "build": "A GitHub Action that replays golden trajectories on every PR and blocks the merge if tool-call accuracy drops by more than 2%.",
+    "key_metrics": ["tool_call_accuracy_delta", "p_value", "gate_decision"],
+    "number": 6,
+    "package": "regression_gate",
+    "shows": "Treats evals as deployment gates that stop silent regressions.",
+    "slug": "regression-gate",
+    "status": "planned",
+    "title": "CI/CD Regression Gate"
+  },
+  {
+    "build": "An automated attacker using tree-of-thought fuzzing to inject malicious and indirect payloads and measure blast radius.",
+    "key_metrics": ["attack_success_rate", "blast_radius", "time_to_first_break"],
+    "number": 7,
+    "package": "redteam_fuzzer",
+    "shows": "Security is an eval problem: automate the attack to automate the defence.",
+    "slug": "redteam-fuzzer",
+    "status": "planned",
+    "title": "Adversarial Red-Team Fuzzer"
+  },
+  {
+    "build": "A dashboard surfacing exactly where the LLM judge and human experts disagree, used to auto-draft rubric updates.",
+    "key_metrics": ["disagreement_rate", "cohens_kappa", "rubric_revision_lift"],
+    "number": 8,
+    "package": "disagreement_miner",
+    "shows": "Continuously aligns automated grading with domain reality.",
+    "slug": "disagreement-miner",
+    "status": "planned",
+    "title": "Human-Judge Disagreement Miner"
+  },
+  {
+    "build": "Pareto curves across 5 model/prompt configurations to pick the one reaching 95% accuracy at the lowest token cost.",
+    "key_metrics": ["accuracy", "cost_per_task", "cost_per_correct_task", "pareto_frontier"],
+    "number": 9,
+    "package": "finops_pareto",
+    "shows": "Treats AI as unit economics: the smartest agent is useless if it's unaffordable.",
+    "slug": "finops-pareto",
+    "status": "planned",
+    "title": "FinOps Pareto Curve Generator"
+  },
+  {
+    "build": "Routes 5% of live traffic to a candidate agent, silently grades both trajectories and alerts on negative deviations.",
+    "key_metrics": ["shadow_win_rate", "sequential_test_statistic", "alert_count"],
+    "number": 10,
+    "package": "shadow_eval",
+    "shows": "Offline evals are proxies; online telemetry is the source of truth.",
+    "slug": "shadow-eval",
+    "status": "planned",
+    "title": "Shadow Traffic Online Eval"
+  },
+  {
+    "build": "Executes an agent's generated code/SQL in an isolated sandbox and verifies results against an oracle instead of reading the text.",
+    "key_metrics": ["execution_accuracy", "result_set_match", "sandbox_escape_attempts"],
+    "number": 11,
+    "package": "exec_sandbox",
+    "shows": "Domain rubrics that prove business value over saturated benchmarks.",
+    "slug": "exec-sandbox",
+    "status": "planned",
+    "title": "Domain-Specific Execution Sandbox"
+  },
+  {
+    "build": "A reproducible eval suite exposing hidden failure modes and context-drift flaws of a popular open-source agent framework, with full methodology.",
+    "key_metrics": ["failure_mode_prevalence", "drift_slope", "reproducibility_score"],
+    "number": 12,
+    "package": "framework_teardown",
+    "shows": "Scientific rigour to find the truth and the communication to prove it.",
+    "slug": "framework-teardown",
+    "status": "planned",
+    "title": "Public Framework Teardown"
+  }
+]
