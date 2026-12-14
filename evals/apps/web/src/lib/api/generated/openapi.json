@@ -645,6 +645,117 @@
         "title": "CallView",
         "type": "object"
       },
+      "CaseChange": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_pass": {
+            "title": "Baseline Pass",
+            "type": "boolean"
+          },
+          "baseline_tool_ok": {
+            "title": "Baseline Tool Ok",
+            "type": "boolean"
+          },
+          "candidate_pass": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Pass"
+          },
+          "candidate_status": {
+            "title": "Candidate Status",
+            "type": "string"
+          },
+          "candidate_tool_ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Tool Ok"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "codes_added": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes Added",
+            "type": "array"
+          },
+          "codes_removed": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes Removed",
+            "type": "array"
+          },
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "divergence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Divergence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "kind": {
+            "enum": ["regressed", "improved", "changed", "unreplayable"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "pack",
+          "stratum",
+          "critical",
+          "kind",
+          "baseline_pass",
+          "candidate_pass",
+          "baseline_tool_ok",
+          "candidate_tool_ok",
+          "candidate_status"
+        ],
+        "title": "CaseChange",
+        "type": "object"
+      },
       "CaseDetail": {
         "properties": {
           "agent_context": {
@@ -823,6 +934,36 @@
         "title": "CaseResultOut",
         "type": "object"
       },
+      "CaseSideOut": {
+        "properties": {
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Explanation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ReplayOutcome"
+          },
+          "trajectory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trajectory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["outcome", "trajectory", "explanation"],
+        "title": "CaseSideOut",
+        "type": "object"
+      },
       "CaseSummary": {
         "properties": {
           "difficulty": {
@@ -871,6 +1012,277 @@
         "title": "CaseSummary",
         "type": "object"
       },
+      "CheckCaseDetail": {
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/CaseSideOut"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "enum": ["regressed", "improved", "changed", "unreplayable"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "divergence_help": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Divergence Help"
+          },
+          "golden": {
+            "$ref": "#/components/schemas/CaseSideOut"
+          },
+          "input": {
+            "title": "Input",
+            "type": "string"
+          },
+          "recorded_turns": {
+            "title": "Recorded Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "case_id",
+          "input",
+          "change",
+          "critical",
+          "golden",
+          "candidate",
+          "recorded_turns",
+          "divergence_help"
+        ],
+        "title": "CheckCaseDetail",
+        "type": "object"
+      },
+      "CheckCaseRow": {
+        "properties": {
+          "baseline_pass": {
+            "title": "Baseline Pass",
+            "type": "boolean"
+          },
+          "baseline_tool_ok": {
+            "title": "Baseline Tool Ok",
+            "type": "boolean"
+          },
+          "behavior_changed": {
+            "title": "Behavior Changed",
+            "type": "boolean"
+          },
+          "candidate_pass": {
+            "title": "Candidate Pass",
+            "type": "boolean"
+          },
+          "candidate_status": {
+            "title": "Candidate Status",
+            "type": "string"
+          },
+          "candidate_tool_ok": {
+            "title": "Candidate Tool Ok",
+            "type": "boolean"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "enum": ["regressed", "improved", "changed", "unreplayable"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "divergence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Divergence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case_id",
+          "pack",
+          "stratum",
+          "tags",
+          "critical",
+          "change",
+          "baseline_pass",
+          "candidate_pass",
+          "baseline_tool_ok",
+          "candidate_tool_ok",
+          "candidate_status",
+          "behavior_changed",
+          "divergence",
+          "codes",
+          "error"
+        ],
+        "title": "CheckCaseRow",
+        "type": "object"
+      },
+      "CheckRunIn": {
+        "properties": {
+          "label": {
+            "default": "ui:working-tree",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "repeats": {
+            "default": 1,
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Override the tool-call accuracy max drop.",
+            "title": "Threshold"
+          }
+        },
+        "title": "CheckRunIn",
+        "type": "object"
+      },
+      "CheckSummary": {
+        "additionalProperties": false,
+        "description": "One line of ``regression-gate checks`` / the UI's check list.",
+        "properties": {
+          "blocking_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blocking Rules",
+            "type": "array"
+          },
+          "candidate_agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Candidate Agent Versions",
+            "type": "object"
+          },
+          "check_id": {
+            "title": "Check Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "n_regressed": {
+            "title": "N Regressed",
+            "type": "integer"
+          },
+          "n_unreplayable": {
+            "title": "N Unreplayable",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "check_id",
+          "label",
+          "created_at",
+          "decision",
+          "headline",
+          "blocking_rules",
+          "n_regressed",
+          "n_unreplayable",
+          "candidate_agent_versions"
+        ],
+        "title": "CheckSummary",
+        "type": "object"
+      },
       "CodeCount": {
         "additionalProperties": false,
         "properties": {
@@ -892,6 +1304,150 @@
         },
         "required": ["code", "severity", "findings", "cases"],
         "title": "CodeCount",
+        "type": "object"
+      },
+      "Comparison": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Baseline Agent Versions",
+            "type": "object"
+          },
+          "baseline_label": {
+            "title": "Baseline Label",
+            "type": "string"
+          },
+          "baseline_prompt_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Baseline Prompt Versions",
+            "type": "object"
+          },
+          "candidate_agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Candidate Agent Versions",
+            "type": "object"
+          },
+          "candidate_label": {
+            "title": "Candidate Label",
+            "type": "string"
+          },
+          "candidate_prompt_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Candidate Prompt Versions",
+            "type": "object"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/CaseChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "drift": {
+            "items": {
+              "$ref": "#/components/schemas/DriftSummary"
+            },
+            "title": "Drift",
+            "type": "array"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "flaky": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flaky",
+            "type": "array"
+          },
+          "golden": {
+            "title": "Golden",
+            "type": "string"
+          },
+          "golden_fingerprint": {
+            "title": "Golden Fingerprint",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricComparison"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "n_behavior_changed": {
+            "title": "N Behavior Changed",
+            "type": "integer"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "n_errors": {
+            "title": "N Errors",
+            "type": "integer"
+          },
+          "n_flaky": {
+            "title": "N Flaky",
+            "type": "integer"
+          },
+          "n_paired": {
+            "title": "N Paired",
+            "type": "integer"
+          },
+          "n_unreplayable": {
+            "title": "N Unreplayable",
+            "type": "integer"
+          },
+          "strata": {
+            "items": {
+              "$ref": "#/components/schemas/GateStratumDelta"
+            },
+            "title": "Strata",
+            "type": "array"
+          },
+          "suite": {
+            "title": "Suite",
+            "type": "string"
+          }
+        },
+        "required": [
+          "baseline_label",
+          "candidate_label",
+          "golden",
+          "golden_fingerprint",
+          "suite",
+          "baseline_agent_versions",
+          "candidate_agent_versions",
+          "baseline_prompt_versions",
+          "candidate_prompt_versions",
+          "n_cases",
+          "n_paired",
+          "n_unreplayable",
+          "n_errors",
+          "n_flaky",
+          "n_behavior_changed",
+          "metrics",
+          "changes",
+          "strata",
+          "drift",
+          "errors",
+          "flaky"
+        ],
+        "title": "Comparison",
         "type": "object"
       },
       "ContaminationReport": {
@@ -1153,6 +1709,11 @@
         "title": "DatasetSummary",
         "type": "object"
       },
+      "Decision": {
+        "enum": ["pass", "block"],
+        "title": "Decision",
+        "type": "string"
+      },
       "Difficulty": {
         "enum": ["easy", "medium", "hard", "adversarial"],
         "title": "Difficulty",
@@ -1187,6 +1748,82 @@
         },
         "required": ["id", "any_of", "reason"],
         "title": "Disclosure",
+        "type": "object"
+      },
+      "Divergence": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "model",
+              "system_prompt",
+              "tools",
+              "request_params",
+              "user_input",
+              "tool_result",
+              "conversation",
+              "extra_turn",
+              "ended_early"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "turn": {
+            "title": "Turn",
+            "type": "integer"
+          }
+        },
+        "required": ["turn", "kind", "detail"],
+        "title": "Divergence",
+        "type": "object"
+      },
+      "DriftSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "examples": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Examples",
+            "type": "array"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "model",
+              "system_prompt",
+              "tools",
+              "request_params",
+              "user_input",
+              "tool_result",
+              "conversation",
+              "extra_turn",
+              "ended_early"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "packs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Packs",
+            "type": "object"
+          }
+        },
+        "required": ["kind", "cases", "packs", "explanation", "examples"],
+        "title": "DriftSummary",
         "type": "object"
       },
       "DuplicateGroup": {
@@ -1495,6 +2132,32 @@
         "title": "Finding",
         "type": "object"
       },
+      "FindingRef": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          },
+          "step_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Index"
+          }
+        },
+        "required": ["code", "severity"],
+        "title": "FindingRef",
+        "type": "object"
+      },
       "ForbiddenCall": {
         "additionalProperties": false,
         "properties": {
@@ -1513,6 +2176,514 @@
         },
         "required": ["call", "reason"],
         "title": "ForbiddenCall",
+        "type": "object"
+      },
+      "GatePolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "default": 0.05,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "block_on_critical_regression": {
+            "default": true,
+            "title": "Block On Critical Regression",
+            "type": "boolean"
+          },
+          "block_on_drift": {
+            "default": [],
+            "items": {
+              "enum": [
+                "model",
+                "system_prompt",
+                "tools",
+                "request_params",
+                "user_input",
+                "tool_result",
+                "conversation",
+                "extra_turn",
+                "ended_early"
+              ],
+              "type": "string"
+            },
+            "title": "Block On Drift",
+            "type": "array"
+          },
+          "block_on_flaky": {
+            "default": false,
+            "title": "Block On Flaky",
+            "type": "boolean"
+          },
+          "bootstrap_resamples": {
+            "default": 10000,
+            "minimum": 1000.0,
+            "title": "Bootstrap Resamples",
+            "type": "integer"
+          },
+          "critical_tags": {
+            "default": ["controlled"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Critical Tags",
+            "type": "array"
+          },
+          "max_unreplayable": {
+            "default": 0.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Unreplayable",
+            "type": "number"
+          },
+          "min_paired": {
+            "default": 20,
+            "minimum": 1.0,
+            "title": "Min Paired",
+            "type": "integer"
+          },
+          "require_significance": {
+            "default": false,
+            "title": "Require Significance",
+            "type": "boolean"
+          },
+          "rules": {
+            "default": [
+              {
+                "action": "block",
+                "max_drop": 0.02,
+                "metric": "tool_call_accuracy"
+              },
+              {
+                "action": "block",
+                "max_drop": 0.02,
+                "metric": "pass_rate"
+              },
+              {
+                "action": "warn",
+                "max_drop": 0.02,
+                "metric": "answer_accuracy"
+              },
+              {
+                "action": "warn",
+                "max_drop": 0.02,
+                "metric": "state_accuracy"
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MetricRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "seed": {
+            "default": 20260601,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          },
+          "tool_call_codes": {
+            "default": ["tool.", "budget.", "trajectory.", "agent."],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tool Call Codes",
+            "type": "array"
+          },
+          "tool_call_min_severity": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "major"
+          }
+        },
+        "title": "GatePolicy",
+        "type": "object"
+      },
+      "GatePolicyOut": {
+        "properties": {
+          "divergence_help": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Divergence Help",
+            "type": "object"
+          },
+          "metric_labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metric Labels",
+            "type": "object"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/GatePolicy"
+          }
+        },
+        "required": ["policy", "metric_labels", "divergence_help"],
+        "title": "GatePolicyOut",
+        "type": "object"
+      },
+      "GateReason": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": ["block", "warn", "info"],
+            "title": "Level",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": ["rule", "level", "message"],
+        "title": "GateReason",
+        "type": "object"
+      },
+      "GateReport": {
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "title": "Check Id",
+            "type": "string"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "golden": {
+            "$ref": "#/components/schemas/GoldenSummary"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/GatePolicy"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/GateReason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "check_id",
+          "label",
+          "created_at",
+          "decision",
+          "reasons",
+          "policy",
+          "golden",
+          "comparison",
+          "headline"
+        ],
+        "title": "GateReport",
+        "type": "object"
+      },
+      "GateSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "golden_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Golden Fingerprint"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/MutationResult"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": ["created_at", "golden_fingerprint", "passed", "results"],
+        "title": "GateSelfTest",
+        "type": "object"
+      },
+      "GateStratumDelta": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "candidate": {
+            "title": "Candidate",
+            "type": "number"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "regressions": {
+            "title": "Regressions",
+            "type": "integer"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": ["stratum", "n", "baseline", "candidate", "delta", "regressions"],
+        "title": "GateStratumDelta",
+        "type": "object"
+      },
+      "GoldenManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Agent Versions",
+            "type": "object"
+          },
+          "approved_pass": {
+            "title": "Approved Pass",
+            "type": "integer"
+          },
+          "content_sha256": {
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "driver": {
+            "title": "Driver",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "grader": {
+            "title": "Grader",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pack": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack"
+          },
+          "prompt_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Prompt Versions",
+            "type": "object"
+          },
+          "schema_version": {
+            "default": "1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suite": {
+            "title": "Suite",
+            "type": "string"
+          },
+          "suite_fingerprint": {
+            "title": "Suite Fingerprint",
+            "type": "string"
+          },
+          "suite_version": {
+            "title": "Suite Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "driver",
+          "model",
+          "suite",
+          "suite_version",
+          "suite_fingerprint",
+          "grader",
+          "agent_versions",
+          "prompt_versions",
+          "n_cases",
+          "approved_pass",
+          "content_sha256",
+          "fingerprint",
+          "created_at"
+        ],
+        "title": "GoldenManifest",
+        "type": "object"
+      },
+      "GoldenOut": {
+        "properties": {
+          "grader_drift": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Grader Drift",
+            "type": "array"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/GoldenManifest"
+          },
+          "strata": {
+            "items": {
+              "$ref": "#/components/schemas/StratumCount"
+            },
+            "title": "Strata",
+            "type": "array"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Tags",
+            "type": "object"
+          }
+        },
+        "required": ["manifest", "strata", "tags", "grader_drift"],
+        "title": "GoldenOut",
+        "type": "object"
+      },
+      "GoldenSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "driver": {
+            "title": "Driver",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "suite": {
+            "title": "Suite",
+            "type": "string"
+          }
+        },
+        "required": ["name", "fingerprint", "driver", "suite", "n_cases", "created_at"],
+        "title": "GoldenSummary",
         "type": "object"
       },
       "Grade": {
@@ -1749,6 +2920,109 @@
         "title": "MessageStep",
         "type": "object"
       },
+      "MetricComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "delta": {
+            "title": "Delta",
+            "type": "number"
+          },
+          "delta_lower": {
+            "title": "Delta Lower",
+            "type": "number"
+          },
+          "delta_upper": {
+            "title": "Delta Upper",
+            "type": "number"
+          },
+          "improvements": {
+            "default": 0,
+            "title": "Improvements",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": ["binary", "mean"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "metric": {
+            "enum": [
+              "tool_call_accuracy",
+              "pass_rate",
+              "answer_accuracy",
+              "state_accuracy",
+              "step_recall",
+              "step_precision"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "p_regression": {
+            "title": "P Regression",
+            "type": "number"
+          },
+          "regressions": {
+            "default": 0,
+            "title": "Regressions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "metric",
+          "kind",
+          "n",
+          "baseline",
+          "candidate",
+          "delta",
+          "delta_lower",
+          "delta_upper",
+          "p_regression"
+        ],
+        "title": "MetricComparison",
+        "type": "object"
+      },
+      "MetricRule": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "block",
+            "enum": ["block", "warn"],
+            "title": "Action",
+            "type": "string"
+          },
+          "max_drop": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Drop",
+            "type": "number"
+          },
+          "metric": {
+            "enum": [
+              "tool_call_accuracy",
+              "pass_rate",
+              "answer_accuracy",
+              "state_accuracy",
+              "step_recall",
+              "step_precision"
+            ],
+            "title": "Metric",
+            "type": "string"
+          }
+        },
+        "required": ["metric", "max_drop"],
+        "title": "MetricRule",
+        "type": "object"
+      },
       "MetricScore": {
         "additionalProperties": false,
         "properties": {
@@ -1774,6 +3048,218 @@
         },
         "required": ["name", "value"],
         "title": "MetricScore",
+        "type": "object"
+      },
+      "MutationOut": {
+        "properties": {
+          "change": {
+            "title": "Change",
+            "type": "string"
+          },
+          "effect": {
+            "title": "Effect",
+            "type": "string"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "expected_drift": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Drift",
+            "type": "array"
+          },
+          "expected_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Rules",
+            "type": "array"
+          },
+          "expected_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Warnings",
+            "type": "array"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "change",
+          "effect",
+          "files",
+          "expected",
+          "expected_rules",
+          "expected_drift",
+          "expected_warnings"
+        ],
+        "title": "MutationOut",
+        "type": "object"
+      },
+      "MutationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Decision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual_drift": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Actual Drift",
+            "type": "array"
+          },
+          "actual_rules": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Actual Rules",
+            "type": "array"
+          },
+          "change": {
+            "title": "Change",
+            "type": "string"
+          },
+          "check_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Id"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "effect": {
+            "title": "Effect",
+            "type": "string"
+          },
+          "exit_code": {
+            "title": "Exit Code",
+            "type": "integer"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "expected_drift": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Drift",
+            "type": "array"
+          },
+          "expected_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Rules",
+            "type": "array"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "mutation_id": {
+            "title": "Mutation Id",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "pass_rate_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pass Rate Delta"
+          },
+          "problems": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "regressed": {
+            "default": 0,
+            "title": "Regressed",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tool_call_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Call Delta"
+          }
+        },
+        "required": [
+          "mutation_id",
+          "title",
+          "change",
+          "effect",
+          "expected",
+          "expected_rules",
+          "expected_drift",
+          "actual",
+          "exit_code",
+          "duration_s",
+          "ok"
+        ],
+        "title": "MutationResult",
         "type": "object"
       },
       "OrderConstraint": {
@@ -2203,6 +3689,138 @@
           "preconditions"
         ],
         "title": "ReferenceStepView",
+        "type": "object"
+      },
+      "ReplayOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "agreeing": {
+            "default": 1,
+            "title": "Agreeing",
+            "type": "integer"
+          },
+          "answer_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Correct"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Digest"
+          },
+          "divergence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Divergence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "fallback_turns": {
+            "default": 0,
+            "title": "Fallback Turns",
+            "type": "integer"
+          },
+          "findings": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FindingRef"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "flaky": {
+            "default": false,
+            "title": "Flaky",
+            "type": "boolean"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "runs": {
+            "default": 1,
+            "title": "Runs",
+            "type": "integer"
+          },
+          "score": {
+            "default": 0.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "state_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Correct"
+          },
+          "status": {
+            "enum": ["ok", "unreplayable", "error"],
+            "title": "Status",
+            "type": "string"
+          },
+          "step_precision": {
+            "default": 0.0,
+            "title": "Step Precision",
+            "type": "number"
+          },
+          "step_recall": {
+            "default": 0.0,
+            "title": "Step Recall",
+            "type": "number"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": ["case_id", "pack", "stratum", "tags", "status", "verdict"],
+        "title": "ReplayOutcome",
         "type": "object"
       },
       "ResourceExpectation": {
@@ -2781,6 +4399,25 @@
         },
         "required": ["category"],
         "title": "Strata",
+        "type": "object"
+      },
+      "StratumCount": {
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "critical": {
+            "title": "Critical",
+            "type": "integer"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": ["stratum", "cases", "critical"],
+        "title": "StratumCount",
         "type": "object"
       },
       "StratumDelta": {
@@ -4037,6 +5674,316 @@
         },
         "summary": "Project Detail",
         "tags": ["projects"]
+      }
+    },
+    "/api/v1/regression-gate/checks": {
+      "get": {
+        "operationId": "get_checks_api_v1_regression_gate_checks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CheckSummary"
+                  },
+                  "title": "Response Get Checks Api V1 Regression Gate Checks Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Checks",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/checks/run": {
+      "post": {
+        "description": "Replay the goldens against the server's checkout offline and save the check.",
+        "operationId": "run_working_tree_check_api_v1_regression_gate_checks_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckRunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Working Tree Check",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/checks/{check_id}": {
+      "get": {
+        "operationId": "get_check_api_v1_regression_gate_checks__check_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "check_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p06-[0-9a-f]{12}$",
+              "title": "Check Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Check",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/checks/{check_id}/cases": {
+      "get": {
+        "operationId": "get_check_cases_api_v1_regression_gate_checks__check_id__cases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "check_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p06-[0-9a-f]{12}$",
+              "title": "Check Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "only",
+            "required": false,
+            "schema": {
+              "default": "changed",
+              "enum": ["all", "changed", "regressed"],
+              "title": "Only",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CheckCaseRow"
+                  },
+                  "title": "Response Get Check Cases Api V1 Regression Gate Checks  Check Id  Cases Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Check Cases",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/checks/{check_id}/cases/{case_id}": {
+      "get": {
+        "operationId": "get_check_case_api_v1_regression_gate_checks__check_id__cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "check_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p06-[0-9a-f]{12}$",
+              "title": "Check Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckCaseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Check Case",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/golden": {
+      "get": {
+        "operationId": "get_golden_api_v1_regression_gate_golden_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoldenOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Golden",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/mutations": {
+      "get": {
+        "operationId": "list_mutations_api_v1_regression_gate_mutations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MutationOut"
+                  },
+                  "title": "Response List Mutations Api V1 Regression Gate Mutations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Mutations",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/policy": {
+      "get": {
+        "operationId": "get_policy_api_v1_regression_gate_policy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatePolicyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Policy",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_regression_gate_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["regression-gate"]
+      }
+    },
+    "/api/v1/regression-gate/selftest/run": {
+      "post": {
+        "description": "Run every labelled mutation through the gate (subprocesses; ~15 s).",
+        "operationId": "run_gate_selftest_api_v1_regression_gate_selftest_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Run Gate Selftest",
+        "tags": ["regression-gate"]
       }
     },
     "/api/v1/runs": {

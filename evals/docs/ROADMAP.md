@@ -9,7 +9,7 @@ a UI view, and flips the project's `status` in `evalkit.registry`.
 | 0 | **Foundation** — `evalkit`, API, UI shell, CI | — | ✅ done |
 | 1 | 01 Golden Dataset & Baseline Engine | evalkit | ✅ done — `procurement-golden@1.0.0` (500 cases) committed. |
 | 2 | 02 Step-Level Trajectory Grader | 01 | ✅ done — `trajectory-suite@1.0.0` (280 cases, compliance_checker + procurement_assistant), offline self-test 100% detection / 0% FP. |
-| 3 | 06 CI/CD Regression Gate | 01, 02 | Replays golden trajectories; GitHub Action. |
+| 3 | 06 CI/CD Regression Gate | 01, 02 | ✅ done — `repo-agents` goldens (280 cases), cassette replay with divergence classification, paired gate (2 pp tool-call limit), GitHub Action + PR comment; self-test 10/10 labelled PRs judged correctly. |
 | 4 | 03 Calibrated LLM-as-a-Judge Pipeline | 01 | Adds OpenAI + Google providers. |
 | 5 | 08 Human-Judge Disagreement Miner | 03 | Needs judge outputs + human labels. |
 | 6 | 04 API Chaos & Mocking Harness | 02 | Fault-injecting mock of the procurement APIs. |

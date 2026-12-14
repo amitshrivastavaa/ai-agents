@@ -36,3 +36,10 @@ def test_runs_empty_and_missing(client: TestClient) -> None:
 
 def test_openapi_published(client: TestClient) -> None:
     assert client.get("/api/v1/openapi.json").status_code == 200
+
+
+def test_openapi_schema_names_are_unique(client: TestClient) -> None:
+    """Two models with one class name get module-qualified schema names, which
+    silently renames the web client's types. Keep every schema name plain."""
+    schemas = client.get("/api/v1/openapi.json").json()["components"]["schemas"]
+    assert [name for name in schemas if "__" in name] == []

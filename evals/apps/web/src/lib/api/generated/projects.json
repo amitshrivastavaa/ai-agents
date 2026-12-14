@@ -66,7 +66,7 @@
     "package": "regression_gate",
     "shows": "Treats evals as deployment gates that stop silent regressions.",
     "slug": "regression-gate",
-    "status": "planned",
+    "status": "ready",
     "title": "CI/CD Regression Gate"
   },
   {

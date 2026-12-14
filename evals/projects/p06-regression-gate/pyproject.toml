@@ -3,13 +3,14 @@ name = "regression-gate"
 version = "0.1.0"
 description = "Agent Eval Platform — Project 06."
 requires-python = ">=3.12"
-dependencies = ["evalkit"]
+dependencies = ["evalkit[anthropic]", "trajectory-grader"]
 
 [project.scripts]
 regression-gate = "regression_gate.cli:main"
 
 [tool.uv.sources]
 evalkit = { workspace = true }
+trajectory-grader = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.26"]

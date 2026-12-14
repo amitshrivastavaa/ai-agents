@@ -1813,11 +1813,15 @@ name = "regression-gate"
 version = "0.1.0"
 source = { editable = "projects/p06-regression-gate" }
 dependencies = [
-    { name = "evalkit" },
+    { name = "evalkit", extra = ["anthropic"] },
+    { name = "trajectory-grader" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "evalkit", editable = "packages/evalkit" }]
+requires-dist = [
+    { name = "evalkit", extras = ["anthropic"], editable = "packages/evalkit" },
+    { name = "trajectory-grader", editable = "projects/p02-trajectory-grader" },
+]
 
 [[package]]
 name = "requests"

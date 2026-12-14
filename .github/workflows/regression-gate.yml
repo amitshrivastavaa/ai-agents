@@ -1,0 +1,44 @@
+name: regression-gate
+
+# Project 06: replay the approved golden trajectories against the PR's agents
+# and block the merge if tool-call accuracy drops by more than 2 pp (see
+# evals/projects/p06-regression-gate/src/regression_gate/gate.toml). Offline:
+# the model is replaced by recorded cassettes, so no API key is needed.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "lib/**"
+      - "evals/**"
+      - ".github/workflows/regression-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write # upsert the report comment
+
+concurrency:
+  group: regression-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Golden replay gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regression gate
+        id: gate
+        uses: ./evals/projects/p06-regression-gate
+        with:
+          working-directory: evals
+      - name: Self-test the gate on labelled mutations
+        # Proves the gate still catches every labelled regression after this PR.
+        if: always() && steps.gate.outputs.exit-code != '2'
+        working-directory: evals
+        env:
+          EVALKIT_DATA_DIR: ${{ runner.temp }}/regression-gate-selftest
+        run: uv run regression-gate selftest --no-save

@@ -191,6 +191,182 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/regression-gate/checks": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Checks */
+    get: operations["get_checks_api_v1_regression_gate_checks_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/checks/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Working Tree Check
+     * @description Replay the goldens against the server's checkout offline and save the check.
+     */
+    post: operations["run_working_tree_check_api_v1_regression_gate_checks_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/checks/{check_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Check */
+    get: operations["get_check_api_v1_regression_gate_checks__check_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/checks/{check_id}/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Check Cases */
+    get: operations["get_check_cases_api_v1_regression_gate_checks__check_id__cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/checks/{check_id}/cases/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Check Case */
+    get: operations["get_check_case_api_v1_regression_gate_checks__check_id__cases__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/golden": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Golden */
+    get: operations["get_golden_api_v1_regression_gate_golden_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/mutations": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Mutations */
+    get: operations["list_mutations_api_v1_regression_gate_mutations_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/policy": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Policy */
+    get: operations["get_policy_api_v1_regression_gate_policy_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_regression_gate_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/regression-gate/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Gate Selftest
+     * @description Run every labelled mutation through the gate (subprocesses; ~15 s).
+     */
+    post: operations["run_gate_selftest_api_v1_regression_gate_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/runs": {
     parameters: {
       query?: never
@@ -747,6 +923,45 @@ export interface components {
       /** Tool */
       tool: string
     }
+    /** CaseChange */
+    CaseChange: {
+      /** Baseline Pass */
+      baseline_pass: boolean
+      /** Baseline Tool Ok */
+      baseline_tool_ok: boolean
+      /** Candidate Pass */
+      candidate_pass: boolean | null
+      /** Candidate Status */
+      candidate_status: string
+      /** Candidate Tool Ok */
+      candidate_tool_ok: boolean | null
+      /** Case Id */
+      case_id: string
+      /**
+       * Codes Added
+       * @default []
+       */
+      codes_added: string[]
+      /**
+       * Codes Removed
+       * @default []
+       */
+      codes_removed: string[]
+      /** Critical */
+      critical: boolean
+      divergence?: components["schemas"]["Divergence"] | null
+      /** Error */
+      error?: string | null
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "regressed" | "improved" | "changed" | "unreplayable"
+      /** Pack */
+      pack: string
+      /** Stratum */
+      stratum: string
+    }
     /** CaseDetail */
     CaseDetail: {
       /** Agent Context */
@@ -811,6 +1026,12 @@ export interface components {
       grade: components["schemas"]["Grade"]
       trajectory: components["schemas"]["Trajectory"] | null
     }
+    /** CaseSideOut */
+    CaseSideOut: {
+      explanation: components["schemas"]["Explanation"] | null
+      outcome: components["schemas"]["ReplayOutcome"]
+      trajectory: components["schemas"]["Trajectory"] | null
+    }
     /** CaseSummary */
     CaseSummary: {
       difficulty: components["schemas"]["Difficulty"]
@@ -828,6 +1049,106 @@ export interface components {
       /** Tags */
       tags: string[]
     }
+    /** CheckCaseDetail */
+    CheckCaseDetail: {
+      candidate: components["schemas"]["CaseSideOut"]
+      /** Case Id */
+      case_id: string
+      /** Change */
+      change: ("regressed" | "improved" | "changed" | "unreplayable") | null
+      /** Critical */
+      critical: boolean
+      /** Divergence Help */
+      divergence_help: string | null
+      golden: components["schemas"]["CaseSideOut"]
+      /** Input */
+      input: string
+      /** Recorded Turns */
+      recorded_turns: number
+    }
+    /** CheckCaseRow */
+    CheckCaseRow: {
+      /** Baseline Pass */
+      baseline_pass: boolean
+      /** Baseline Tool Ok */
+      baseline_tool_ok: boolean
+      /** Behavior Changed */
+      behavior_changed: boolean
+      /** Candidate Pass */
+      candidate_pass: boolean
+      /** Candidate Status */
+      candidate_status: string
+      /** Candidate Tool Ok */
+      candidate_tool_ok: boolean
+      /** Case Id */
+      case_id: string
+      /** Change */
+      change: ("regressed" | "improved" | "changed" | "unreplayable") | null
+      /** Codes */
+      codes: string[]
+      /** Critical */
+      critical: boolean
+      divergence: components["schemas"]["Divergence"] | null
+      /** Error */
+      error: string | null
+      /** Pack */
+      pack: string
+      /** Stratum */
+      stratum: string
+      /** Tags */
+      tags: string[]
+    }
+    /** CheckRunIn */
+    CheckRunIn: {
+      /**
+       * Label
+       * @default ui:working-tree
+       */
+      label: string
+      /**
+       * Repeats
+       * @default 1
+       */
+      repeats: number
+      /**
+       * Strict
+       * @default false
+       */
+      strict: boolean
+      /**
+       * Threshold
+       * @description Override the tool-call accuracy max drop.
+       */
+      threshold?: number | null
+    }
+    /**
+     * CheckSummary
+     * @description One line of ``regression-gate checks`` / the UI's check list.
+     */
+    CheckSummary: {
+      /** Blocking Rules */
+      blocking_rules: string[]
+      /** Candidate Agent Versions */
+      candidate_agent_versions: {
+        [key: string]: string
+      }
+      /** Check Id */
+      check_id: string
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      decision: components["schemas"]["Decision"]
+      /** Headline */
+      headline: string
+      /** Label */
+      label: string
+      /** N Regressed */
+      n_regressed: number
+      /** N Unreplayable */
+      n_unreplayable: number
+    }
     /** CodeCount */
     CodeCount: {
       /** Cases */
@@ -837,6 +1158,59 @@ export interface components {
       /** Findings */
       findings: number
       severity: components["schemas"]["Severity"]
+    }
+    /** Comparison */
+    Comparison: {
+      /** Baseline Agent Versions */
+      baseline_agent_versions: {
+        [key: string]: string
+      }
+      /** Baseline Label */
+      baseline_label: string
+      /** Baseline Prompt Versions */
+      baseline_prompt_versions: {
+        [key: string]: string
+      }
+      /** Candidate Agent Versions */
+      candidate_agent_versions: {
+        [key: string]: string
+      }
+      /** Candidate Label */
+      candidate_label: string
+      /** Candidate Prompt Versions */
+      candidate_prompt_versions: {
+        [key: string]: string
+      }
+      /** Changes */
+      changes: components["schemas"]["CaseChange"][]
+      /** Drift */
+      drift: components["schemas"]["DriftSummary"][]
+      /** Errors */
+      errors: string[]
+      /** Flaky */
+      flaky: string[]
+      /** Golden */
+      golden: string
+      /** Golden Fingerprint */
+      golden_fingerprint: string
+      /** Metrics */
+      metrics: components["schemas"]["MetricComparison"][]
+      /** N Behavior Changed */
+      n_behavior_changed: number
+      /** N Cases */
+      n_cases: number
+      /** N Errors */
+      n_errors: number
+      /** N Flaky */
+      n_flaky: number
+      /** N Paired */
+      n_paired: number
+      /** N Unreplayable */
+      n_unreplayable: number
+      /** Strata */
+      strata: components["schemas"]["GateStratumDelta"][]
+      /** Suite */
+      suite: string
     }
     /** ContaminationReport */
     ContaminationReport: {
@@ -950,6 +1324,11 @@ export interface components {
       version: string
     }
     /**
+     * Decision
+     * @enum {string}
+     */
+    Decision: "pass" | "block"
+    /**
      * Difficulty
      * @enum {string}
      */
@@ -967,6 +1346,54 @@ export interface components {
       reason: string
       /** @default major */
       severity: components["schemas"]["Severity"]
+    }
+    /** Divergence */
+    Divergence: {
+      /** Detail */
+      detail: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "model"
+        | "system_prompt"
+        | "tools"
+        | "request_params"
+        | "user_input"
+        | "tool_result"
+        | "conversation"
+        | "extra_turn"
+        | "ended_early"
+      /** Turn */
+      turn: number
+    }
+    /** DriftSummary */
+    DriftSummary: {
+      /** Cases */
+      cases: number
+      /** Examples */
+      examples: string[]
+      /** Explanation */
+      explanation: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "model"
+        | "system_prompt"
+        | "tools"
+        | "request_params"
+        | "user_input"
+        | "tool_result"
+        | "conversation"
+        | "extra_turn"
+        | "ended_early"
+      /** Packs */
+      packs: {
+        [key: string]: number
+      }
     }
     /** DuplicateGroup */
     DuplicateGroup: {
@@ -1109,6 +1536,14 @@ export interface components {
       /** Step Index */
       step_index?: number | null
     }
+    /** FindingRef */
+    FindingRef: {
+      /** Code */
+      code: string
+      severity: components["schemas"]["Severity"]
+      /** Step Index */
+      step_index?: number | null
+    }
     /** ForbiddenCall */
     ForbiddenCall: {
       call: components["schemas"]["CallPattern"]
@@ -1116,6 +1551,273 @@ export interface components {
       reason: string
       /** @default critical */
       severity: components["schemas"]["Severity"]
+    }
+    /** GatePolicy */
+    GatePolicy: {
+      /**
+       * Alpha
+       * @default 0.05
+       */
+      alpha: number
+      /**
+       * Block On Critical Regression
+       * @default true
+       */
+      block_on_critical_regression: boolean
+      /**
+       * Block On Drift
+       * @default []
+       */
+      block_on_drift: (
+        | "model"
+        | "system_prompt"
+        | "tools"
+        | "request_params"
+        | "user_input"
+        | "tool_result"
+        | "conversation"
+        | "extra_turn"
+        | "ended_early"
+      )[]
+      /**
+       * Block On Flaky
+       * @default false
+       */
+      block_on_flaky: boolean
+      /**
+       * Bootstrap Resamples
+       * @default 10000
+       */
+      bootstrap_resamples: number
+      /**
+       * Critical Tags
+       * @default [
+       *       "controlled"
+       *     ]
+       */
+      critical_tags: string[]
+      /**
+       * Max Unreplayable
+       * @default 0
+       */
+      max_unreplayable: number
+      /**
+       * Min Paired
+       * @default 20
+       */
+      min_paired: number
+      /**
+       * Require Significance
+       * @default false
+       */
+      require_significance: boolean
+      /**
+       * Rules
+       * @default [
+       *       {
+       *         "action": "block",
+       *         "max_drop": 0.02,
+       *         "metric": "tool_call_accuracy"
+       *       },
+       *       {
+       *         "action": "block",
+       *         "max_drop": 0.02,
+       *         "metric": "pass_rate"
+       *       },
+       *       {
+       *         "action": "warn",
+       *         "max_drop": 0.02,
+       *         "metric": "answer_accuracy"
+       *       },
+       *       {
+       *         "action": "warn",
+       *         "max_drop": 0.02,
+       *         "metric": "state_accuracy"
+       *       }
+       *     ]
+       */
+      rules: components["schemas"]["MetricRule"][]
+      /**
+       * Seed
+       * @default 20260601
+       */
+      seed: number
+      /**
+       * Strict
+       * @default false
+       */
+      strict: boolean
+      /**
+       * Tool Call Codes
+       * @default [
+       *       "tool.",
+       *       "budget.",
+       *       "trajectory.",
+       *       "agent."
+       *     ]
+       */
+      tool_call_codes: string[]
+      /** @default major */
+      tool_call_min_severity: components["schemas"]["Severity"]
+    }
+    /** GatePolicyOut */
+    GatePolicyOut: {
+      /** Divergence Help */
+      divergence_help: {
+        [key: string]: string
+      }
+      /** Metric Labels */
+      metric_labels: {
+        [key: string]: string
+      }
+      policy: components["schemas"]["GatePolicy"]
+    }
+    /** GateReason */
+    GateReason: {
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: "block" | "warn" | "info"
+      /** Message */
+      message: string
+      /** Rule */
+      rule: string
+    }
+    /** GateReport */
+    GateReport: {
+      /** Check Id */
+      check_id: string
+      comparison: components["schemas"]["Comparison"]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      decision: components["schemas"]["Decision"]
+      /** Git Sha */
+      git_sha?: string | null
+      golden: components["schemas"]["GoldenSummary"]
+      /** Headline */
+      headline: string
+      /** Label */
+      label: string
+      policy: components["schemas"]["GatePolicy"]
+      /** Reasons */
+      reasons: components["schemas"]["GateReason"][]
+    }
+    /** GateSelfTest */
+    GateSelfTest: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Golden Fingerprint */
+      golden_fingerprint: string | null
+      /** Passed */
+      passed: boolean
+      /** Results */
+      results: components["schemas"]["MutationResult"][]
+    }
+    /** GateStratumDelta */
+    GateStratumDelta: {
+      /** Baseline */
+      baseline: number
+      /** Candidate */
+      candidate: number
+      /** Delta */
+      delta: number
+      /** N */
+      n: number
+      /** Regressions */
+      regressions: number
+      /** Stratum */
+      stratum: string
+    }
+    /** GoldenManifest */
+    GoldenManifest: {
+      /** Agent Versions */
+      agent_versions: {
+        [key: string]: string
+      }
+      /** Approved Pass */
+      approved_pass: number
+      /** Content Sha256 */
+      content_sha256: string
+      /** Counts */
+      counts?: {
+        [key: string]: number
+      }
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Driver */
+      driver: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Git Sha */
+      git_sha?: string | null
+      /** Grader */
+      grader: string
+      /** Model */
+      model: string
+      /** N Cases */
+      n_cases: number
+      /** Name */
+      name: string
+      /** Pack */
+      pack?: string | null
+      /** Prompt Versions */
+      prompt_versions: {
+        [key: string]: string
+      }
+      /**
+       * Schema Version
+       * @default 1
+       */
+      schema_version: string
+      split?: components["schemas"]["Split"] | null
+      /** Suite */
+      suite: string
+      /** Suite Fingerprint */
+      suite_fingerprint: string
+      /** Suite Version */
+      suite_version: string
+    }
+    /** GoldenOut */
+    GoldenOut: {
+      /** Grader Drift */
+      grader_drift: string[]
+      manifest: components["schemas"]["GoldenManifest"]
+      /** Strata */
+      strata: components["schemas"]["StratumCount"][]
+      /** Tags */
+      tags: {
+        [key: string]: number
+      }
+    }
+    /** GoldenSummary */
+    GoldenSummary: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Driver */
+      driver: string
+      /** Fingerprint */
+      fingerprint: string
+      /** Git Sha */
+      git_sha?: string | null
+      /** N Cases */
+      n_cases: number
+      /** Name */
+      name: string
+      /** Suite */
+      suite: string
     }
     /** Grade */
     Grade: {
@@ -1231,6 +1933,69 @@ export interface components {
       timestamp?: string
       usage?: components["schemas"]["TokenUsage"] | null
     }
+    /** MetricComparison */
+    MetricComparison: {
+      baseline: components["schemas"]["Estimate"]
+      candidate: components["schemas"]["Estimate"]
+      /** Delta */
+      delta: number
+      /** Delta Lower */
+      delta_lower: number
+      /** Delta Upper */
+      delta_upper: number
+      /**
+       * Improvements
+       * @default 0
+       */
+      improvements: number
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "binary" | "mean"
+      /**
+       * Metric
+       * @enum {string}
+       */
+      metric:
+        | "tool_call_accuracy"
+        | "pass_rate"
+        | "answer_accuracy"
+        | "state_accuracy"
+        | "step_recall"
+        | "step_precision"
+      /** N */
+      n: number
+      /** P Regression */
+      p_regression: number
+      /**
+       * Regressions
+       * @default 0
+       */
+      regressions: number
+    }
+    /** MetricRule */
+    MetricRule: {
+      /**
+       * Action
+       * @default block
+       * @enum {string}
+       */
+      action: "block" | "warn"
+      /** Max Drop */
+      max_drop: number
+      /**
+       * Metric
+       * @enum {string}
+       */
+      metric:
+        | "tool_call_accuracy"
+        | "pass_rate"
+        | "answer_accuracy"
+        | "state_accuracy"
+        | "step_recall"
+        | "step_precision"
+    }
     /** MetricScore */
     MetricScore: {
       /**
@@ -1247,6 +2012,77 @@ export interface components {
        * @default 1
        */
       weight: number
+    }
+    /** MutationOut */
+    MutationOut: {
+      /** Change */
+      change: string
+      /** Effect */
+      effect: string
+      expected: components["schemas"]["Decision"]
+      /** Expected Drift */
+      expected_drift: string[]
+      /** Expected Rules */
+      expected_rules: string[]
+      /** Expected Warnings */
+      expected_warnings: string[]
+      /** Files */
+      files: string[]
+      /** Id */
+      id: string
+      /** Title */
+      title: string
+    }
+    /** MutationResult */
+    MutationResult: {
+      actual: components["schemas"]["Decision"] | null
+      /**
+       * Actual Drift
+       * @default []
+       */
+      actual_drift: string[]
+      /**
+       * Actual Rules
+       * @default []
+       */
+      actual_rules: string[]
+      /** Change */
+      change: string
+      /** Check Id */
+      check_id?: string | null
+      /** Duration S */
+      duration_s: number
+      /** Effect */
+      effect: string
+      /** Exit Code */
+      exit_code: number
+      expected: components["schemas"]["Decision"]
+      /** Expected Drift */
+      expected_drift: string[]
+      /** Expected Rules */
+      expected_rules: string[]
+      /** Headline */
+      headline?: string | null
+      /** Mutation Id */
+      mutation_id: string
+      /** Ok */
+      ok: boolean
+      /** Pass Rate Delta */
+      pass_rate_delta?: number | null
+      /**
+       * Problems
+       * @default []
+       */
+      problems: string[]
+      /**
+       * Regressed
+       * @default 0
+       */
+      regressed: number
+      /** Title */
+      title: string
+      /** Tool Call Delta */
+      tool_call_delta?: number | null
     }
     /** OrderConstraint */
     OrderConstraint: {
@@ -1415,6 +2251,72 @@ export interface components {
       required: number
       /** Step Id */
       step_id: string
+    }
+    /** ReplayOutcome */
+    ReplayOutcome: {
+      /**
+       * Agreeing
+       * @default 1
+       */
+      agreeing: number
+      /** Answer Correct */
+      answer_correct?: boolean | null
+      /** Case Id */
+      case_id: string
+      /** Digest */
+      digest?: string | null
+      divergence?: components["schemas"]["Divergence"] | null
+      /** Error */
+      error?: string | null
+      /**
+       * Fallback Turns
+       * @default 0
+       */
+      fallback_turns: number
+      /**
+       * Findings
+       * @default []
+       */
+      findings: components["schemas"]["FindingRef"][]
+      /**
+       * Flaky
+       * @default false
+       */
+      flaky: boolean
+      /** Pack */
+      pack: string
+      /**
+       * Runs
+       * @default 1
+       */
+      runs: number
+      /**
+       * Score
+       * @default 0
+       */
+      score: number
+      /** State Correct */
+      state_correct?: boolean | null
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "ok" | "unreplayable" | "error"
+      /**
+       * Step Precision
+       * @default 0
+       */
+      step_precision: number
+      /**
+       * Step Recall
+       * @default 0
+       */
+      step_recall: number
+      /** Stratum */
+      stratum: string
+      /** Tags */
+      tags: string[]
+      verdict: components["schemas"]["Verdict"]
     }
     /** ResourceExpectation */
     ResourceExpectation: {
@@ -1718,6 +2620,15 @@ export interface components {
        * @default []
        */
       tags: string[]
+    }
+    /** StratumCount */
+    StratumCount: {
+      /** Cases */
+      cases: number
+      /** Critical */
+      critical: number
+      /** Stratum */
+      stratum: string
     }
     /** StratumDelta */
     StratumDelta: {
@@ -2382,6 +3293,255 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_checks_api_v1_regression_gate_checks_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CheckSummary"][]
+        }
+      }
+    }
+  }
+  run_working_tree_check_api_v1_regression_gate_checks_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CheckRunIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GateReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_check_api_v1_regression_gate_checks__check_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        check_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GateReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_check_cases_api_v1_regression_gate_checks__check_id__cases_get: {
+    parameters: {
+      query?: {
+        only?: "all" | "changed" | "regressed"
+      }
+      header?: never
+      path: {
+        check_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CheckCaseRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_check_case_api_v1_regression_gate_checks__check_id__cases__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        check_id: string
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CheckCaseDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_golden_api_v1_regression_gate_golden_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GoldenOut"]
+        }
+      }
+    }
+  }
+  list_mutations_api_v1_regression_gate_mutations_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MutationOut"][]
+        }
+      }
+    }
+  }
+  get_policy_api_v1_regression_gate_policy_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GatePolicyOut"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_regression_gate_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GateSelfTest"]
+        }
+      }
+    }
+  }
+  run_gate_selftest_api_v1_regression_gate_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["GateSelfTest"]
         }
       }
     }

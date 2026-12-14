@@ -103,6 +103,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "merge if tool-call accuracy drops by more than 2%.",
         shows="Treats evals as deployment gates that stop silent regressions.",
         key_metrics=("tool_call_accuracy_delta", "p_value", "gate_decision"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=7,

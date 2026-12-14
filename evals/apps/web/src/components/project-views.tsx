@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import { GoldenDatasetView } from "@/components/golden/golden-view"
+import { RegressionGateView } from "@/components/regression-gate/regression-gate-view"
 import { TrajectoryGraderView } from "@/components/trajectory/trajectory-view"
 
 /**
@@ -10,4 +11,5 @@ import { TrajectoryGraderView } from "@/components/trajectory/trajectory-view"
 export const PROJECT_VIEWS: Partial<Record<string, ComponentType>> = {
   "golden-dataset": GoldenDatasetView,
   "trajectory-grader": TrajectoryGraderView,
+  "regression-gate": RegressionGateView,
 }

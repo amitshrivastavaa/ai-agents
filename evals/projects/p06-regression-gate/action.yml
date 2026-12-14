@@ -1,0 +1,149 @@
+name: Agent regression gate
+description: >-
+  Replays the approved golden trajectories against this checkout's agents and
+  blocks the merge when tool-call accuracy (or another gated metric) drops past
+  the policy limit. Runs offline by default: no API keys, no model calls.
+author: Agent Eval Platform
+
+inputs:
+  working-directory:
+    description: The uv workspace that contains the regression-gate project.
+    default: evals
+  label:
+    description: Label stored with the check (defaults to pr-<number> or the ref name).
+    default: ""
+  policy:
+    description: Path to a gate policy TOML (relative to working-directory). Default is the packaged gate.toml.
+    default: ""
+  threshold:
+    description: Override the tool-call accuracy max drop, as a fraction (0.02 = 2 pp).
+    default: ""
+  repeats:
+    description: Replays per case; the verdict is a majority vote and disagreement is reported as flaky.
+    default: "1"
+  golden:
+    description: Golden store directory (relative to working-directory). Default is the packaged store.
+    default: ""
+  comment:
+    description: Upsert a PR comment with the report (same-repository PRs only).
+    default: "true"
+  fail-on-block:
+    description: Fail the job when the gate blocks. Set to "false" for a report-only rollout.
+    default: "true"
+  python-version:
+    description: Python used to run the gate.
+    default: "3.12"
+
+outputs:
+  decision:
+    description: '"pass" or "block" (empty if the gate errored).'
+    value: ${{ steps.gate.outputs.decision }}
+  check-id:
+    description: Content-addressed id of the check.
+    value: ${{ steps.gate.outputs.check-id }}
+  headline:
+    description: One-line summary of the decision.
+    value: ${{ steps.gate.outputs.headline }}
+  exit-code:
+    description: 0 pass, 1 block, 2 error.
+    value: ${{ steps.gate.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: ${{ inputs.working-directory }}/uv.lock
+
+    - name: Install the workspace
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: uv sync --all-packages --frozen
+
+    - name: Replay goldens and gate
+      id: gate
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      # Inputs go through the environment, never into the script text, so a
+      # crafted ref name or label cannot inject shell.
+      env:
+        RG_LABEL: ${{ inputs.label || (github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number)) || github.ref_name }}
+        RG_POLICY: ${{ inputs.policy }}
+        RG_THRESHOLD: ${{ inputs.threshold }}
+        RG_REPEATS: ${{ inputs.repeats }}
+        RG_GOLDEN: ${{ inputs.golden }}
+        RG_OUT: ${{ runner.temp }}/regression-gate
+        EVALKIT_DATA_DIR: ${{ runner.temp }}/regression-gate/data
+        EVALKIT_ENV: ci
+      run: |
+        mkdir -p "$RG_OUT"
+        args=()
+        if [ -n "$RG_GOLDEN" ]; then args+=(--golden "$RG_GOLDEN"); fi
+        args+=(check --label "$RG_LABEL" --repeats "$RG_REPEATS" --github
+               --markdown "$RG_OUT/report.md" --junit "$RG_OUT/junit.xml" --json "$RG_OUT/report.json")
+        if [ -n "$RG_POLICY" ]; then args+=(--policy "$RG_POLICY"); fi
+        if [ -n "$RG_THRESHOLD" ]; then args+=(--threshold "$RG_THRESHOLD"); fi
+        set +e
+        uv run regression-gate "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ "$code" -eq 2 ]; then
+          echo "::error title=Regression gate errored::The gate could not reach a decision (exit 2); see the log above."
+        elif [ "$code" -eq 1 ]; then
+          headline=$(uv run python -c 'import json, sys; print(json.load(open(sys.argv[1]))["headline"])' "$RG_OUT/report.json")
+          echo "::error title=Regression gate blocked::$headline"
+        fi
+
+    - name: Upload the report
+      if: always() && steps.gate.outputs.exit-code != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: regression-gate-report
+        path: ${{ runner.temp }}/regression-gate
+        if-no-files-found: ignore
+        retention-days: 30
+
+    - name: Comment on the pull request
+      # Forks get a read-only token; their report stays in the job summary.
+      if: >-
+        always() && inputs.comment == 'true' && github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        steps.gate.outputs.exit-code != '' && steps.gate.outputs.exit-code != '2'
+      uses: actions/github-script@v7
+      env:
+        RG_REPORT: ${{ runner.temp }}/regression-gate/report.md
+      with:
+        script: |
+          const fs = require("fs")
+          const marker = "<!-- regression-gate:report -->"
+          let body = fs.readFileSync(process.env.RG_REPORT, "utf8")
+          if (body.length > 65000) body = body.slice(0, 65000) + "\n\n…truncated; see the job summary."
+          const { owner, repo } = context.repo
+          const issue_number = context.payload.pull_request.number
+          const comments = await github.paginate(github.rest.issues.listComments, {
+            owner, repo, issue_number, per_page: 100,
+          })
+          const mine = comments.find(
+            (c) => c.user?.type === "Bot" && c.body?.startsWith(marker),
+          )
+          if (mine) {
+            await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body })
+          } else {
+            await github.rest.issues.createComment({ owner, repo, issue_number, body })
+          }
+
+    - name: Enforce the decision
+      if: always()
+      shell: bash
+      env:
+        RG_CODE: ${{ steps.gate.outputs.exit-code }}
+        RG_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
+      run: |
+        case "$RG_CODE" in
+          0) echo "Regression gate: PASS" ;;
+          1) if [ "$RG_FAIL_ON_BLOCK" = "true" ]; then exit 1; else echo "::warning::Regression gate blocked (report-only mode)"; fi ;;
+          *) exit 2 ;;
+        esac
