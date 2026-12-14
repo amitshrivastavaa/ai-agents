@@ -19,7 +19,7 @@ import subprocess
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol, runtime_checkable
 
 from evalkit.hashing import stable_hash
 from evalkit.logging import get_logger
@@ -33,6 +33,18 @@ from evalkit.storage.store import CaseResult, RunStore
 from evalkit.sut.protocol import AgentUnderTest, RunContext
 
 GraderFn = Callable[..., Grade]
+"""Grades a final output: ``grader(case, output, trajectory_id=...) -> Grade``."""
+
+
+@runtime_checkable
+class TrajectoryAwareGrader(Protocol):
+    """A grader that needs the whole trajectory (step-level grading), not just the output."""
+
+    id: str
+
+    def grade_trajectory(self, case: EvalCase, trajectory: Trajectory) -> Grade: ...
+
+
 LOG = get_logger("evalkit.runner")
 
 
@@ -70,7 +82,7 @@ def _error_grade(case: EvalCase, grader_id: str, message: str) -> Grade:
 async def run_suite(
     agent: AgentUnderTest,
     cases: Sequence[EvalCase],
-    grader: GraderFn,
+    grader: GraderFn | TrajectoryAwareGrader,
     *,
     run_id: str,
     project: str,
@@ -113,9 +125,12 @@ async def run_suite(
             trajectory: Trajectory | None = None
             try:
                 trajectory = await asyncio.wait_for(agent.run(case, ctx), timeout=timeout_s)
-                grade = grader(
-                    case, trajectory.final_output, trajectory_id=trajectory.trajectory_id
-                )
+                if isinstance(grader, TrajectoryAwareGrader):
+                    grade = grader.grade_trajectory(case, trajectory)
+                else:
+                    grade = grader(
+                        case, trajectory.final_output, trajectory_id=trajectory.trajectory_id
+                    )
             except TimeoutError:
                 grade = _error_grade(case, grader_id, f"timed out after {timeout_s:g}s")
             except Exception as exc:  # harness failure: record, never crash the suite

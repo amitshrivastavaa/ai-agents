@@ -52,6 +52,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "state incorrectly, even if the final answer is correct.",
         shows="Grades the reasoning journey — a right answer hiding wrong steps is an outage.",
         key_metrics=("tool_order_accuracy", "state_correctness", "right_answer_wrong_path_rate"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=3,

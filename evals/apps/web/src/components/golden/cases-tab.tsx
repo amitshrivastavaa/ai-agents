@@ -3,18 +3,12 @@
 import { Lock } from "lucide-react"
 import { useDeferredValue, useState } from "react"
 
+import { FilterSelect } from "@/components/app/filter-select"
 import { EmptyState, QueryError, TableSkeleton } from "@/components/app/query-state"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import {
   Sheet,
   SheetContent,
@@ -34,38 +28,9 @@ import type { CaseOut } from "@/lib/api/client"
 import { type CaseFilters, type DatasetKey, useCases, useManifest } from "@/lib/api/golden"
 
 const PAGE = 25
-const ALL = "__all__"
 
 type Split = NonNullable<CaseFilters["split"]>
 type Difficulty = NonNullable<CaseFilters["difficulty"]>
-
-function FilterSelect({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string
-  value: string | undefined
-  options: readonly string[]
-  onChange: (v: string | undefined) => void
-}) {
-  return (
-    <Select value={value ?? ALL} onValueChange={(v) => onChange(v === ALL ? undefined : v)}>
-      <SelectTrigger className="w-40" aria-label={label}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>All {label.toLowerCase()}</SelectItem>
-        {options.map((o) => (
-          <SelectItem key={o} value={o}>
-            {o}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  )
-}
 
 export function CasesTab({ dataset }: { dataset: DatasetKey }) {
   const manifest = useManifest(dataset)

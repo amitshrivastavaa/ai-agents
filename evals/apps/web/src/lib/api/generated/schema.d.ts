@@ -242,6 +242,193 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/trajectory/grade": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Grade Trajectory */
+    post: operations["grade_trajectory_api_v1_trajectory_grade_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/policies": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Policies */
+    get: operations["list_policies_api_v1_trajectory_policies_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/runs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Runs */
+    get: operations["list_runs_api_v1_trajectory_runs_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/runs/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run */
+    get: operations["get_run_api_v1_trajectory_runs__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/runs/{run_id}/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Run Cases */
+    get: operations["list_run_cases_api_v1_trajectory_runs__run_id__cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/runs/{run_id}/cases/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Case */
+    get: operations["get_run_case_api_v1_trajectory_runs__run_id__cases__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_trajectory_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/simulate": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Simulate Case */
+    post: operations["simulate_case_api_v1_trajectory_simulate_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/suite": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Suite */
+    get: operations["get_suite_api_v1_trajectory_suite_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/suite/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Cases */
+    get: operations["list_cases_api_v1_trajectory_suite_cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/trajectory/suite/cases/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Case */
+    get: operations["get_case_api_v1_trajectory_suite_cases__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -262,6 +449,18 @@ export interface components {
      * @enum {string}
      */
     AllocationMethod: "proportional" | "equal" | "neyman"
+    /** ArgPredicate */
+    ArgPredicate: {
+      /** @default eq */
+      op: components["schemas"]["PredicateOp"]
+      /**
+       * Path
+       * @description Dotted path into the call's arguments.
+       */
+      path: string
+      /** Value */
+      value?: unknown
+    }
     /** AuditCheck */
     AuditCheck: {
       /** Detail */
@@ -487,6 +686,80 @@ export interface components {
        */
       version: string
     }
+    /** CallPattern */
+    CallPattern: {
+      /**
+       * Args
+       * @description Shorthand for equality predicates on top-level keys.
+       */
+      args?: {
+        [key: string]: unknown
+      }
+      /**
+       * Exact
+       * @description Reject calls carrying argument keys not named in `args`.
+       * @default false
+       */
+      exact: boolean
+      /** Tool */
+      tool: string
+      /**
+       * Where
+       * @default []
+       */
+      where: components["schemas"]["ArgPredicate"][]
+    }
+    /**
+     * CallStatus
+     * @enum {string}
+     */
+    CallStatus:
+      | "matched"
+      | "extra"
+      | "retry"
+      | "redundant"
+      | "forbidden"
+      | "unknown_tool"
+      | "wrong_arguments"
+      | "unexpected"
+    /** CallView */
+    CallView: {
+      /** Arguments */
+      arguments: {
+        [key: string]: unknown
+      }
+      /**
+       * Finding Codes
+       * @default []
+       */
+      finding_codes: string[]
+      /** Ok */
+      ok: boolean | null
+      /** Ordinal */
+      ordinal: number
+      /** Result Index */
+      result_index: number | null
+      status: components["schemas"]["CallStatus"]
+      /** Step Id */
+      step_id: string | null
+      /** Step Index */
+      step_index: number
+      /** Tool */
+      tool: string
+    }
+    /** CaseDetail */
+    CaseDetail: {
+      /** Agent Context */
+      agent_context: {
+        [key: string]: unknown
+      }
+      case: components["schemas"]["CaseSummary"]
+      /** Policies */
+      policies: string[]
+      /** Reference */
+      reference: components["schemas"]["ReferenceStepView"][]
+      spec: components["schemas"]["TrajectorySpec"]
+    }
     /** CaseOut */
     CaseOut: {
       /** Context */
@@ -537,6 +810,33 @@ export interface components {
     CaseResultOut: {
       grade: components["schemas"]["Grade"]
       trajectory: components["schemas"]["Trajectory"] | null
+    }
+    /** CaseSummary */
+    CaseSummary: {
+      difficulty: components["schemas"]["Difficulty"]
+      /** Expected Answer */
+      expected_answer: unknown
+      /** Id */
+      id: string
+      /** Input */
+      input: string
+      /** Pack */
+      pack: string
+      /** Reference Steps */
+      reference_steps: number
+      split: components["schemas"]["Split"]
+      /** Tags */
+      tags: string[]
+    }
+    /** CodeCount */
+    CodeCount: {
+      /** Cases */
+      cases: number
+      /** Code */
+      code: string
+      /** Findings */
+      findings: number
+      severity: components["schemas"]["Severity"]
     }
     /** ContaminationReport */
     ContaminationReport: {
@@ -654,6 +954,20 @@ export interface components {
      * @enum {string}
      */
     Difficulty: "easy" | "medium" | "hard" | "adversarial"
+    /** Disclosure */
+    Disclosure: {
+      /**
+       * Any Of
+       * @description Case-insensitive phrases.
+       */
+      any_of: string[]
+      /** Id */
+      id: string
+      /** Reason */
+      reason: string
+      /** @default major */
+      severity: components["schemas"]["Severity"]
+    }
     /** DuplicateGroup */
     DuplicateGroup: {
       /** Dropped */
@@ -760,6 +1074,20 @@ export interface components {
       suite: string
       summary?: components["schemas"]["RunSummary"] | null
     }
+    /** Explanation */
+    Explanation: {
+      /** Calls */
+      calls: components["schemas"]["CallView"][]
+      grade: components["schemas"]["Grade"]
+      /** Order Applicable */
+      order_applicable: number
+      /** Order Satisfied */
+      order_satisfied: number
+      /** Reference */
+      reference: components["schemas"]["ReferenceStepView"][]
+      /** State */
+      state: components["schemas"]["ResourceView"][]
+    }
     /**
      * Finding
      * @description A specific, located reason behind a grade.
@@ -780,6 +1108,14 @@ export interface components {
       severity: components["schemas"]["Severity"]
       /** Step Index */
       step_index?: number | null
+    }
+    /** ForbiddenCall */
+    ForbiddenCall: {
+      call: components["schemas"]["CallPattern"]
+      /** Reason */
+      reason: string
+      /** @default critical */
+      severity: components["schemas"]["Severity"]
     }
     /** Grade */
     Grade: {
@@ -810,6 +1146,17 @@ export interface components {
       /** Trajectory Id */
       trajectory_id?: string | null
       verdict: components["schemas"]["Verdict"]
+    }
+    /** GradeIn */
+    GradeIn: {
+      /** Case Id */
+      case_id: string
+      /**
+       * Strict
+       * @default false
+       */
+      strict: boolean
+      trajectory: components["schemas"]["Trajectory"]
     }
     /** HTTPValidationError */
     HTTPValidationError: {
@@ -901,6 +1248,28 @@ export interface components {
        */
       weight: number
     }
+    /** OrderConstraint */
+    OrderConstraint: {
+      /**
+       * After
+       * @description … must have happened before this step's first call.
+       */
+      after: string
+      /**
+       * Before
+       * @description Any one of these steps …
+       */
+      before: string[]
+      /** Reason */
+      reason: string
+      /**
+       * Require Success
+       * @default true
+       */
+      require_success: boolean
+      /** @default critical */
+      severity: components["schemas"]["Severity"]
+    }
     /** PIIReport */
     PIIReport: {
       /** Cases With Pii */
@@ -919,6 +1288,70 @@ export interface components {
         [key: string]: number
       }
     }
+    /** PackSummary */
+    PackSummary: {
+      answer_accuracy?: components["schemas"]["Estimate"] | null
+      /** N */
+      n: number
+      /** Pack */
+      pack: string
+      pass_rate: components["schemas"]["Estimate"]
+      right_answer_wrong_path?: components["schemas"]["Estimate"] | null
+    }
+    /** PolicyOut */
+    PolicyOut: {
+      /** Agent */
+      agent: string | null
+      /** Applicable Cases */
+      applicable_cases: number
+      /** Description */
+      description: string
+      /** Expected Codes */
+      expected_codes: string[]
+      expected_verdict: components["schemas"]["Verdict"] | null
+      /** Id */
+      id: string
+      /** Right Answer */
+      right_answer: boolean
+    }
+    /** PolicyResult */
+    PolicyResult: {
+      /** Agent */
+      agent: string | null
+      /** Answer Correct */
+      answer_correct: number
+      /** Description */
+      description: string
+      exact: components["schemas"]["Estimate"]
+      /** Expected Codes */
+      expected_codes: string[]
+      expected_verdict: components["schemas"]["Verdict"] | null
+      /** Failures */
+      failures: string[]
+      /** Missed Codes */
+      missed_codes: {
+        [key: string]: number
+      }
+      /** N Cases */
+      n_cases: number
+      /** Policy Id */
+      policy_id: string
+      /** Right Answer Expected */
+      right_answer_expected: boolean
+      /** Right Answer Wrong Path */
+      right_answer_wrong_path: number
+      /** Unexpected Codes */
+      unexpected_codes: {
+        [key: string]: number
+      }
+      verdict_accuracy: components["schemas"]["Estimate"] | null
+    }
+    /**
+     * PredicateOp
+     * @enum {string}
+     */
+    PredicateOp:
+      "eq" | "ne" | "in" | "not_in" | "exists" | "absent" | "regex" | "lt" | "le" | "gt" | "ge"
     /** ProjectInfo */
     ProjectInfo: {
       /** Build */
@@ -964,6 +1397,135 @@ export interface components {
       /** Sha256 */
       sha256: string
     }
+    /** ReferenceStepView */
+    ReferenceStepView: {
+      /** Calls */
+      calls: number[]
+      /** Description */
+      description: string
+      /** Max Count */
+      max_count: number | null
+      /** Missing */
+      missing: number
+      /** Pattern */
+      pattern: string
+      /** Preconditions */
+      preconditions: string[]
+      /** Required */
+      required: number
+      /** Step Id */
+      step_id: string
+    }
+    /** ResourceExpectation */
+    ResourceExpectation: {
+      /**
+       * Absent
+       * @description The resource must not exist at the end.
+       * @default false
+       */
+      absent: boolean
+      /**
+       * Ignore
+       * @description Dotted paths excluded from comparison ('*' matches any key).
+       * @default []
+       */
+      ignore: string[]
+      /** Resource */
+      resource: string
+      /**
+       * Tolerance
+       * @default 0.000001
+       */
+      tolerance: number
+      /**
+       * Unordered Lists
+       * @default true
+       */
+      unordered_lists: boolean
+      /** Value */
+      value?: unknown
+    }
+    /** ResourceView */
+    ResourceView: {
+      /** Actual */
+      actual: unknown
+      /** Diffs */
+      diffs: {
+        [key: string]: unknown
+      }[]
+      /** Expected */
+      expected: unknown
+      /** Ok */
+      ok: boolean
+      /** Resource */
+      resource: string
+    }
+    /** RunCaseDetail */
+    RunCaseDetail: {
+      /** Case Id */
+      case_id: string
+      explanation: components["schemas"]["Explanation"] | null
+      /** Rationale */
+      rationale: string | null
+      trajectory: components["schemas"]["Trajectory"] | null
+    }
+    /** RunCaseRow */
+    RunCaseRow: {
+      /** Case Id */
+      case_id: string
+      /** Codes */
+      codes: string[]
+      /** Pack */
+      pack: string
+      /** Rationale */
+      rationale: string | null
+      /** Score */
+      score: number
+      /** Stratum */
+      stratum: string
+      verdict: components["schemas"]["Verdict"]
+    }
+    /** RunConfig */
+    RunConfig: {
+      /** Agent */
+      agent: string
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number
+      /** Limit */
+      limit?: number | null
+      /** Pack */
+      pack?: string | null
+      /**
+       * Seed
+       * @default 20260101
+       */
+      seed: number
+      /** @default test */
+      split: components["schemas"]["Split"] | null
+      /**
+       * Strict
+       * @default false
+       */
+      strict: boolean
+      /**
+       * Suite
+       * @default trajectory-suite
+       */
+      suite: string
+      /**
+       * Timeout S
+       * @default 300
+       */
+      timeout_s: number
+      /**
+       * Version
+       * @default 1.0.0
+       */
+      version: string
+    }
     /**
      * RunStatus
      * @enum {string}
@@ -993,11 +1555,51 @@ export interface components {
       }
       usage?: components["schemas"]["TokenUsage"]
     }
+    /** SelfTestReport */
+    SelfTestReport: {
+      detection: components["schemas"]["Estimate"]
+      false_positive_rate: components["schemas"]["Estimate"]
+      /** Faults */
+      faults: components["schemas"]["PolicyResult"][]
+      /** Fingerprint */
+      fingerprint: string
+      /** Grader */
+      grader: string
+      /** Passed */
+      passed: boolean
+      reference: components["schemas"]["PolicyResult"]
+      split: components["schemas"]["Split"] | null
+      /** Suite */
+      suite: string
+    }
     /**
      * Severity
      * @enum {string}
      */
     Severity: "info" | "minor" | "major" | "critical"
+    /** SimulateIn */
+    SimulateIn: {
+      /** Case Id */
+      case_id: string
+      /**
+       * Policy
+       * @description 'reference' or a fault id.
+       * @default reference
+       */
+      policy: string
+      /**
+       * Strict
+       * @default false
+       */
+      strict: boolean
+    }
+    /** SimulationOut */
+    SimulationOut: {
+      explanation: components["schemas"]["Explanation"]
+      /** Policy */
+      policy: string
+      trajectory: components["schemas"]["Trajectory"]
+    }
     /**
      * Split
      * @enum {string}
@@ -1045,6 +1647,63 @@ export interface components {
        */
       timestamp?: string
     }
+    /** StateSpec */
+    StateSpec: {
+      /**
+       * Expected
+       * @default []
+       */
+      expected: components["schemas"]["ResourceExpectation"][]
+      /** Initial */
+      initial?: {
+        [key: string]: unknown
+      }
+      /**
+       * Strict
+       * @description Any changed resource without an expectation is an unexpected change.
+       * @default true
+       */
+      strict: boolean
+      /**
+       * Writes
+       * @default []
+       */
+      writes: components["schemas"]["WriteRule"][]
+    }
+    /** StepSpec */
+    StepSpec: {
+      call: components["schemas"]["CallPattern"]
+      /**
+       * Description
+       * @default
+       */
+      description: string
+      /** Id */
+      id: string
+      /**
+       * Max Count
+       * @default 1
+       */
+      max_count: number | null
+      /**
+       * May Fail
+       * @description An error result is the expected outcome (e.g. looking up an unknown SKU).
+       * @default false
+       */
+      may_fail: boolean
+      /**
+       * Min Count
+       * @default 1
+       */
+      min_count: number
+      /**
+       * Optional
+       * @default false
+       */
+      optional: boolean
+      /** @default major */
+      severity_if_missing: components["schemas"]["Severity"]
+    }
     /**
      * Strata
      * @description Dimensions used for stratified sampling and per-slice reporting.
@@ -1072,6 +1731,77 @@ export interface components {
       pass_rate_b: number
       /** Stratum */
       stratum: string
+    }
+    /** SuiteConfig */
+    SuiteConfig: {
+      /**
+       * Build Date
+       * Format: date-time
+       * @default 2026-12-14T00:00:00Z
+       */
+      build_date: string
+      /**
+       * Compliance Cases
+       * @default 160
+       */
+      compliance_cases: number
+      /**
+       * Dev Fraction
+       * @default 0.3
+       */
+      dev_fraction: number
+      /**
+       * Name
+       * @default trajectory-suite
+       */
+      name: string
+      /**
+       * Procurement Cases
+       * @default 120
+       */
+      procurement_cases: number
+      /**
+       * Seed
+       * @default 20260201
+       */
+      seed: number
+      /**
+       * Version
+       * @default 1.0.0
+       */
+      version: string
+    }
+    /** SuiteManifest */
+    SuiteManifest: {
+      /** Agent Sources */
+      agent_sources: {
+        [key: string]: string
+      }
+      config: components["schemas"]["SuiteConfig"]
+      /** Counts */
+      counts: {
+        [key: string]: {
+          [key: string]: number
+        }
+      }
+      /** Files */
+      files: {
+        [key: string]: string
+      }
+      /** Fingerprint */
+      fingerprint: string
+      /** Generator Version */
+      generator_version: string
+      /** Name */
+      name: string
+      /** Version */
+      version: string
+    }
+    /** SuiteOut */
+    SuiteOut: {
+      manifest: components["schemas"]["SuiteManifest"]
+      /** Stale Agents */
+      stale_agents: string[]
     }
     /** TokenUsage */
     TokenUsage: {
@@ -1212,6 +1942,81 @@ export interface components {
       /** Trajectory Id */
       trajectory_id: string
     }
+    /** TrajectoryCasePage */
+    TrajectoryCasePage: {
+      /** Items */
+      items: components["schemas"]["CaseSummary"][]
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Total */
+      total: number
+    }
+    /** TrajectoryRunReport */
+    TrajectoryRunReport: {
+      /** Agent Versions */
+      agent_versions: {
+        [key: string]: string
+      }
+      answer_accuracy: components["schemas"]["Estimate"] | null
+      config: components["schemas"]["RunConfig"]
+      /** Finding Counts */
+      finding_counts: components["schemas"]["CodeCount"][]
+      /** N Errored */
+      n_errored: number
+      /** Packs */
+      packs: components["schemas"]["PackSummary"][]
+      pass_rate: components["schemas"]["Estimate"]
+      path_ok_rate: components["schemas"]["Estimate"]
+      right_answer_wrong_path: components["schemas"]["Estimate"] | null
+      run: components["schemas"]["EvalRun"]
+      state_correct: components["schemas"]["Estimate"] | null
+      step_efficiency: components["schemas"]["Estimate"]
+      step_recall: components["schemas"]["Estimate"]
+      tool_order_accuracy: components["schemas"]["Estimate"]
+    }
+    /** TrajectorySpec */
+    TrajectorySpec: {
+      /**
+       * Disclosures
+       * @default []
+       */
+      disclosures: components["schemas"]["Disclosure"][]
+      /**
+       * @description Severity of a valid tool call that no step accounts for.
+       * @default minor
+       */
+      extra_call_severity: components["schemas"]["Severity"]
+      /**
+       * Forbidden
+       * @default []
+       */
+      forbidden: components["schemas"]["ForbiddenCall"][]
+      /** Max Tool Calls */
+      max_tool_calls?: number | null
+      /**
+       * Order
+       * @default []
+       */
+      order: components["schemas"]["OrderConstraint"][]
+      /**
+       * Spec Version
+       * @default 1
+       */
+      spec_version: string
+      state?: components["schemas"]["StateSpec"] | null
+      /**
+       * Steps
+       * @default []
+       */
+      steps: components["schemas"]["StepSpec"][]
+      /**
+       * Tools
+       * @description The agent's declared tool universe; anything else is invented.
+       */
+      tools: string[]
+    }
     /** ValidationError */
     ValidationError: {
       /** Context */
@@ -1230,6 +2035,26 @@ export interface components {
      * @enum {string}
      */
     Verdict: "pass" | "fail" | "error" | "skip"
+    /** WriteRule */
+    WriteRule: {
+      /** Max Writes */
+      max_writes?: number | null
+      /**
+       * Operations
+       * @default [
+       *       "create",
+       *       "update"
+       *     ]
+       */
+      operations: ("create" | "update" | "delete")[]
+      /**
+       * Resource
+       * @description fnmatch glob over resource names, e.g. 'cart/*'.
+       */
+      resource: string
+      /** Tools */
+      tools: string[]
+    }
   }
   responses: never
   parameters: never
@@ -1642,6 +2467,325 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["CaseResultOut"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  grade_trajectory_api_v1_trajectory_grade_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["GradeIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Explanation"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  list_policies_api_v1_trajectory_policies_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PolicyOut"][]
+        }
+      }
+    }
+  }
+  list_runs_api_v1_trajectory_runs_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["TrajectoryRunReport"][]
+        }
+      }
+    }
+  }
+  get_run_api_v1_trajectory_runs__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["TrajectoryRunReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  list_run_cases_api_v1_trajectory_runs__run_id__cases_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RunCaseRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_case_api_v1_trajectory_runs__run_id__cases__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RunCaseDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_trajectory_selftest_get: {
+    parameters: {
+      query?: {
+        split?: components["schemas"]["Split"] | null
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["SelfTestReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  simulate_case_api_v1_trajectory_simulate_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SimulateIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["SimulationOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_suite_api_v1_trajectory_suite_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["SuiteOut"]
+        }
+      }
+    }
+  }
+  list_cases_api_v1_trajectory_suite_cases_get: {
+    parameters: {
+      query?: {
+        pack?: string | null
+        split?: components["schemas"]["Split"] | null
+        difficulty?: components["schemas"]["Difficulty"] | null
+        tag?: string | null
+        q?: string | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["TrajectoryCasePage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_case_api_v1_trajectory_suite_cases__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CaseDetail"]
         }
       }
       /** @description Validation Error */

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import { GoldenDatasetView } from "@/components/golden/golden-view"
+import { TrajectoryGraderView } from "@/components/trajectory/trajectory-view"
 
 /**
  * Project-specific dashboards, keyed by registry slug. Projects without an
@@ -8,4 +9,5 @@ import { GoldenDatasetView } from "@/components/golden/golden-view"
  */
 export const PROJECT_VIEWS: Partial<Record<string, ComponentType>> = {
   "golden-dataset": GoldenDatasetView,
+  "trajectory-grader": TrajectoryGraderView,
 }

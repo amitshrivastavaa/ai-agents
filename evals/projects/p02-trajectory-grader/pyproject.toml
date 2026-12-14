@@ -3,7 +3,7 @@ name = "trajectory-grader"
 version = "0.1.0"
 description = "Agent Eval Platform — Project 02."
 requires-python = ">=3.12"
-dependencies = ["evalkit"]
+dependencies = ["evalkit[anthropic]"]
 
 [project.scripts]
 trajectory-grader = "trajectory_grader.cli:main"

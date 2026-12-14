@@ -2000,11 +2000,11 @@ name = "trajectory-grader"
 version = "0.1.0"
 source = { editable = "projects/p02-trajectory-grader" }
 dependencies = [
-    { name = "evalkit" },
+    { name = "evalkit", extra = ["anthropic"] },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "evalkit", editable = "packages/evalkit" }]
+requires-dist = [{ name = "evalkit", extras = ["anthropic"], editable = "packages/evalkit" }]
 
 [[package]]
 name = "truststore"

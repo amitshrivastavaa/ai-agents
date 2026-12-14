@@ -16,7 +16,7 @@
     "package": "trajectory_grader",
     "shows": "Grades the reasoning journey \u2014 a right answer hiding wrong steps is an outage.",
     "slug": "trajectory-grader",
-    "status": "planned",
+    "status": "ready",
     "title": "Step-Level Trajectory Grader"
   },
   {

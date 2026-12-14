@@ -69,6 +69,12 @@ class Settings(BaseSettings):
         "When unset, manifests carry a SHA-256 integrity digest but no signature.",
     )
 
+    agents_root: Path | None = Field(
+        default=None,
+        description="Checkout containing the repository's `agents/` and `lib/` packages (the "
+        "systems under test). Discovered from the workspace when unset.",
+    )
+
     expose_holdout: bool = Field(
         default=False,
         description="Serve holdout-split case contents over the API. Off by default: a "

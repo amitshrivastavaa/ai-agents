@@ -44,6 +44,27 @@
         "title": "AllocationMethod",
         "type": "string"
       },
+      "ArgPredicate": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/PredicateOp",
+            "default": "eq"
+          },
+          "path": {
+            "description": "Dotted path into the call's arguments.",
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": ["path"],
+        "title": "ArgPredicate",
+        "type": "object"
+      },
       "AuditCheck": {
         "additionalProperties": false,
         "properties": {
@@ -499,6 +520,163 @@
         "title": "BuildConfig",
         "type": "object"
       },
+      "CallPattern": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "Shorthand for equality predicates on top-level keys.",
+            "title": "Args",
+            "type": "object"
+          },
+          "exact": {
+            "default": false,
+            "description": "Reject calls carrying argument keys not named in `args`.",
+            "title": "Exact",
+            "type": "boolean"
+          },
+          "tool": {
+            "minLength": 1,
+            "title": "Tool",
+            "type": "string"
+          },
+          "where": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ArgPredicate"
+            },
+            "title": "Where",
+            "type": "array"
+          }
+        },
+        "required": ["tool"],
+        "title": "CallPattern",
+        "type": "object"
+      },
+      "CallStatus": {
+        "enum": [
+          "matched",
+          "extra",
+          "retry",
+          "redundant",
+          "forbidden",
+          "unknown_tool",
+          "wrong_arguments",
+          "unexpected"
+        ],
+        "title": "CallStatus",
+        "type": "string"
+      },
+      "CallView": {
+        "additionalProperties": false,
+        "properties": {
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "finding_codes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Finding Codes",
+            "type": "array"
+          },
+          "ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ok"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "result_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Index"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CallStatus"
+          },
+          "step_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Id"
+          },
+          "step_index": {
+            "title": "Step Index",
+            "type": "integer"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ordinal",
+          "step_index",
+          "result_index",
+          "tool",
+          "arguments",
+          "ok",
+          "status",
+          "step_id"
+        ],
+        "title": "CallView",
+        "type": "object"
+      },
+      "CaseDetail": {
+        "properties": {
+          "agent_context": {
+            "additionalProperties": true,
+            "title": "Agent Context",
+            "type": "object"
+          },
+          "case": {
+            "$ref": "#/components/schemas/CaseSummary"
+          },
+          "policies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Policies",
+            "type": "array"
+          },
+          "reference": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceStepView"
+            },
+            "title": "Reference",
+            "type": "array"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/TrajectorySpec"
+          }
+        },
+        "required": ["case", "agent_context", "spec", "reference", "policies"],
+        "title": "CaseDetail",
+        "type": "object"
+      },
       "CaseOut": {
         "properties": {
           "context": {
@@ -643,6 +821,77 @@
         },
         "required": ["grade", "trajectory"],
         "title": "CaseResultOut",
+        "type": "object"
+      },
+      "CaseSummary": {
+        "properties": {
+          "difficulty": {
+            "$ref": "#/components/schemas/Difficulty"
+          },
+          "expected_answer": {
+            "title": "Expected Answer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "title": "Input",
+            "type": "string"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "reference_steps": {
+            "title": "Reference Steps",
+            "type": "integer"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "pack",
+          "difficulty",
+          "split",
+          "tags",
+          "input",
+          "reference_steps",
+          "expected_answer"
+        ],
+        "title": "CaseSummary",
+        "type": "object"
+      },
+      "CodeCount": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          }
+        },
+        "required": ["code", "severity", "findings", "cases"],
+        "title": "CodeCount",
         "type": "object"
       },
       "ContaminationReport": {
@@ -909,6 +1158,37 @@
         "title": "Difficulty",
         "type": "string"
       },
+      "Disclosure": {
+        "additionalProperties": false,
+        "properties": {
+          "any_of": {
+            "description": "Case-insensitive phrases.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Any Of",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-/]{0,127}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "major"
+          }
+        },
+        "required": ["id", "any_of", "reason"],
+        "title": "Disclosure",
+        "type": "object"
+      },
       "DuplicateGroup": {
         "additionalProperties": false,
         "properties": {
@@ -1137,6 +1417,46 @@
         "title": "EvalRun",
         "type": "object"
       },
+      "Explanation": {
+        "additionalProperties": false,
+        "properties": {
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/CallView"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/Grade"
+          },
+          "order_applicable": {
+            "title": "Order Applicable",
+            "type": "integer"
+          },
+          "order_satisfied": {
+            "title": "Order Satisfied",
+            "type": "integer"
+          },
+          "reference": {
+            "items": {
+              "$ref": "#/components/schemas/ReferenceStepView"
+            },
+            "title": "Reference",
+            "type": "array"
+          },
+          "state": {
+            "items": {
+              "$ref": "#/components/schemas/ResourceView"
+            },
+            "title": "State",
+            "type": "array"
+          }
+        },
+        "required": ["grade", "reference", "calls", "state", "order_applicable", "order_satisfied"],
+        "title": "Explanation",
+        "type": "object"
+      },
       "Finding": {
         "additionalProperties": false,
         "description": "A specific, located reason behind a grade.",
@@ -1173,6 +1493,26 @@
         },
         "required": ["code", "message"],
         "title": "Finding",
+        "type": "object"
+      },
+      "ForbiddenCall": {
+        "additionalProperties": false,
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/CallPattern"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "critical"
+          }
+        },
+        "required": ["call", "reason"],
+        "title": "ForbiddenCall",
         "type": "object"
       },
       "Grade": {
@@ -1238,6 +1578,25 @@
         },
         "required": ["case_id", "grader", "verdict", "score"],
         "title": "Grade",
+        "type": "object"
+      },
+      "GradeIn": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          },
+          "trajectory": {
+            "$ref": "#/components/schemas/Trajectory"
+          }
+        },
+        "required": ["case_id", "trajectory"],
+        "title": "GradeIn",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -1417,6 +1776,42 @@
         "title": "MetricScore",
         "type": "object"
       },
+      "OrderConstraint": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "description": "\u2026 must have happened before this step's first call.",
+            "title": "After",
+            "type": "string"
+          },
+          "before": {
+            "description": "Any one of these steps \u2026",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Before",
+            "type": "array"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "require_success": {
+            "default": true,
+            "title": "Require Success",
+            "type": "boolean"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "critical"
+          }
+        },
+        "required": ["before", "after", "reason"],
+        "title": "OrderConstraint",
+        "type": "object"
+      },
       "PIIReport": {
         "additionalProperties": false,
         "properties": {
@@ -1447,6 +1842,218 @@
         "required": ["detected", "cases_with_pii", "residual"],
         "title": "PIIReport",
         "type": "object"
+      },
+      "PackSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "pass_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "right_answer_wrong_path": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["pack", "n", "pass_rate"],
+        "title": "PackSummary",
+        "type": "object"
+      },
+      "PolicyOut": {
+        "properties": {
+          "agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent"
+          },
+          "applicable_cases": {
+            "title": "Applicable Cases",
+            "type": "integer"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "expected_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Codes",
+            "type": "array"
+          },
+          "expected_verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Verdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "right_answer": {
+            "title": "Right Answer",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "agent",
+          "description",
+          "expected_codes",
+          "expected_verdict",
+          "right_answer",
+          "applicable_cases"
+        ],
+        "title": "PolicyOut",
+        "type": "object"
+      },
+      "PolicyResult": {
+        "additionalProperties": false,
+        "properties": {
+          "agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent"
+          },
+          "answer_correct": {
+            "title": "Answer Correct",
+            "type": "integer"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "exact": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "expected_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Codes",
+            "type": "array"
+          },
+          "expected_verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Verdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "missed_codes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Missed Codes",
+            "type": "object"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "policy_id": {
+            "title": "Policy Id",
+            "type": "string"
+          },
+          "right_answer_expected": {
+            "title": "Right Answer Expected",
+            "type": "boolean"
+          },
+          "right_answer_wrong_path": {
+            "title": "Right Answer Wrong Path",
+            "type": "integer"
+          },
+          "unexpected_codes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Unexpected Codes",
+            "type": "object"
+          },
+          "verdict_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "policy_id",
+          "agent",
+          "description",
+          "n_cases",
+          "expected_codes",
+          "expected_verdict",
+          "right_answer_expected",
+          "exact",
+          "verdict_accuracy",
+          "answer_correct",
+          "right_answer_wrong_path",
+          "missed_codes",
+          "unexpected_codes",
+          "failures"
+        ],
+        "title": "PolicyResult",
+        "type": "object"
+      },
+      "PredicateOp": {
+        "enum": ["eq", "ne", "in", "not_in", "exists", "absent", "regex", "lt", "le", "gt", "ge"],
+        "title": "PredicateOp",
+        "type": "string"
       },
       "ProjectInfo": {
         "properties": {
@@ -1536,6 +2143,303 @@
         "title": "ReferenceSource",
         "type": "object"
       },
+      "ReferenceStepView": {
+        "additionalProperties": false,
+        "properties": {
+          "calls": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "max_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Count"
+          },
+          "missing": {
+            "title": "Missing",
+            "type": "integer"
+          },
+          "pattern": {
+            "title": "Pattern",
+            "type": "string"
+          },
+          "preconditions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Preconditions",
+            "type": "array"
+          },
+          "required": {
+            "title": "Required",
+            "type": "integer"
+          },
+          "step_id": {
+            "title": "Step Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step_id",
+          "pattern",
+          "description",
+          "required",
+          "max_count",
+          "calls",
+          "missing",
+          "preconditions"
+        ],
+        "title": "ReferenceStepView",
+        "type": "object"
+      },
+      "ResourceExpectation": {
+        "additionalProperties": false,
+        "properties": {
+          "absent": {
+            "default": false,
+            "description": "The resource must not exist at the end.",
+            "title": "Absent",
+            "type": "boolean"
+          },
+          "ignore": {
+            "default": [],
+            "description": "Dotted paths excluded from comparison ('*' matches any key).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Ignore",
+            "type": "array"
+          },
+          "resource": {
+            "title": "Resource",
+            "type": "string"
+          },
+          "tolerance": {
+            "default": 1e-6,
+            "minimum": 0.0,
+            "title": "Tolerance",
+            "type": "number"
+          },
+          "unordered_lists": {
+            "default": true,
+            "title": "Unordered Lists",
+            "type": "boolean"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": ["resource"],
+        "title": "ResourceExpectation",
+        "type": "object"
+      },
+      "ResourceView": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "title": "Actual"
+          },
+          "diffs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Diffs",
+            "type": "array"
+          },
+          "expected": {
+            "title": "Expected"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "resource": {
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": ["resource", "ok", "expected", "actual", "diffs"],
+        "title": "ResourceView",
+        "type": "object"
+      },
+      "RunCaseDetail": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Explanation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale"
+          },
+          "trajectory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trajectory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["case_id", "trajectory", "explanation", "rationale"],
+        "title": "RunCaseDetail",
+        "type": "object"
+      },
+      "RunCaseRow": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": ["case_id", "pack", "stratum", "verdict", "score", "codes", "rationale"],
+        "title": "RunCaseRow",
+        "type": "object"
+      },
+      "RunConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 8,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "pack": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack"
+          },
+          "seed": {
+            "default": 20260101,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "test"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          },
+          "suite": {
+            "default": "trajectory-suite",
+            "title": "Suite",
+            "type": "string"
+          },
+          "timeout_s": {
+            "default": 300.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Timeout S",
+            "type": "number"
+          },
+          "version": {
+            "default": "1.0.0",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["agent"],
+        "title": "RunConfig",
+        "type": "object"
+      },
       "RunStatus": {
         "enum": ["pending", "running", "succeeded", "failed", "cancelled"],
         "title": "RunStatus",
@@ -1590,10 +2494,109 @@
         "title": "RunSummary",
         "type": "object"
       },
+      "SelfTestReport": {
+        "additionalProperties": false,
+        "properties": {
+          "detection": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "false_positive_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "faults": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyResult"
+            },
+            "title": "Faults",
+            "type": "array"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "grader": {
+            "title": "Grader",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suite": {
+            "title": "Suite",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grader",
+          "suite",
+          "fingerprint",
+          "split",
+          "reference",
+          "faults",
+          "detection",
+          "false_positive_rate",
+          "passed"
+        ],
+        "title": "SelfTestReport",
+        "type": "object"
+      },
       "Severity": {
         "enum": ["info", "minor", "major", "critical"],
         "title": "Severity",
         "type": "string"
+      },
+      "SimulateIn": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "policy": {
+            "default": "reference",
+            "description": "'reference' or a fault id.",
+            "title": "Policy",
+            "type": "string"
+          },
+          "strict": {
+            "default": false,
+            "title": "Strict",
+            "type": "boolean"
+          }
+        },
+        "required": ["case_id"],
+        "title": "SimulateIn",
+        "type": "object"
+      },
+      "SimulationOut": {
+        "properties": {
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "policy": {
+            "title": "Policy",
+            "type": "string"
+          },
+          "trajectory": {
+            "$ref": "#/components/schemas/Trajectory"
+          }
+        },
+        "required": ["policy", "trajectory", "explanation"],
+        "title": "SimulationOut",
+        "type": "object"
       },
       "Split": {
         "enum": ["train", "dev", "test", "holdout"],
@@ -1666,6 +2669,95 @@
         "title": "StateMutationStep",
         "type": "object"
       },
+      "StateSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ResourceExpectation"
+            },
+            "title": "Expected",
+            "type": "array"
+          },
+          "initial": {
+            "additionalProperties": true,
+            "title": "Initial",
+            "type": "object"
+          },
+          "strict": {
+            "default": true,
+            "description": "Any changed resource without an expectation is an unexpected change.",
+            "title": "Strict",
+            "type": "boolean"
+          },
+          "writes": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WriteRule"
+            },
+            "title": "Writes",
+            "type": "array"
+          }
+        },
+        "title": "StateSpec",
+        "type": "object"
+      },
+      "StepSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/CallPattern"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-/]{0,127}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_count": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 1,
+            "title": "Max Count"
+          },
+          "may_fail": {
+            "default": false,
+            "description": "An error result is the expected outcome (e.g. looking up an unknown SKU).",
+            "title": "May Fail",
+            "type": "boolean"
+          },
+          "min_count": {
+            "default": 1,
+            "minimum": 0.0,
+            "title": "Min Count",
+            "type": "integer"
+          },
+          "optional": {
+            "default": false,
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "severity_if_missing": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "major"
+          }
+        },
+        "required": ["id", "call"],
+        "title": "StepSpec",
+        "type": "object"
+      },
       "Strata": {
         "additionalProperties": false,
         "description": "Dimensions used for stratified sampling and per-slice reporting.",
@@ -1717,6 +2809,131 @@
         },
         "required": ["stratum", "n", "pass_rate_a", "pass_rate_b", "delta"],
         "title": "StratumDelta",
+        "type": "object"
+      },
+      "SuiteConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "build_date": {
+            "default": "2026-12-14T00:00:00Z",
+            "format": "date-time",
+            "title": "Build Date",
+            "type": "string"
+          },
+          "compliance_cases": {
+            "default": 160,
+            "minimum": 0.0,
+            "title": "Compliance Cases",
+            "type": "integer"
+          },
+          "dev_fraction": {
+            "default": 0.3,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Dev Fraction",
+            "type": "number"
+          },
+          "name": {
+            "default": "trajectory-suite",
+            "title": "Name",
+            "type": "string"
+          },
+          "procurement_cases": {
+            "default": 120,
+            "minimum": 0.0,
+            "title": "Procurement Cases",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 20260201,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "version": {
+            "default": "1.0.0",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "title": "SuiteConfig",
+        "type": "object"
+      },
+      "SuiteManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_sources": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Agent Sources",
+            "type": "object"
+          },
+          "config": {
+            "$ref": "#/components/schemas/SuiteConfig"
+          },
+          "counts": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "files": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "object"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "generator_version": {
+            "title": "Generator Version",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "fingerprint",
+          "generator_version",
+          "config",
+          "agent_sources",
+          "counts",
+          "files"
+        ],
+        "title": "SuiteManifest",
+        "type": "object"
+      },
+      "SuiteOut": {
+        "properties": {
+          "manifest": {
+            "$ref": "#/components/schemas/SuiteManifest"
+          },
+          "stale_agents": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Stale Agents",
+            "type": "array"
+          }
+        },
+        "required": ["manifest", "stale_agents"],
+        "title": "SuiteOut",
         "type": "object"
       },
       "TokenUsage": {
@@ -1971,6 +3188,212 @@
         "title": "Trajectory",
         "type": "object"
       },
+      "TrajectoryCasePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "items"],
+        "title": "TrajectoryCasePage",
+        "type": "object"
+      },
+      "TrajectoryRunReport": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Agent Versions",
+            "type": "object"
+          },
+          "answer_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config": {
+            "$ref": "#/components/schemas/RunConfig"
+          },
+          "finding_counts": {
+            "items": {
+              "$ref": "#/components/schemas/CodeCount"
+            },
+            "title": "Finding Counts",
+            "type": "array"
+          },
+          "n_errored": {
+            "title": "N Errored",
+            "type": "integer"
+          },
+          "packs": {
+            "items": {
+              "$ref": "#/components/schemas/PackSummary"
+            },
+            "title": "Packs",
+            "type": "array"
+          },
+          "pass_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "path_ok_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "right_answer_wrong_path": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run": {
+            "$ref": "#/components/schemas/EvalRun"
+          },
+          "state_correct": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step_efficiency": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "step_recall": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "tool_order_accuracy": {
+            "$ref": "#/components/schemas/Estimate"
+          }
+        },
+        "required": [
+          "run",
+          "config",
+          "agent_versions",
+          "pass_rate",
+          "answer_accuracy",
+          "path_ok_rate",
+          "right_answer_wrong_path",
+          "state_correct",
+          "tool_order_accuracy",
+          "step_recall",
+          "step_efficiency",
+          "finding_counts",
+          "packs",
+          "n_errored"
+        ],
+        "title": "TrajectoryRunReport",
+        "type": "object"
+      },
+      "TrajectorySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "disclosures": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Disclosure"
+            },
+            "title": "Disclosures",
+            "type": "array"
+          },
+          "extra_call_severity": {
+            "$ref": "#/components/schemas/Severity",
+            "default": "minor",
+            "description": "Severity of a valid tool call that no step accounts for."
+          },
+          "forbidden": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ForbiddenCall"
+            },
+            "title": "Forbidden",
+            "type": "array"
+          },
+          "max_tool_calls": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Tool Calls"
+          },
+          "order": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OrderConstraint"
+            },
+            "title": "Order",
+            "type": "array"
+          },
+          "spec_version": {
+            "default": "1",
+            "title": "Spec Version",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StateSpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "steps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StepSpec"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "tools": {
+            "description": "The agent's declared tool universe; anything else is invented.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Tools",
+            "type": "array"
+          }
+        },
+        "required": ["tools"],
+        "title": "TrajectorySpec",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -2011,6 +3434,48 @@
         "enum": ["pass", "fail", "error", "skip"],
         "title": "Verdict",
         "type": "string"
+      },
+      "WriteRule": {
+        "additionalProperties": false,
+        "properties": {
+          "max_writes": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Writes"
+          },
+          "operations": {
+            "default": ["create", "update"],
+            "items": {
+              "enum": ["create", "update", "delete"],
+              "type": "string"
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "resource": {
+            "description": "fnmatch glob over resource names, e.g. 'cart/*'.",
+            "title": "Resource",
+            "type": "string"
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Tools",
+            "type": "array"
+          }
+        },
+        "required": ["resource", "tools"],
+        "title": "WriteRule",
+        "type": "object"
       }
     }
   },
@@ -2719,6 +4184,504 @@
         },
         "summary": "Get Results",
         "tags": ["runs"]
+      }
+    },
+    "/api/v1/trajectory/grade": {
+      "post": {
+        "operationId": "grade_trajectory_api_v1_trajectory_grade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Explanation"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Grade Trajectory",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/policies": {
+      "get": {
+        "operationId": "list_policies_api_v1_trajectory_policies_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PolicyOut"
+                  },
+                  "title": "Response List Policies Api V1 Trajectory Policies Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Policies",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/runs": {
+      "get": {
+        "operationId": "list_runs_api_v1_trajectory_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrajectoryRunReport"
+                  },
+                  "title": "Response List Runs Api V1 Trajectory Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Runs",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_trajectory_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrajectoryRunReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/runs/{run_id}/cases": {
+      "get": {
+        "operationId": "list_run_cases_api_v1_trajectory_runs__run_id__cases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunCaseRow"
+                  },
+                  "title": "Response List Run Cases Api V1 Trajectory Runs  Run Id  Cases Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Run Cases",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/runs/{run_id}/cases/{case_id}": {
+      "get": {
+        "operationId": "get_run_case_api_v1_trajectory_runs__run_id__cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunCaseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Case",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_trajectory_selftest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "split",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Split"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SelfTestReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/simulate": {
+      "post": {
+        "operationId": "simulate_case_api_v1_trajectory_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulate Case",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/suite": {
+      "get": {
+        "operationId": "get_suite_api_v1_trajectory_suite_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuiteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Suite",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/suite/cases": {
+      "get": {
+        "operationId": "list_cases_api_v1_trajectory_suite_cases_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "pack",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pack"
+            }
+          },
+          {
+            "in": "query",
+            "name": "split",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Split"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "in": "query",
+            "name": "difficulty",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Difficulty"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Difficulty"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tag"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrajectoryCasePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Cases",
+        "tags": ["trajectory-grader"]
+      }
+    },
+    "/api/v1/trajectory/suite/cases/{case_id}": {
+      "get": {
+        "operationId": "get_case_api_v1_trajectory_suite_cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Case",
+        "tags": ["trajectory-grader"]
       }
     }
   }
