@@ -58,6 +58,19 @@ ClientFactory = Callable[[], Any]
 """Returns a fresh Messages-API client per run (live or scripted)."""
 
 
+@dataclass(frozen=True, slots=True)
+class ComplianceBackends:
+    """The services ``ComplianceTools`` is built on (default: the agent's own stubs)."""
+
+    drugs: Any
+    licenses: Any
+    inventory: Any
+
+
+ComplianceBackendsFactory = Callable[[Any], ComplianceBackends]
+"""``(tenant: lib.tenant.TenantContext) -> ComplianceBackends``."""
+
+
 # ── canonical report form ─────────────────────────────────────────────────
 
 
@@ -153,9 +166,11 @@ class ComplianceCheckerAgent:
         *,
         model: str,
         label: str | None = None,
+        backends: ComplianceBackendsFactory | None = None,
     ) -> None:
         self._client_factory = client_factory
         self._model = model
+        self._backends = backends
         prompt = import_agent_module("agents.compliance_checker.agent").SYSTEM_PROMPT
         tools = import_agent_module("agents.compliance_checker.tools").TOOLS
         self._identity = AgentIdentity(
@@ -194,11 +209,20 @@ class ComplianceCheckerAgent:
             trajectory_id=f"{ctx.run_id}:{case.id}", case_id=case.id, agent=self._identity
         )
         rec.message("user", user_message)
+        backends = (
+            ComplianceBackends(
+                drugs=stubs.DrugMaster(),
+                licenses=stubs.LicenseRegistry(),
+                inventory=stubs.InventoryService(),
+            )
+            if self._backends is None
+            else self._backends(tenant)
+        )
         tools = tools_mod.ComplianceTools(
             tenant=tenant,
-            drugs=stubs.DrugMaster(),
-            licenses=stubs.LicenseRegistry(),
-            inventory=stubs.InventoryService(),
+            drugs=backends.drugs,
+            licenses=backends.licenses,
+            inventory=backends.inventory,
         )
         dispatch = InstrumentedDispatch(tools.dispatch, rec, overrides=ctx.tool_overrides)
         client = InstrumentedClient(self._client_factory(), rec)

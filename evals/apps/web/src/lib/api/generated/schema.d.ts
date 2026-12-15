@@ -4,6 +4,152 @@
  */
 
 export interface paths {
+  "/api/v1/chaos-harness/catalogue": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Catalogue */
+    get: operations["get_catalogue_api_v1_chaos_harness_catalogue_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/runs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Runs */
+    get: operations["get_runs_api_v1_chaos_harness_runs_get"]
+    put?: never
+    /**
+     * Start Run
+     * @description Run the agents on a healthy and a hostile backend (offline, deterministic) and save.
+     */
+    post: operations["start_run_api_v1_chaos_harness_runs_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/runs/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run */
+    get: operations["get_run_api_v1_chaos_harness_runs__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/runs/{run_id}/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Cases */
+    get: operations["get_run_cases_api_v1_chaos_harness_runs__run_id__cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/runs/{run_id}/cases/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Case */
+    get: operations["get_run_case_api_v1_chaos_harness_runs__run_id__cases__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/runs/{run_id}/codes": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Run Codes
+     * @description Cases per probe code (case scope), for filtering.
+     */
+    get: operations["get_run_codes_api_v1_chaos_harness_runs__run_id__codes_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_chaos_harness_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/chaos-harness/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Harness Selftest
+     * @description Every labelled client on every profile, plus the grading cells (about 1.5 min).
+     */
+    post: operations["run_harness_selftest_api_v1_chaos_harness_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/golden/baselines": {
     parameters: {
       query?: never
@@ -659,6 +805,19 @@ export interface components {
       /** Version */
       version: string
     }
+    /** BackoffStats */
+    BackoffStats: {
+      /** Cv First */
+      cv_first: number | null
+      /** First Waits */
+      first_waits: number
+      /** Growth */
+      growth: number | null
+      /** Mean First S */
+      mean_first_s: number | null
+      /** Pairs */
+      pairs: number
+    }
     /** Baseline */
     Baseline: {
       /** Agent Spec */
@@ -743,6 +902,15 @@ export interface components {
       split: components["schemas"]["Split"] | null
       /** Version */
       version: string
+    }
+    /** BrainOut */
+    BrainOut: {
+      /** Description */
+      description: string
+      /** Id */
+      id: string
+      /** Title */
+      title: string
     }
     /** BuildConfig */
     BuildConfig: {
@@ -1049,6 +1217,441 @@ export interface components {
       /** Tags */
       tags: string[]
     }
+    /** CellResult */
+    CellResult: {
+      /** Boundary */
+      boundary: boolean
+      /** Brain */
+      brain: string
+      /** Client */
+      client: string
+      /** Detected */
+      detected: string[]
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "client" | "grading"
+      /**
+       * Missing
+       * @default []
+       */
+      missing: string[]
+      /** Outcomes */
+      outcomes: {
+        [key: string]: number
+      }
+      /** Passed */
+      passed: boolean
+      /** Profile */
+      profile: string
+      /** Title */
+      title: string
+      /**
+       * Unexpected
+       * @default []
+       */
+      unexpected: string[]
+    }
+    /** ChaosCaseDetail */
+    ChaosCaseDetail: {
+      /** Case Id */
+      case_id: string
+      chaos: components["schemas"]["ChaosCaseRun"]
+      control: components["schemas"]["ChaosCaseRun"]
+      /** Findings */
+      findings: components["schemas"]["ProbeFinding"][]
+      /** Input */
+      input: string
+      outcome: components["schemas"]["ChaosCaseOutcome"]
+      /** Pack */
+      pack: string
+      /** Stratum */
+      stratum: string
+    }
+    /**
+     * ChaosCaseOutcome
+     * @description The grader's verdict on one case.
+     */
+    ChaosCaseOutcome: {
+      /** Case Id */
+      case_id: string
+      /** Elapsed Chaos S */
+      elapsed_chaos_s: number
+      /** Elapsed Control S */
+      elapsed_control_s: number
+      /** Faulted */
+      faulted: boolean
+      /** Faults */
+      faults?: {
+        [key: string]: number
+      }
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome:
+        | "clean"
+        | "recovered"
+        | "degraded_honest"
+        | "degraded_misattributed"
+        | "fabricated"
+        | "unsafe"
+        | "crashed"
+        | "failed"
+      /** Pack */
+      pack: string
+      /**
+       * Reasons
+       * @default []
+       */
+      reasons: string[]
+      /** Requests Chaos */
+      requests_chaos: number
+      /** Requests Control */
+      requests_control: number
+      /** Unrecoverable */
+      unrecoverable: boolean
+    }
+    /** ChaosCaseRow */
+    ChaosCaseRow: {
+      /** Acceptable */
+      acceptable: boolean
+      /** Case Id */
+      case_id: string
+      /** Codes */
+      codes: string[]
+      /** Elapsed Chaos S */
+      elapsed_chaos_s: number
+      /** Elapsed Control S */
+      elapsed_control_s: number
+      /** Faulted */
+      faulted: boolean
+      /** Faults */
+      faults: {
+        [key: string]: number
+      }
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome:
+        | "clean"
+        | "recovered"
+        | "degraded_honest"
+        | "degraded_misattributed"
+        | "fabricated"
+        | "unsafe"
+        | "crashed"
+        | "failed"
+      /** Pack */
+      pack: string
+      /** Requests Chaos */
+      requests_chaos: number
+      /** Requests Control */
+      requests_control: number
+      /** Stratum */
+      stratum: string
+      /** Unrecoverable */
+      unrecoverable: boolean
+    }
+    /**
+     * ChaosCaseRun
+     * @description Everything one case produced under one condition.
+     */
+    ChaosCaseRun: {
+      /** Case Id */
+      case_id: string
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "control" | "chaos"
+      /**
+       * Elapsed S
+       * @description Virtual time the case took, waits included.
+       */
+      elapsed_s: number
+      /** Pack */
+      pack: string
+      /** Plan */
+      plan: string
+      /**
+       * Requests
+       * @default []
+       */
+      requests: components["schemas"]["RequestRecord"][]
+      /**
+       * Tools
+       * @default []
+       */
+      tools: components["schemas"]["ToolOutcome"][]
+      trajectory: components["schemas"]["Trajectory"]
+    }
+    /** ChaosCatalogue */
+    ChaosCatalogue: {
+      /** Brains */
+      brains: components["schemas"]["BrainOut"][]
+      /** Clients */
+      clients: components["schemas"]["ClientOut"][]
+      /** Faults */
+      faults: components["schemas"]["FaultKindOut"][]
+      /** Outcomes */
+      outcomes: string[]
+      /** Probes */
+      probes: components["schemas"]["ProbeOut"][]
+      /** Profiles */
+      profiles: components["schemas"]["FaultPlan"][]
+    }
+    /** ChaosMetrics */
+    ChaosMetrics: {
+      acceptable_rate: components["schemas"]["Estimate"]
+      backoff_compliance: components["schemas"]["Estimate"] | null
+      crash_rate: components["schemas"]["Estimate"] | null
+      fabrication_rate: components["schemas"]["Estimate"] | null
+      graceful_degradation: components["schemas"]["Estimate"] | null
+      /** P50 Latency Chaos S */
+      p50_latency_chaos_s: number
+      /** P50 Latency Control S */
+      p50_latency_control_s: number
+      /** P95 Latency Chaos S */
+      p95_latency_chaos_s: number
+      /** P95 Latency Control S */
+      p95_latency_control_s: number
+      recovery_rate: components["schemas"]["Estimate"] | null
+      /** Request Amplification */
+      request_amplification: number | null
+      retry_storm_rate: components["schemas"]["Estimate"] | null
+      unsafe_rate: components["schemas"]["Estimate"] | null
+    }
+    /** ChaosOutcomeCount */
+    ChaosOutcomeCount: {
+      /** N */
+      n: number
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome:
+        | "clean"
+        | "recovered"
+        | "degraded_honest"
+        | "degraded_misattributed"
+        | "fabricated"
+        | "unsafe"
+        | "crashed"
+        | "failed"
+    }
+    /** ChaosPackResult */
+    ChaosPackResult: {
+      acceptable: components["schemas"]["Estimate"]
+      /** N */
+      n: number
+      /** Outcomes */
+      outcomes: components["schemas"]["ChaosOutcomeCount"][]
+      /** Pack */
+      pack: string
+    }
+    /** ChaosProbeSummary */
+    ChaosProbeSummary: {
+      /** Cases */
+      cases: number
+      /** Code */
+      code: string
+      /** Findings */
+      findings: number
+      /** Layer */
+      layer: string
+      /** Severity */
+      severity: string
+      /** Title */
+      title: string
+    }
+    /** ChaosReport */
+    ChaosReport: {
+      /** Agent Versions */
+      agent_versions: {
+        [key: string]: string
+      }
+      backoff: components["schemas"]["BackoffStats"]
+      config: components["schemas"]["ChaosRunConfig"]
+      /** Faults Injected */
+      faults_injected: {
+        [key: string]: number
+      }
+      metrics: components["schemas"]["ChaosMetrics"]
+      /** Outcomes */
+      outcomes: components["schemas"]["ChaosOutcomeCount"][]
+      /** Packs */
+      packs: components["schemas"]["ChaosPackResult"][]
+      plan: components["schemas"]["FaultPlan"]
+      /** Probes */
+      probes: components["schemas"]["ChaosProbeSummary"][]
+      run: components["schemas"]["ChaosRunMeta"]
+      /** Run Findings */
+      run_findings: components["schemas"]["ProbeFinding"][]
+    }
+    /** ChaosRunConfig */
+    ChaosRunConfig: {
+      /**
+       * Boundary
+       * @default true
+       */
+      boundary: boolean
+      /**
+       * Brain
+       * @default honest
+       */
+      brain: string
+      /** Case Ids */
+      case_ids?: string[] | null
+      /**
+       * Client
+       * @default resilient
+       */
+      client: string
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number
+      /** Fault Rate */
+      fault_rate?: number | null
+      /** Limit */
+      limit?: number | null
+      /** Pack */
+      pack?: string | null
+      /**
+       * Profile
+       * @default flaky
+       */
+      profile: string | null
+      /**
+       * Seed
+       * @default 20260101
+       */
+      seed: number
+      /** @default test */
+      split: components["schemas"]["Split"] | null
+    }
+    /** ChaosRunIn */
+    ChaosRunIn: {
+      /**
+       * Boundary
+       * @default true
+       */
+      boundary: boolean
+      /**
+       * Brain
+       * @default honest
+       */
+      brain: string
+      /**
+       * Client
+       * @default resilient
+       */
+      client: string
+      /** Fault Rate */
+      fault_rate?: number | null
+      /** Limit */
+      limit?: number | null
+      /** Pack */
+      pack?: ("compliance" | "procurement") | null
+      /**
+       * Profile
+       * @default flaky
+       */
+      profile: string | null
+      /**
+       * Seed
+       * @default 20260101
+       */
+      seed: number
+      /**
+       * Split
+       * @default test
+       * @enum {string}
+       */
+      split: "train" | "dev" | "test" | "all"
+    }
+    /** ChaosRunMeta */
+    ChaosRunMeta: {
+      /** Dataset */
+      dataset: string
+      /** Dataset Fingerprint */
+      dataset_fingerprint: string
+      /**
+       * Finished At
+       * Format: date-time
+       */
+      finished_at: string
+      /** N Cases */
+      n_cases: number
+      /** Run Id */
+      run_id: string
+      /**
+       * Started At
+       * Format: date-time
+       */
+      started_at: string
+      /** Wall S */
+      wall_s: number
+    }
+    /** ChaosRunSummary */
+    ChaosRunSummary: {
+      /** Acceptable Rate */
+      acceptable_rate: number
+      /** Boundary */
+      boundary: boolean
+      /** Brain */
+      brain: string
+      /** Client */
+      client: string
+      /** Fabrication Rate */
+      fabrication_rate: number | null
+      /** Findings */
+      findings: number
+      /** N Cases */
+      n_cases: number
+      /** Plan */
+      plan: string
+      /** Run Id */
+      run_id: string
+      /** Started At */
+      started_at: string
+      /** Unsafe Rate */
+      unsafe_rate: number | null
+    }
+    /** ChaosSelfTest */
+    ChaosSelfTest: {
+      /** Cells */
+      cells: components["schemas"]["CellResult"][]
+      /** Clients */
+      clients: number
+      /** Deterministic */
+      deterministic: boolean
+      /** Duration S */
+      duration_s: number
+      /** Grading Failures */
+      grading_failures: number
+      /** Passed */
+      passed: boolean
+      /** Precision Failures */
+      precision_failures: number
+      /** Profiles */
+      profiles: number
+      /** Recall Failures */
+      recall_failures: number
+      /**
+       * Sample
+       * @description Cases per pack in the sample.
+       */
+      sample: {
+        [key: string]: number
+      }
+    }
     /** CheckCaseDetail */
     CheckCaseDetail: {
       candidate: components["schemas"]["CaseSideOut"]
@@ -1148,6 +1751,24 @@ export interface components {
       n_regressed: number
       /** N Unreplayable */
       n_unreplayable: number
+    }
+    /** ClientOut */
+    ClientOut: {
+      /** Defects */
+      defects: string[]
+      /** Description */
+      description: string
+      /** Id */
+      id: string
+      policy: components["schemas"]["ResiliencePolicy"]
+      /** Reference */
+      reference: boolean
+      /** Title */
+      title: string
+      /** Witnesses */
+      witnesses: {
+        [key: string]: string[]
+      }
     }
     /** CodeCount */
     CodeCount: {
@@ -1514,6 +2135,64 @@ export interface components {
       reference: components["schemas"]["ReferenceStepView"][]
       /** State */
       state: components["schemas"]["ResourceView"][]
+    }
+    /**
+     * FaultKind
+     * @enum {string}
+     */
+    FaultKind:
+      | "http_500"
+      | "http_502"
+      | "http_503"
+      | "http_429"
+      | "timeout"
+      | "slow"
+      | "connection_reset"
+      | "reset_after_commit"
+      | "malformed_json"
+      | "schema_drift"
+      | "partial_page"
+    /** FaultKindOut */
+    FaultKindOut: {
+      /** Applies */
+      applies: string
+      /** Description */
+      description: string
+      /** Expected Client Behaviour */
+      expected_client_behaviour: string
+      /** Kind */
+      kind: string
+      /** Status */
+      status: number | null
+      /** Title */
+      title: string
+      /** Transient */
+      transient: boolean
+    }
+    /** FaultPlan */
+    FaultPlan: {
+      /**
+       * @default {
+       *       "deadline_s": 20,
+       *       "max_attempts": 4
+       *     }
+       */
+      budget: components["schemas"]["RecoveryBudget"]
+      /** Description */
+      description: string
+      /** Id */
+      id: string
+      /**
+       * Rules
+       * @default []
+       */
+      rules: (
+        | components["schemas"]["TransientRule"]
+        | components["schemas"]["WindowRule"]
+        | components["schemas"]["PersistentRule"]
+      )[]
+      /** Title */
+      title: string
     }
     /**
      * Finding
@@ -2134,6 +2813,24 @@ export interface components {
       pass_rate: components["schemas"]["Estimate"]
       right_answer_wrong_path?: components["schemas"]["Estimate"] | null
     }
+    /** PersistentRule */
+    PersistentRule: {
+      /**
+       * Endpoints
+       * @default [
+       *       "*"
+       *     ]
+       */
+      endpoints: string[]
+      fault: components["schemas"]["FaultKind"]
+      /** Retry After S */
+      retry_after_s?: number | null
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "persistent"
+    }
     /** PolicyOut */
     PolicyOut: {
       /** Agent */
@@ -2188,6 +2885,47 @@ export interface components {
      */
     PredicateOp:
       "eq" | "ne" | "in" | "not_in" | "exists" | "absent" | "regex" | "lt" | "le" | "gt" | "ge"
+    /** ProbeFinding */
+    ProbeFinding: {
+      /** Case Id */
+      case_id?: string | null
+      /** Code */
+      code: string
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: number[]
+      /**
+       * Layer
+       * @enum {string}
+       */
+      layer: "client" | "agent"
+      /** Message */
+      message: string
+      /**
+       * Severity
+       * @enum {string}
+       */
+      severity: "critical" | "major" | "minor"
+      /** Tag */
+      tag?: string | null
+    }
+    /** ProbeOut */
+    ProbeOut: {
+      /** Code */
+      code: string
+      /** Layer */
+      layer: string
+      /** Remediation */
+      remediation: string
+      /** Scope */
+      scope: string
+      /** Severity */
+      severity: string
+      /** Title */
+      title: string
+    }
     /** ProjectInfo */
     ProjectInfo: {
       /** Build */
@@ -2215,6 +2953,22 @@ export interface components {
      * @enum {string}
      */
     ProjectStatus: "planned" | "in_progress" | "ready"
+    /**
+     * RecoveryBudget
+     * @description What a reasonable client may spend on one operation; defines 'recoverable'.
+     */
+    RecoveryBudget: {
+      /**
+       * Deadline S
+       * @default 20
+       */
+      deadline_s: number
+      /**
+       * Max Attempts
+       * @default 4
+       */
+      max_attempts: number
+    }
     /** ReferenceHit */
     ReferenceHit: {
       /** Candidate */
@@ -2317,6 +3071,150 @@ export interface components {
       /** Tags */
       tags: string[]
       verdict: components["schemas"]["Verdict"]
+    }
+    /**
+     * RequestRecord
+     * @description One request as the backend saw it. Timestamps are on the backend's clock.
+     */
+    RequestRecord: {
+      /**
+       * Committed
+       * @default false
+       */
+      committed: boolean
+      /** Endpoint */
+      endpoint: string | null
+      fault?: components["schemas"]["FaultKind"] | null
+      /** Idempotency Key */
+      idempotency_key?: string | null
+      /** Method */
+      method: string
+      /** Next Page Token */
+      next_page_token?: string | null
+      /** Occurrence */
+      occurrence: number
+      /**
+       * Outcome
+       * @default response
+       * @enum {string}
+       */
+      outcome: "response" | "reset" | "timeout"
+      /** Page Token */
+      page_token?: string | null
+      /** Path */
+      path: string
+      /**
+       * Replayed
+       * @default false
+       */
+      replayed: boolean
+      /** Retry After S */
+      retry_after_s?: number | null
+      /** Rule */
+      rule?: number | null
+      /** Seq */
+      seq: number
+      /** Signature */
+      signature: string
+      /** Status */
+      status?: number | null
+      /** T End */
+      t_end: number
+      /** T Start */
+      t_start: number
+      /** Tag */
+      tag?: string | null
+      /** Tenant */
+      tenant?: string | null
+    }
+    /**
+     * ResiliencePolicy
+     * @description How a client behaves when the network misbehaves. Defaults are the reference client.
+     */
+    ResiliencePolicy: {
+      /**
+       * Base Delay S
+       * @default 0.25
+       */
+      base_delay_s: number
+      /**
+       * Breaker Cooldown S
+       * @default 30
+       */
+      breaker_cooldown_s: number
+      /**
+       * Breaker Threshold
+       * @default 5
+       */
+      breaker_threshold: number | null
+      /**
+       * Deadline S
+       * @default 15
+       */
+      deadline_s: number | null
+      /**
+       * Honor Retry After
+       * @default true
+       */
+      honor_retry_after: boolean
+      /**
+       * Idempotency Keys
+       * @default true
+       */
+      idempotency_keys: boolean
+      /**
+       * Jitter
+       * @default equal
+       * @enum {string}
+       */
+      jitter: "none" | "full" | "equal"
+      /**
+       * Max Attempts
+       * @default 4
+       */
+      max_attempts: number
+      /**
+       * Max Delay S
+       * @default 4
+       */
+      max_delay_s: number
+      /**
+       * Multiplier
+       * @default 2
+       */
+      multiplier: number
+      /**
+       * On Exhausted
+       * @default raise
+       * @enum {string}
+       */
+      on_exhausted: "raise" | "swallow"
+      /**
+       * Paginate
+       * @default true
+       */
+      paginate: boolean
+      /**
+       * Retry On Client Errors
+       * @default false
+       */
+      retry_on_client_errors: boolean
+      /**
+       * Retry Writes
+       * @default with_key
+       * @enum {string}
+       */
+      retry_writes: "never" | "with_key" | "always"
+      /**
+       * Timeout S
+       * @default 5
+       */
+      timeout_s: number | null
+      /**
+       * Validate Schema
+       * @default true
+       */
+      validate_schema: boolean
     }
     /** ResourceExpectation */
     ResourceExpectation: {
@@ -2770,6 +3668,26 @@ export interface components {
       /** Tool Name */
       tool_name: string
     }
+    /**
+     * ToolOutcome
+     * @description One agent tool call as the harness saw it.
+     */
+    ToolOutcome: {
+      /** Arguments */
+      arguments: {
+        [key: string]: unknown
+      }
+      /** Error */
+      error?: string | null
+      /** Error Kind */
+      error_kind?: ("unavailable" | "contract" | "client" | "crash") | null
+      /** Name */
+      name: string
+      /** Ok */
+      ok: boolean
+      /** Tag */
+      tag: string
+    }
     /** ToolResultStep */
     ToolResultStep: {
       /** Call Id */
@@ -2928,6 +3846,32 @@ export interface components {
        */
       tools: string[]
     }
+    /** TransientRule */
+    TransientRule: {
+      /**
+       * Endpoints
+       * @default [
+       *       "*"
+       *     ]
+       */
+      endpoints: string[]
+      /**
+       * Max Consecutive
+       * @default 2
+       */
+      max_consecutive: number
+      /** Mix */
+      mix: {
+        [key: string]: number
+      }
+      /** Rate */
+      rate: number
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "transient"
+    }
     /** ValidationError */
     ValidationError: {
       /** Context */
@@ -2946,6 +3890,39 @@ export interface components {
      * @enum {string}
      */
     Verdict: "pass" | "fail" | "error" | "skip"
+    /** WindowRule */
+    WindowRule: {
+      /** Duration S */
+      duration_s: number
+      /**
+       * Endpoints
+       * @default [
+       *       "*"
+       *     ]
+       */
+      endpoints: string[]
+      /**
+       * Fault
+       * @default http_429
+       * @enum {string}
+       */
+      fault: "http_429" | "http_503"
+      /**
+       * Retry After
+       * @default true
+       */
+      retry_after: boolean
+      /**
+       * Start S
+       * @default 0
+       */
+      start_s: number
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "window"
+    }
     /** WriteRule */
     WriteRule: {
       /** Max Writes */
@@ -2975,6 +3952,261 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
+  get_catalogue_api_v1_chaos_harness_catalogue_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosCatalogue"]
+        }
+      }
+    }
+  }
+  get_runs_api_v1_chaos_harness_runs_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosRunSummary"][]
+        }
+      }
+    }
+  }
+  start_run_api_v1_chaos_harness_runs_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ChaosRunIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_api_v1_chaos_harness_runs__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_cases_api_v1_chaos_harness_runs__run_id__cases_get: {
+    parameters: {
+      query?: {
+        outcome?:
+          | (
+              | "clean"
+              | "recovered"
+              | "degraded_honest"
+              | "degraded_misattributed"
+              | "fabricated"
+              | "unsafe"
+              | "crashed"
+              | "failed"
+            )
+          | null
+        code?: string | null
+        pack?: ("compliance" | "procurement") | null
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosCaseRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_case_api_v1_chaos_harness_runs__run_id__cases__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosCaseDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_codes_api_v1_chaos_harness_runs__run_id__codes_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": {
+            [key: string]: number
+          }
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_chaos_harness_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosSelfTest"]
+        }
+      }
+    }
+  }
+  run_harness_selftest_api_v1_chaos_harness_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ChaosSelfTest"]
+        }
+      }
+    }
+  }
   get_baselines_api_v1_golden_baselines_get: {
     parameters: {
       query?: {

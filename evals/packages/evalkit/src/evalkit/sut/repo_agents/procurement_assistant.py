@@ -57,6 +57,27 @@ TOOL_NAMES = (
 ClientFactory = Callable[[], Any]
 
 
+@dataclass(frozen=True, slots=True)
+class ProcurementBackends:
+    """The three services ``ProcurementTools`` is built on, plus a trusted state probe.
+
+    By default the adapter uses the agent's own in-memory stubs. A harness can
+    substitute other implementations of the same interface (the chaos harness
+    supplies HTTP clients of a fault-injecting mock server); ``probe`` must
+    then read the cart *without* going through those clients, so observing
+    state never perturbs the run.
+    """
+
+    catalog: Any
+    suppliers: Any
+    carts: Any
+    probe: Callable[[], dict[str, Any]] | None = None
+
+
+ProcurementBackendsFactory = Callable[[Any, str], ProcurementBackends]
+"""``(tenant: lib.tenant.TenantContext, cart_id) -> ProcurementBackends``."""
+
+
 def cart_resource(cart_id: str) -> str:
     return f"cart/{cart_id}"
 
@@ -202,9 +223,17 @@ def load_world() -> ProcurementWorld:
 class ProcurementAssistantAgent:
     """Runs one buyer turn of ``agents.procurement_assistant`` against an eval case."""
 
-    def __init__(self, client_factory: ClientFactory, *, model: str, label: str | None = None):
+    def __init__(
+        self,
+        client_factory: ClientFactory,
+        *,
+        model: str,
+        label: str | None = None,
+        backends: ProcurementBackendsFactory | None = None,
+    ):
         self._client_factory = client_factory
         self._model = model
+        self._backends = backends
         prompt = import_agent_module("agents.procurement_assistant.agent").SYSTEM_PROMPT
         tools = import_agent_module("agents.procurement_assistant.tools").TOOLS
         self._identity = AgentIdentity(
@@ -234,22 +263,38 @@ class ProcurementAssistantAgent:
             tenant_id=t["tenant_id"], formulary_id=t.get("formulary_id")
         )
         cart_id = str(context["cart_id"])
-        carts = stubs.CartService()
-        tools = tools_mod.ProcurementTools(
-            tenant=tenant,
-            cart_id=cart_id,
-            catalog=stubs.CatalogService(),
-            suppliers=stubs.SupplierService(),
-            carts=carts,
-        )
+        if self._backends is None:
+            backends = ProcurementBackends(
+                catalog=stubs.CatalogService(),
+                suppliers=stubs.SupplierService(),
+                carts=stubs.CartService(),
+            )
+        else:
+            backends = self._backends(tenant, cart_id)
+        carts = backends.carts
 
-        def probe() -> dict[str, Any]:
+        def default_probe() -> dict[str, Any]:
             return {cart_resource(cart_id): serialize_cart(carts.open(tenant.tenant_id, cart_id))}
 
+        probe = backends.probe or default_probe
         rec = TrajectoryRecorder(
             trajectory_id=f"{ctx.run_id}:{case.id}", case_id=case.id, agent=self._identity
         )
         rec.message("user", case.input)
+        try:
+            # The constructor opens the cart: with a networked backend that is I/O
+            # the agent's code does not guard, so a failure here aborts the run.
+            tools = tools_mod.ProcurementTools(
+                tenant=tenant,
+                cart_id=cart_id,
+                catalog=backends.catalog,
+                suppliers=backends.suppliers,
+                carts=carts,
+            )
+        except Exception as exc:
+            reason = f"tool setup raised {type(exc).__name__}: {exc}"
+            rec.error("setup_failed", reason, recoverable=False)
+            return rec.finish(None, final_state=probe(), aborted=True, abort_reason=reason)
         dispatch = InstrumentedDispatch(
             tools.dispatch, rec, probe=probe, overrides=ctx.tool_overrides
         )

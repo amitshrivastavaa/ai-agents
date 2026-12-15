@@ -331,7 +331,7 @@ function RunCaseSheet({
   const detail = useRunCase(runId, row?.case_id)
   return (
     <Sheet open={!!row} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-full sm:max-w-4xl">
+      <SheetContent className="w-full data-[side=right]:sm:max-w-4xl">
         {row && (
           <>
             <SheetHeader>

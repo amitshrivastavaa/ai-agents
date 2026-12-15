@@ -270,14 +270,16 @@ version = "0.1.0"
 source = { editable = "projects/p04-chaos-harness" }
 dependencies = [
     { name = "evalkit" },
-    { name = "fastapi" },
+    { name = "httpx" },
+    { name = "trajectory-grader" },
     { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "evalkit", editable = "packages/evalkit" },
-    { name = "fastapi", specifier = ">=0.115" },
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "trajectory-grader", editable = "projects/p02-trajectory-grader" },
     { name = "uvicorn", specifier = ">=0.32" },
 ]
 

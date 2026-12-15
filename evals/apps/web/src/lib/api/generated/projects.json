@@ -46,7 +46,7 @@
     "package": "chaos_harness",
     "shows": "Tests agents in hostile environments, not just happy paths.",
     "slug": "chaos-harness",
-    "status": "planned",
+    "status": "ready",
     "title": "API Chaos & Mocking Harness"
   },
   {

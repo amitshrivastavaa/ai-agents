@@ -8,7 +8,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from evalkit import __version__
 from evalkit.config import Settings, get_settings
 from evalkit.logging import configure_logging
-from evals_api.routers import golden, health, projects, regression_gate, runs, trajectory
+from evals_api.routers import (
+    chaos_harness,
+    golden,
+    health,
+    projects,
+    regression_gate,
+    runs,
+    trajectory,
+)
 
 API_PREFIX = "/api/v1"
 
@@ -35,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         golden.router,
         trajectory.router,
         regression_gate.router,
+        chaos_harness.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

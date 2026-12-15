@@ -12,7 +12,7 @@ a UI view, and flips the project's `status` in `evalkit.registry`.
 | 3 | 06 CI/CD Regression Gate | 01, 02 | ✅ done — `repo-agents` goldens (280 cases), cassette replay with divergence classification, paired gate (2 pp tool-call limit), GitHub Action + PR comment; self-test 10/10 labelled PRs judged correctly. |
 | 4 | 03 Calibrated LLM-as-a-Judge Pipeline | 01 | Adds OpenAI + Google providers. |
 | 5 | 08 Human-Judge Disagreement Miner | 03 | Needs judge outputs + human labels. |
-| 6 | 04 API Chaos & Mocking Harness | 02 | Fault-injecting mock of the procurement APIs. |
+| 6 | 04 API Chaos & Mocking Harness | 02 | ✅ done — fault-injecting HTTP mock of the agents' backends (11 fault kinds, 9 profiles), 14 labelled HTTP clients, 17 probes, control-vs-chaos grading; self-test 136 cells, 0 precision/recall/grading failures. |
 | 7 | 05 Multi-Turn State & Memory Eval | 02 | Long-conversation simulator. |
 | 8 | 11 Domain-Specific Execution Sandbox | 01 | Docker-isolated SQL/Python execution. |
 | 9 | 09 FinOps Pareto Curve Generator | 01, 03 | Sweeps 5 model/prompt configs. |

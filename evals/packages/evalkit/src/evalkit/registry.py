@@ -77,6 +77,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         build="A mock API server that injects 500s, rate limits and malformed JSON to grade "
         "an agent's retry, backoff and graceful-degradation logic.",
         shows="Tests agents in hostile environments, not just happy paths.",
+        status=ProjectStatus.READY,
         key_metrics=(
             "recovery_rate",
             "backoff_compliance",

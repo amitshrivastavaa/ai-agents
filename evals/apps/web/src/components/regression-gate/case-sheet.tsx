@@ -29,7 +29,7 @@ export function CaseDiffSheet({
   const detail = useCheckCase(checkId, row?.case_id)
   return (
     <Sheet open={!!row} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-full sm:max-w-5xl">
+      <SheetContent className="w-full data-[side=right]:sm:max-w-5xl">
         {row && (
           <>
             <SheetHeader>

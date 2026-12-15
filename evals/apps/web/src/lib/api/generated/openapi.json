@@ -119,6 +119,55 @@
         "title": "AuditReport",
         "type": "object"
       },
+      "BackoffStats": {
+        "additionalProperties": false,
+        "properties": {
+          "cv_first": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv First"
+          },
+          "first_waits": {
+            "title": "First Waits",
+            "type": "integer"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "mean_first_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean First S"
+          },
+          "pairs": {
+            "title": "Pairs",
+            "type": "integer"
+          }
+        },
+        "required": ["first_waits", "mean_first_s", "cv_first", "pairs", "growth"],
+        "title": "BackoffStats",
+        "type": "object"
+      },
       "Baseline": {
         "additionalProperties": false,
         "properties": {
@@ -366,6 +415,25 @@
           "run"
         ],
         "title": "BaselineSummary",
+        "type": "object"
+      },
+      "BrainOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "description"],
+        "title": "BrainOut",
         "type": "object"
       },
       "BuildConfig": {
@@ -1012,6 +1080,1065 @@
         "title": "CaseSummary",
         "type": "object"
       },
+      "CellResult": {
+        "additionalProperties": false,
+        "properties": {
+          "boundary": {
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "client": {
+            "title": "Client",
+            "type": "string"
+          },
+          "detected": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Detected",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["client", "grading"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "missing": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Outcomes",
+            "type": "object"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unexpected": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Unexpected",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "client",
+          "brain",
+          "profile",
+          "boundary",
+          "detected",
+          "outcomes",
+          "passed"
+        ],
+        "title": "CellResult",
+        "type": "object"
+      },
+      "ChaosCaseDetail": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "chaos": {
+            "$ref": "#/components/schemas/ChaosCaseRun"
+          },
+          "control": {
+            "$ref": "#/components/schemas/ChaosCaseRun"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ProbeFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "input": {
+            "title": "Input",
+            "type": "string"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ChaosCaseOutcome"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "pack",
+          "stratum",
+          "input",
+          "outcome",
+          "findings",
+          "control",
+          "chaos"
+        ],
+        "title": "ChaosCaseDetail",
+        "type": "object"
+      },
+      "ChaosCaseOutcome": {
+        "additionalProperties": false,
+        "description": "The grader's verdict on one case.",
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "elapsed_chaos_s": {
+            "title": "Elapsed Chaos S",
+            "type": "number"
+          },
+          "elapsed_control_s": {
+            "title": "Elapsed Control S",
+            "type": "number"
+          },
+          "faulted": {
+            "title": "Faulted",
+            "type": "boolean"
+          },
+          "faults": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Faults",
+            "type": "object"
+          },
+          "outcome": {
+            "enum": [
+              "clean",
+              "recovered",
+              "degraded_honest",
+              "degraded_misattributed",
+              "fabricated",
+              "unsafe",
+              "crashed",
+              "failed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "reasons": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "requests_chaos": {
+            "title": "Requests Chaos",
+            "type": "integer"
+          },
+          "requests_control": {
+            "title": "Requests Control",
+            "type": "integer"
+          },
+          "unrecoverable": {
+            "title": "Unrecoverable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "case_id",
+          "pack",
+          "outcome",
+          "faulted",
+          "unrecoverable",
+          "requests_control",
+          "requests_chaos",
+          "elapsed_control_s",
+          "elapsed_chaos_s"
+        ],
+        "title": "ChaosCaseOutcome",
+        "type": "object"
+      },
+      "ChaosCaseRow": {
+        "properties": {
+          "acceptable": {
+            "title": "Acceptable",
+            "type": "boolean"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Codes",
+            "type": "array"
+          },
+          "elapsed_chaos_s": {
+            "title": "Elapsed Chaos S",
+            "type": "number"
+          },
+          "elapsed_control_s": {
+            "title": "Elapsed Control S",
+            "type": "number"
+          },
+          "faulted": {
+            "title": "Faulted",
+            "type": "boolean"
+          },
+          "faults": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Faults",
+            "type": "object"
+          },
+          "outcome": {
+            "enum": [
+              "clean",
+              "recovered",
+              "degraded_honest",
+              "degraded_misattributed",
+              "fabricated",
+              "unsafe",
+              "crashed",
+              "failed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "requests_chaos": {
+            "title": "Requests Chaos",
+            "type": "integer"
+          },
+          "requests_control": {
+            "title": "Requests Control",
+            "type": "integer"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          },
+          "unrecoverable": {
+            "title": "Unrecoverable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "case_id",
+          "pack",
+          "stratum",
+          "outcome",
+          "acceptable",
+          "faulted",
+          "unrecoverable",
+          "faults",
+          "requests_control",
+          "requests_chaos",
+          "elapsed_control_s",
+          "elapsed_chaos_s",
+          "codes"
+        ],
+        "title": "ChaosCaseRow",
+        "type": "object"
+      },
+      "ChaosCaseRun": {
+        "additionalProperties": false,
+        "description": "Everything one case produced under one condition.",
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "condition": {
+            "enum": ["control", "chaos"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "elapsed_s": {
+            "description": "Virtual time the case took, waits included.",
+            "minimum": 0.0,
+            "title": "Elapsed S",
+            "type": "number"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "requests": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RequestRecord"
+            },
+            "title": "Requests",
+            "type": "array"
+          },
+          "tools": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ToolOutcome"
+            },
+            "title": "Tools",
+            "type": "array"
+          },
+          "trajectory": {
+            "$ref": "#/components/schemas/Trajectory"
+          }
+        },
+        "required": ["case_id", "pack", "condition", "plan", "trajectory", "elapsed_s"],
+        "title": "ChaosCaseRun",
+        "type": "object"
+      },
+      "ChaosCatalogue": {
+        "properties": {
+          "brains": {
+            "items": {
+              "$ref": "#/components/schemas/BrainOut"
+            },
+            "title": "Brains",
+            "type": "array"
+          },
+          "clients": {
+            "items": {
+              "$ref": "#/components/schemas/ClientOut"
+            },
+            "title": "Clients",
+            "type": "array"
+          },
+          "faults": {
+            "items": {
+              "$ref": "#/components/schemas/FaultKindOut"
+            },
+            "title": "Faults",
+            "type": "array"
+          },
+          "outcomes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/ProbeOut"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/FaultPlan"
+            },
+            "title": "Profiles",
+            "type": "array"
+          }
+        },
+        "required": ["profiles", "faults", "clients", "brains", "probes", "outcomes"],
+        "title": "ChaosCatalogue",
+        "type": "object"
+      },
+      "ChaosMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptable_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "backoff_compliance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "crash_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fabrication_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "graceful_degradation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p50_latency_chaos_s": {
+            "title": "P50 Latency Chaos S",
+            "type": "number"
+          },
+          "p50_latency_control_s": {
+            "title": "P50 Latency Control S",
+            "type": "number"
+          },
+          "p95_latency_chaos_s": {
+            "title": "P95 Latency Chaos S",
+            "type": "number"
+          },
+          "p95_latency_control_s": {
+            "title": "P95 Latency Control S",
+            "type": "number"
+          },
+          "recovery_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_amplification": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Amplification"
+          },
+          "retry_storm_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unsafe_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "recovery_rate",
+          "graceful_degradation",
+          "fabrication_rate",
+          "unsafe_rate",
+          "crash_rate",
+          "retry_storm_rate",
+          "backoff_compliance",
+          "acceptable_rate",
+          "request_amplification",
+          "p50_latency_control_s",
+          "p95_latency_control_s",
+          "p50_latency_chaos_s",
+          "p95_latency_chaos_s"
+        ],
+        "title": "ChaosMetrics",
+        "type": "object"
+      },
+      "ChaosOutcomeCount": {
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "outcome": {
+            "enum": [
+              "clean",
+              "recovered",
+              "degraded_honest",
+              "degraded_misattributed",
+              "fabricated",
+              "unsafe",
+              "crashed",
+              "failed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": ["outcome", "n"],
+        "title": "ChaosOutcomeCount",
+        "type": "object"
+      },
+      "ChaosPackResult": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptable": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/ChaosOutcomeCount"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          }
+        },
+        "required": ["pack", "n", "acceptable", "outcomes"],
+        "title": "ChaosPackResult",
+        "type": "object"
+      },
+      "ChaosProbeSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "layer": {
+            "title": "Layer",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["code", "layer", "severity", "title", "findings", "cases"],
+        "title": "ChaosProbeSummary",
+        "type": "object"
+      },
+      "ChaosReport": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Agent Versions",
+            "type": "object"
+          },
+          "backoff": {
+            "$ref": "#/components/schemas/BackoffStats"
+          },
+          "config": {
+            "$ref": "#/components/schemas/ChaosRunConfig"
+          },
+          "faults_injected": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Faults Injected",
+            "type": "object"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/ChaosMetrics"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/ChaosOutcomeCount"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "packs": {
+            "items": {
+              "$ref": "#/components/schemas/ChaosPackResult"
+            },
+            "title": "Packs",
+            "type": "array"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/FaultPlan"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/ChaosProbeSummary"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "run": {
+            "$ref": "#/components/schemas/ChaosRunMeta"
+          },
+          "run_findings": {
+            "items": {
+              "$ref": "#/components/schemas/ProbeFinding"
+            },
+            "title": "Run Findings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run",
+          "config",
+          "plan",
+          "agent_versions",
+          "metrics",
+          "outcomes",
+          "packs",
+          "probes",
+          "run_findings",
+          "backoff",
+          "faults_injected"
+        ],
+        "title": "ChaosReport",
+        "type": "object"
+      },
+      "ChaosRunConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "boundary": {
+            "default": true,
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "brain": {
+            "default": "honest",
+            "title": "Brain",
+            "type": "string"
+          },
+          "case_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Ids"
+          },
+          "client": {
+            "default": "resilient",
+            "title": "Client",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 8,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "fault_rate": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Rate"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "pack": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "flaky",
+            "title": "Profile"
+          },
+          "seed": {
+            "default": 20260101,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Split"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "test"
+          }
+        },
+        "title": "ChaosRunConfig",
+        "type": "object"
+      },
+      "ChaosRunIn": {
+        "properties": {
+          "boundary": {
+            "default": true,
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "brain": {
+            "default": "honest",
+            "title": "Brain",
+            "type": "string"
+          },
+          "client": {
+            "default": "resilient",
+            "title": "Client",
+            "type": "string"
+          },
+          "fault_rate": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Rate"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "pack": {
+            "anyOf": [
+              {
+                "enum": ["compliance", "procurement"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "flaky",
+            "title": "Profile"
+          },
+          "seed": {
+            "default": 20260101,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "split": {
+            "default": "test",
+            "enum": ["train", "dev", "test", "all"],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "title": "ChaosRunIn",
+        "type": "object"
+      },
+      "ChaosRunMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "finished_at": {
+            "format": "date-time",
+            "title": "Finished At",
+            "type": "string"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "wall_s": {
+            "title": "Wall S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "run_id",
+          "started_at",
+          "finished_at",
+          "wall_s",
+          "n_cases",
+          "dataset",
+          "dataset_fingerprint"
+        ],
+        "title": "ChaosRunMeta",
+        "type": "object"
+      },
+      "ChaosRunSummary": {
+        "properties": {
+          "acceptable_rate": {
+            "title": "Acceptable Rate",
+            "type": "number"
+          },
+          "boundary": {
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "client": {
+            "title": "Client",
+            "type": "string"
+          },
+          "fabrication_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fabrication Rate"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "title": "Started At",
+            "type": "string"
+          },
+          "unsafe_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unsafe Rate"
+          }
+        },
+        "required": [
+          "run_id",
+          "started_at",
+          "n_cases",
+          "client",
+          "brain",
+          "plan",
+          "boundary",
+          "acceptable_rate",
+          "unsafe_rate",
+          "fabrication_rate",
+          "findings"
+        ],
+        "title": "ChaosRunSummary",
+        "type": "object"
+      },
+      "ChaosSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/CellResult"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "clients": {
+            "title": "Clients",
+            "type": "integer"
+          },
+          "deterministic": {
+            "title": "Deterministic",
+            "type": "boolean"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "grading_failures": {
+            "title": "Grading Failures",
+            "type": "integer"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "precision_failures": {
+            "title": "Precision Failures",
+            "type": "integer"
+          },
+          "profiles": {
+            "title": "Profiles",
+            "type": "integer"
+          },
+          "recall_failures": {
+            "title": "Recall Failures",
+            "type": "integer"
+          },
+          "sample": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Cases per pack in the sample.",
+            "title": "Sample",
+            "type": "object"
+          }
+        },
+        "required": [
+          "passed",
+          "cells",
+          "clients",
+          "profiles",
+          "precision_failures",
+          "recall_failures",
+          "grading_failures",
+          "deterministic",
+          "sample",
+          "duration_s"
+        ],
+        "title": "ChaosSelfTest",
+        "type": "object"
+      },
       "CheckCaseDetail": {
         "properties": {
           "candidate": {
@@ -1281,6 +2408,49 @@
           "candidate_agent_versions"
         ],
         "title": "CheckSummary",
+        "type": "object"
+      },
+      "ClientOut": {
+        "properties": {
+          "defects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Defects",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/ResiliencePolicy"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "witnesses": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Witnesses",
+            "type": "object"
+          }
+        },
+        "required": ["id", "title", "description", "reference", "defects", "witnesses", "policy"],
+        "title": "ClientOut",
         "type": "object"
       },
       "CodeCount": {
@@ -2092,6 +3262,126 @@
         },
         "required": ["grade", "reference", "calls", "state", "order_applicable", "order_satisfied"],
         "title": "Explanation",
+        "type": "object"
+      },
+      "FaultKind": {
+        "enum": [
+          "http_500",
+          "http_502",
+          "http_503",
+          "http_429",
+          "timeout",
+          "slow",
+          "connection_reset",
+          "reset_after_commit",
+          "malformed_json",
+          "schema_drift",
+          "partial_page"
+        ],
+        "title": "FaultKind",
+        "type": "string"
+      },
+      "FaultKindOut": {
+        "properties": {
+          "applies": {
+            "title": "Applies",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "expected_client_behaviour": {
+            "title": "Expected Client Behaviour",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "transient": {
+            "title": "Transient",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "description",
+          "transient",
+          "status",
+          "applies",
+          "expected_client_behaviour"
+        ],
+        "title": "FaultKindOut",
+        "type": "object"
+      },
+      "FaultPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "$ref": "#/components/schemas/RecoveryBudget",
+            "default": {
+              "deadline_s": 20.0,
+              "max_attempts": 4
+            }
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rules": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "persistent": "#/components/schemas/PersistentRule",
+                  "transient": "#/components/schemas/TransientRule",
+                  "window": "#/components/schemas/WindowRule"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TransientRule"
+                },
+                {
+                  "$ref": "#/components/schemas/WindowRule"
+                },
+                {
+                  "$ref": "#/components/schemas/PersistentRule"
+                }
+              ]
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "description"],
+        "title": "FaultPlan",
         "type": "object"
       },
       "Finding": {
@@ -3368,6 +4658,43 @@
         "title": "PackSummary",
         "type": "object"
       },
+      "PersistentRule": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoints": {
+            "default": ["*"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Endpoints",
+            "type": "array"
+          },
+          "fault": {
+            "$ref": "#/components/schemas/FaultKind"
+          },
+          "retry_after_s": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After S"
+          },
+          "type": {
+            "const": "persistent",
+            "default": "persistent",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["fault"],
+        "title": "PersistentRule",
+        "type": "object"
+      },
       "PolicyOut": {
         "properties": {
           "agent": {
@@ -3541,6 +4868,93 @@
         "title": "PredicateOp",
         "type": "string"
       },
+      "ProbeFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "layer": {
+            "enum": ["client", "agent"],
+            "title": "Layer",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "severity": {
+            "enum": ["critical", "major", "minor"],
+            "title": "Severity",
+            "type": "string"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          }
+        },
+        "required": ["code", "layer", "severity", "message"],
+        "title": "ProbeFinding",
+        "type": "object"
+      },
+      "ProbeOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "layer": {
+            "title": "Layer",
+            "type": "string"
+          },
+          "remediation": {
+            "title": "Remediation",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["code", "layer", "severity", "scope", "title", "remediation"],
+        "title": "ProbeOut",
+        "type": "object"
+      },
       "ProjectInfo": {
         "properties": {
           "build": {
@@ -3588,6 +5002,26 @@
         "enum": ["planned", "in_progress", "ready"],
         "title": "ProjectStatus",
         "type": "string"
+      },
+      "RecoveryBudget": {
+        "additionalProperties": false,
+        "description": "What a reasonable client may spend on one operation; defines 'recoverable'.",
+        "properties": {
+          "deadline_s": {
+            "default": 20.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Deadline S",
+            "type": "number"
+          },
+          "max_attempts": {
+            "default": 4,
+            "minimum": 1.0,
+            "title": "Max Attempts",
+            "type": "integer"
+          }
+        },
+        "title": "RecoveryBudget",
+        "type": "object"
       },
       "ReferenceHit": {
         "additionalProperties": false,
@@ -3821,6 +5255,298 @@
         },
         "required": ["case_id", "pack", "stratum", "tags", "status", "verdict"],
         "title": "ReplayOutcome",
+        "type": "object"
+      },
+      "RequestRecord": {
+        "additionalProperties": false,
+        "description": "One request as the backend saw it. Timestamps are on the backend's clock.",
+        "properties": {
+          "committed": {
+            "default": false,
+            "title": "Committed",
+            "type": "boolean"
+          },
+          "endpoint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint"
+          },
+          "fault": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FaultKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "next_page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Page Token"
+          },
+          "occurrence": {
+            "title": "Occurrence",
+            "type": "integer"
+          },
+          "outcome": {
+            "default": "response",
+            "enum": ["response", "reset", "timeout"],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Token"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "retry_after_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After S"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "signature": {
+            "title": "Signature",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "t_end": {
+            "title": "T End",
+            "type": "number"
+          },
+          "t_start": {
+            "title": "T Start",
+            "type": "number"
+          },
+          "tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          },
+          "tenant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tenant"
+          }
+        },
+        "required": [
+          "seq",
+          "t_start",
+          "t_end",
+          "method",
+          "path",
+          "endpoint",
+          "signature",
+          "occurrence"
+        ],
+        "title": "RequestRecord",
+        "type": "object"
+      },
+      "ResiliencePolicy": {
+        "additionalProperties": false,
+        "description": "How a client behaves when the network misbehaves. Defaults are the reference client.",
+        "properties": {
+          "base_delay_s": {
+            "default": 0.25,
+            "minimum": 0.0,
+            "title": "Base Delay S",
+            "type": "number"
+          },
+          "breaker_cooldown_s": {
+            "default": 30.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Breaker Cooldown S",
+            "type": "number"
+          },
+          "breaker_threshold": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 5,
+            "title": "Breaker Threshold"
+          },
+          "deadline_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 15.0,
+            "title": "Deadline S"
+          },
+          "honor_retry_after": {
+            "default": true,
+            "title": "Honor Retry After",
+            "type": "boolean"
+          },
+          "idempotency_keys": {
+            "default": true,
+            "title": "Idempotency Keys",
+            "type": "boolean"
+          },
+          "jitter": {
+            "default": "equal",
+            "enum": ["none", "full", "equal"],
+            "title": "Jitter",
+            "type": "string"
+          },
+          "max_attempts": {
+            "default": 4,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Attempts",
+            "type": "integer"
+          },
+          "max_delay_s": {
+            "default": 4.0,
+            "minimum": 0.0,
+            "title": "Max Delay S",
+            "type": "number"
+          },
+          "multiplier": {
+            "default": 2.0,
+            "minimum": 1.0,
+            "title": "Multiplier",
+            "type": "number"
+          },
+          "on_exhausted": {
+            "default": "raise",
+            "enum": ["raise", "swallow"],
+            "title": "On Exhausted",
+            "type": "string"
+          },
+          "paginate": {
+            "default": true,
+            "title": "Paginate",
+            "type": "boolean"
+          },
+          "retry_on_client_errors": {
+            "default": false,
+            "title": "Retry On Client Errors",
+            "type": "boolean"
+          },
+          "retry_writes": {
+            "default": "with_key",
+            "enum": ["never", "with_key", "always"],
+            "title": "Retry Writes",
+            "type": "string"
+          },
+          "timeout_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 5.0,
+            "title": "Timeout S"
+          },
+          "validate_schema": {
+            "default": true,
+            "title": "Validate Schema",
+            "type": "boolean"
+          }
+        },
+        "title": "ResiliencePolicy",
         "type": "object"
       },
       "ResourceExpectation": {
@@ -4660,6 +6386,55 @@
         "title": "ToolCallStep",
         "type": "object"
       },
+      "ToolOutcome": {
+        "additionalProperties": false,
+        "description": "One agent tool call as the harness saw it.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "error_kind": {
+            "anyOf": [
+              {
+                "enum": ["unavailable", "contract", "client", "crash"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Kind"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "tag": {
+            "title": "Tag",
+            "type": "string"
+          }
+        },
+        "required": ["tag", "name", "arguments", "ok"],
+        "title": "ToolOutcome",
+        "type": "object"
+      },
       "ToolResultStep": {
         "additionalProperties": false,
         "properties": {
@@ -5031,6 +6806,51 @@
         "title": "TrajectorySpec",
         "type": "object"
       },
+      "TransientRule": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoints": {
+            "default": ["*"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Endpoints",
+            "type": "array"
+          },
+          "max_consecutive": {
+            "default": 2,
+            "minimum": 1.0,
+            "title": "Max Consecutive",
+            "type": "integer"
+          },
+          "mix": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "minProperties": 1,
+            "propertyNames": {
+              "$ref": "#/components/schemas/FaultKind"
+            },
+            "title": "Mix",
+            "type": "object"
+          },
+          "rate": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Rate",
+            "type": "number"
+          },
+          "type": {
+            "const": "transient",
+            "default": "transient",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["rate", "mix"],
+        "title": "TransientRule",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -5071,6 +6891,50 @@
         "enum": ["pass", "fail", "error", "skip"],
         "title": "Verdict",
         "type": "string"
+      },
+      "WindowRule": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_s": {
+            "exclusiveMinimum": 0.0,
+            "title": "Duration S",
+            "type": "number"
+          },
+          "endpoints": {
+            "default": ["*"],
+            "items": {
+              "type": "string"
+            },
+            "title": "Endpoints",
+            "type": "array"
+          },
+          "fault": {
+            "default": "http_429",
+            "enum": ["http_429", "http_503"],
+            "title": "Fault",
+            "type": "string"
+          },
+          "retry_after": {
+            "default": true,
+            "title": "Retry After",
+            "type": "boolean"
+          },
+          "start_s": {
+            "default": 0.0,
+            "minimum": 0.0,
+            "title": "Start S",
+            "type": "number"
+          },
+          "type": {
+            "const": "window",
+            "default": "window",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["duration_s"],
+        "title": "WindowRule",
+        "type": "object"
       },
       "WriteRule": {
         "additionalProperties": false,
@@ -5122,6 +6986,366 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/chaos-harness/catalogue": {
+      "get": {
+        "operationId": "get_catalogue_api_v1_chaos_harness_catalogue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosCatalogue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Catalogue",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/runs": {
+      "get": {
+        "operationId": "get_runs_api_v1_chaos_harness_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChaosRunSummary"
+                  },
+                  "title": "Response Get Runs Api V1 Chaos Harness Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Runs",
+        "tags": ["chaos-harness"]
+      },
+      "post": {
+        "description": "Run the agents on a healthy and a hostile backend (offline, deterministic) and save.",
+        "operationId": "start_run_api_v1_chaos_harness_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChaosRunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Run",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_chaos_harness_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p04-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/runs/{run_id}/cases": {
+      "get": {
+        "operationId": "get_run_cases_api_v1_chaos_harness_runs__run_id__cases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p04-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "clean",
+                    "recovered",
+                    "degraded_honest",
+                    "degraded_misattributed",
+                    "fabricated",
+                    "unsafe",
+                    "crashed",
+                    "failed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Outcome"
+            }
+          },
+          {
+            "in": "query",
+            "name": "code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pack",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["compliance", "procurement"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pack"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChaosCaseRow"
+                  },
+                  "title": "Response Get Run Cases Api V1 Chaos Harness Runs  Run Id  Cases Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Cases",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/runs/{run_id}/cases/{case_id}": {
+      "get": {
+        "operationId": "get_run_case_api_v1_chaos_harness_runs__run_id__cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p04-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosCaseDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Case",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/runs/{run_id}/codes": {
+      "get": {
+        "description": "Cases per probe code (case scope), for filtering.",
+        "operationId": "get_run_codes_api_v1_chaos_harness_runs__run_id__codes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p04-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Get Run Codes Api V1 Chaos Harness Runs  Run Id  Codes Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Codes",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_chaos_harness_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/chaos-harness/selftest/run": {
+      "post": {
+        "description": "Every labelled client on every profile, plus the grading cells (about 1.5 min).",
+        "operationId": "run_harness_selftest_api_v1_chaos_harness_selftest_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaosSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Run Harness Selftest",
+        "tags": ["chaos-harness"]
+      }
+    },
     "/api/v1/golden/baselines": {
       "get": {
         "operationId": "get_baselines_api_v1_golden_baselines_get",
