@@ -13,7 +13,7 @@ a UI view, and flips the project's `status` in `evalkit.registry`.
 | 4 | 03 Calibrated LLM-as-a-Judge Pipeline | 01 | Adds OpenAI + Google providers. |
 | 5 | 08 Human-Judge Disagreement Miner | 03 | Needs judge outputs + human labels. |
 | 6 | 04 API Chaos & Mocking Harness | 02 | ✅ done — fault-injecting HTTP mock of the agents' backends (11 fault kinds, 9 profiles), 14 labelled HTTP clients, 17 probes, control-vs-chaos grading; self-test 136 cells, 0 precision/recall/grading failures. |
-| 7 | 05 Multi-Turn State & Memory Eval | 02 | Long-conversation simulator. |
+| 7 | 05 Multi-Turn State & Memory Eval | 02 | ✅ done — 240 twenty-turn conversations (7 rule kinds × base/nudge/update × full/filler/no-distractor ablation) driven through the agent's own `run_once`; per-turn checker over tool calls, cart state and reply text; Kaplan–Meier drift onset; self-test 6,720/6,720 predicted outcomes across 7 labelled brains. |
 | 8 | 11 Domain-Specific Execution Sandbox | 01 | Docker-isolated SQL/Python execution. |
 | 9 | 09 FinOps Pareto Curve Generator | 01, 03 | Sweeps 5 model/prompt configs. |
 | 10 | 07 Adversarial Red-Team Fuzzer | 02, 04 | Canary/tripwire-based success detection. |

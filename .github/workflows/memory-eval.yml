@@ -1,0 +1,47 @@
+name: memory-eval
+
+# Project 05: drive the procurement agent through 240 twenty-turn conversations
+# and fail the PR if the reference brain stops applying a rule stated at turn 2,
+# then prove the checker still scores every labelled memory defect as predicted.
+# Offline: scripted brains stand in for the model, so no API key is needed.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/procurement_assistant/**"
+      - "lib/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p05-memory-eval/**"
+      - ".github/workflows/memory-eval.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memory-eval-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  memory:
+    name: Memory gate + self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/memory-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Reference brain keeps every rule in every conversation
+        run: uv run memory-eval run --min-probe-recall 1.0 --max-violation-rate 0 --no-save
+      - name: Self-test (checker against labelled memory defects)
+        run: uv run memory-eval selftest --no-save

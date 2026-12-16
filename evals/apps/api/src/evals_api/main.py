@@ -12,6 +12,7 @@ from evals_api.routers import (
     chaos_harness,
     golden,
     health,
+    memory_eval,
     projects,
     regression_gate,
     runs,
@@ -44,6 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         trajectory.router,
         regression_gate.router,
         chaos_harness.router,
+        memory_eval.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

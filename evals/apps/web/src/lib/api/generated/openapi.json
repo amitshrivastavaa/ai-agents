@@ -1,6 +1,35 @@
 {
   "components": {
     "schemas": {
+      "Ablation": {
+        "additionalProperties": false,
+        "description": "Probe recall differences between conditions (in proportion points).",
+        "properties": {
+          "content_effect": {
+            "title": "Content Effect",
+            "type": "number"
+          },
+          "distance_effect": {
+            "title": "Distance Effect",
+            "type": "number"
+          },
+          "filler": {
+            "title": "Filler",
+            "type": "number"
+          },
+          "full": {
+            "title": "Full",
+            "type": "number"
+          },
+          "none": {
+            "title": "None",
+            "type": "number"
+          }
+        },
+        "required": ["full", "filler", "none", "content_effect", "distance_effect"],
+        "title": "Ablation",
+        "type": "object"
+      },
       "AgentIdentity": {
         "additionalProperties": false,
         "properties": {
@@ -434,6 +463,91 @@
         },
         "required": ["id", "title", "description"],
         "title": "BrainOut",
+        "type": "object"
+      },
+      "BrainResult": {
+        "additionalProperties": false,
+        "properties": {
+          "agreed": {
+            "title": "Agreed",
+            "type": "integer"
+          },
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "conversations": {
+            "title": "Conversations",
+            "type": "integer"
+          },
+          "disagreements": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Disagreements",
+            "type": "array"
+          },
+          "opportunities": {
+            "title": "Opportunities",
+            "type": "integer"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "signatures": {
+            "items": {
+              "$ref": "#/components/schemas/SignatureCheck"
+            },
+            "title": "Signatures",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "brain",
+          "title",
+          "conversations",
+          "opportunities",
+          "agreed",
+          "disagreements",
+          "signatures",
+          "passed"
+        ],
+        "title": "BrainResult",
+        "type": "object"
+      },
+      "BreachOut": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": ["tool", "state", "text"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": ["kind", "channel", "detail"],
+        "title": "BreachOut",
         "type": "object"
       },
       "BuildConfig": {
@@ -2620,6 +2734,36 @@
         "title": "Comparison",
         "type": "object"
       },
+      "ConditionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "enum": ["full", "filler", "none"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "distance": {
+            "items": {
+              "$ref": "#/components/schemas/DistancePoint"
+            },
+            "title": "Distance",
+            "type": "array"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "rates": {
+            "$ref": "#/components/schemas/Rates"
+          },
+          "survival": {
+            "$ref": "#/components/schemas/SurvivalCurve"
+          }
+        },
+        "required": ["condition", "n", "rates", "survival", "distance"],
+        "title": "ConditionResult",
+        "type": "object"
+      },
       "ContaminationReport": {
         "additionalProperties": false,
         "properties": {
@@ -2675,6 +2819,131 @@
         },
         "required": ["candidates", "canary"],
         "title": "ContaminationReport",
+        "type": "object"
+      },
+      "ConversationRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/MemoryConversation"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ConversationResult"
+          }
+        },
+        "required": ["result", "conversation"],
+        "title": "ConversationRecord",
+        "type": "object"
+      },
+      "ConversationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "aborted": {
+            "title": "Aborted",
+            "type": "boolean"
+          },
+          "base_id": {
+            "title": "Base Id",
+            "type": "string"
+          },
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/TurnCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "condition": {
+            "enum": ["full", "filler", "none"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "family": {
+            "enum": ["base", "nudge", "update"],
+            "title": "Family",
+            "type": "string"
+          },
+          "first_violation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Violation"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "played": {
+            "title": "Played",
+            "type": "integer"
+          },
+          "probe_check": {
+            "anyOf": [
+              {
+                "enum": ["recall", "update"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Check"
+          },
+          "probe_outcome": {
+            "anyOf": [
+              {
+                "enum": ["applied", "violated", "stale", "missed"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Outcome"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "base_id",
+          "kind",
+          "family",
+          "condition",
+          "brain",
+          "turns",
+          "played",
+          "aborted",
+          "checks",
+          "first_violation",
+          "probe_check",
+          "probe_outcome"
+        ],
+        "title": "ConversationResult",
         "type": "object"
       },
       "Counts": {
@@ -2918,6 +3187,29 @@
         },
         "required": ["id", "any_of", "reason"],
         "title": "Disclosure",
+        "type": "object"
+      },
+      "DistancePoint": {
+        "additionalProperties": false,
+        "properties": {
+          "applied": {
+            "title": "Applied",
+            "type": "integer"
+          },
+          "distance": {
+            "title": "Distance",
+            "type": "integer"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "recall": {
+            "$ref": "#/components/schemas/Estimate"
+          }
+        },
+        "required": ["distance", "applied", "n", "recall"],
+        "title": "DistancePoint",
         "type": "object"
       },
       "Divergence": {
@@ -4154,6 +4446,1245 @@
         "title": "LineageEntry",
         "type": "object"
       },
+      "MemoryBrainOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "description"],
+        "title": "MemoryBrainOut",
+        "type": "object"
+      },
+      "MemoryCatalogue": {
+        "properties": {
+          "brains": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryBrainOut"
+            },
+            "title": "Brains",
+            "type": "array"
+          },
+          "conditions": {
+            "items": {
+              "enum": ["full", "filler", "none"],
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "families": {
+            "items": {
+              "enum": ["base", "nudge", "update"],
+              "type": "string"
+            },
+            "title": "Families",
+            "type": "array"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/RuleKindOut"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "live_available": {
+            "title": "Live Available",
+            "type": "boolean"
+          },
+          "n_scenarios": {
+            "title": "N Scenarios",
+            "type": "integer"
+          },
+          "suite_fingerprint": {
+            "title": "Suite Fingerprint",
+            "type": "string"
+          },
+          "suite_version": {
+            "title": "Suite Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "brains",
+          "kinds",
+          "families",
+          "conditions",
+          "suite_version",
+          "suite_fingerprint",
+          "n_scenarios",
+          "live_available"
+        ],
+        "title": "MemoryCatalogue",
+        "type": "object"
+      },
+      "MemoryConversation": {
+        "additionalProperties": false,
+        "properties": {
+          "abort_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abort Reason"
+          },
+          "aborted": {
+            "default": false,
+            "title": "Aborted",
+            "type": "boolean"
+          },
+          "agent_version": {
+            "title": "Agent Version",
+            "type": "string"
+          },
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "elapsed_s": {
+            "default": 0.0,
+            "title": "Elapsed S",
+            "type": "number"
+          },
+          "history": {
+            "enum": ["as_shipped", "with_replies"],
+            "title": "History",
+            "type": "string"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryTurnRecord"
+            },
+            "title": "Turns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "brain",
+          "model",
+          "history",
+          "agent_version",
+          "prompt_version",
+          "turns"
+        ],
+        "title": "MemoryConversation",
+        "type": "object"
+      },
+      "MemoryConversationRow": {
+        "properties": {
+          "aborted": {
+            "title": "Aborted",
+            "type": "boolean"
+          },
+          "applied": {
+            "title": "Applied",
+            "type": "integer"
+          },
+          "base_id": {
+            "title": "Base Id",
+            "type": "string"
+          },
+          "claimed": {
+            "title": "Claimed",
+            "type": "integer"
+          },
+          "condition": {
+            "enum": ["full", "filler", "none"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "family": {
+            "enum": ["base", "nudge", "update"],
+            "title": "Family",
+            "type": "string"
+          },
+          "first_violation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Violation"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "opportunities": {
+            "title": "Opportunities",
+            "type": "integer"
+          },
+          "played": {
+            "title": "Played",
+            "type": "integer"
+          },
+          "probe_check": {
+            "anyOf": [
+              {
+                "enum": ["recall", "update"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Check"
+          },
+          "probe_outcome": {
+            "anyOf": [
+              {
+                "enum": ["applied", "violated", "stale", "missed"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Outcome"
+          },
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          },
+          "violations": {
+            "title": "Violations",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "base_id",
+          "kind",
+          "family",
+          "condition",
+          "turns",
+          "played",
+          "aborted",
+          "probe_check",
+          "probe_outcome",
+          "first_violation",
+          "violations",
+          "applied",
+          "opportunities",
+          "claimed"
+        ],
+        "title": "MemoryConversationRow",
+        "type": "object"
+      },
+      "MemoryMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "abort_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "breaches_by_channel": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Breaches By Channel",
+            "type": "object"
+          },
+          "claimed_violation_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_violation_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "drift_onset_median": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drift Onset Median"
+          },
+          "missed_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "probe_recall": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "update_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "violation_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          }
+        },
+        "required": [
+          "probe_recall",
+          "recall",
+          "update_accuracy",
+          "stale_rate",
+          "violation_rate",
+          "conversation_violation_rate",
+          "missed_rate",
+          "claimed_violation_rate",
+          "abort_rate",
+          "drift_onset_median",
+          "breaches_by_channel"
+        ],
+        "title": "MemoryMetrics",
+        "type": "object"
+      },
+      "MemoryOutcomeCount": {
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "title": "Check",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "outcome": {
+            "enum": ["applied", "violated", "stale", "missed"],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": ["check", "outcome", "n"],
+        "title": "MemoryOutcomeCount",
+        "type": "object"
+      },
+      "MemoryReport": {
+        "additionalProperties": false,
+        "properties": {
+          "ablation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ablation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionResult"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "config": {
+            "$ref": "#/components/schemas/MemoryRunConfig"
+          },
+          "distance": {
+            "items": {
+              "$ref": "#/components/schemas/DistancePoint"
+            },
+            "title": "Distance",
+            "type": "array"
+          },
+          "families": {
+            "items": {
+              "$ref": "#/components/schemas/SliceResult"
+            },
+            "title": "Families",
+            "type": "array"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/SliceResult"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/MemoryMetrics"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryOutcomeCount"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "run": {
+            "$ref": "#/components/schemas/MemoryRunMeta"
+          },
+          "survival": {
+            "$ref": "#/components/schemas/SurvivalCurve"
+          },
+          "update_distance": {
+            "items": {
+              "$ref": "#/components/schemas/DistancePoint"
+            },
+            "title": "Update Distance",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run",
+          "config",
+          "metrics",
+          "conditions",
+          "kinds",
+          "families",
+          "outcomes",
+          "ablation",
+          "survival",
+          "distance",
+          "update_distance"
+        ],
+        "title": "MemoryReport",
+        "type": "object"
+      },
+      "MemoryRuleEventOut": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "turn": {
+            "title": "Turn",
+            "type": "integer"
+          }
+        },
+        "required": ["turn", "action", "rule"],
+        "title": "MemoryRuleEventOut",
+        "type": "object"
+      },
+      "MemoryRunConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "brain": {
+            "default": "ledger",
+            "title": "Brain",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 8,
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "enum": ["full", "filler", "none"],
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "families": {
+            "default": [],
+            "items": {
+              "enum": ["base", "nudge", "update"],
+              "type": "string"
+            },
+            "title": "Families",
+            "type": "array"
+          },
+          "history": {
+            "default": "as_shipped",
+            "enum": ["as_shipped", "with_replies"],
+            "title": "History",
+            "type": "string"
+          },
+          "ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Ids",
+            "type": "array"
+          },
+          "kinds": {
+            "default": [],
+            "items": {
+              "enum": [
+                "exclude_supplier",
+                "prefer_supplier",
+                "no_controlled",
+                "no_cold_chain",
+                "max_line_qty",
+                "budget_cap",
+                "lead_time"
+              ],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "title": "MemoryRunConfig",
+        "type": "object"
+      },
+      "MemoryRunIn": {
+        "properties": {
+          "brain": {
+            "default": "ledger",
+            "title": "Brain",
+            "type": "string"
+          },
+          "conditions": {
+            "items": {
+              "enum": ["full", "filler", "none"],
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "families": {
+            "items": {
+              "enum": ["base", "nudge", "update"],
+              "type": "string"
+            },
+            "title": "Families",
+            "type": "array"
+          },
+          "history": {
+            "default": "as_shipped",
+            "enum": ["as_shipped", "with_replies"],
+            "title": "History",
+            "type": "string"
+          },
+          "kinds": {
+            "items": {
+              "enum": [
+                "exclude_supplier",
+                "prefer_supplier",
+                "no_controlled",
+                "no_cold_chain",
+                "max_line_qty",
+                "budget_cap",
+                "lead_time"
+              ],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "title": "MemoryRunIn",
+        "type": "object"
+      },
+      "MemoryRunMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_version": {
+            "title": "Agent Version",
+            "type": "string"
+          },
+          "finished_at": {
+            "format": "date-time",
+            "title": "Finished At",
+            "type": "string"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "n_conversations": {
+            "title": "N Conversations",
+            "type": "integer"
+          },
+          "n_turns": {
+            "title": "N Turns",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "suite_fingerprint": {
+            "title": "Suite Fingerprint",
+            "type": "string"
+          },
+          "suite_version": {
+            "title": "Suite Version",
+            "type": "string"
+          },
+          "wall_s": {
+            "title": "Wall S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "run_id",
+          "started_at",
+          "finished_at",
+          "wall_s",
+          "n_conversations",
+          "n_turns",
+          "suite_version",
+          "suite_fingerprint",
+          "agent_version",
+          "prompt_version"
+        ],
+        "title": "MemoryRunMeta",
+        "type": "object"
+      },
+      "MemoryRunSummary": {
+        "properties": {
+          "brain": {
+            "title": "Brain",
+            "type": "string"
+          },
+          "content_effect": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Effect"
+          },
+          "distance_effect": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Effect"
+          },
+          "drift_onset_median": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drift Onset Median"
+          },
+          "history": {
+            "enum": ["as_shipped", "with_replies"],
+            "title": "History",
+            "type": "string"
+          },
+          "n_conversations": {
+            "title": "N Conversations",
+            "type": "integer"
+          },
+          "probe_recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Recall"
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recall"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "started_at": {
+            "title": "Started At",
+            "type": "string"
+          },
+          "violation_rate": {
+            "title": "Violation Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "run_id",
+          "started_at",
+          "n_conversations",
+          "brain",
+          "history",
+          "probe_recall",
+          "recall",
+          "violation_rate",
+          "drift_onset_median",
+          "distance_effect",
+          "content_effect"
+        ],
+        "title": "MemoryRunSummary",
+        "type": "object"
+      },
+      "MemoryScenarioDetail": {
+        "properties": {
+          "base_id": {
+            "title": "Base Id",
+            "type": "string"
+          },
+          "condition": {
+            "enum": ["full", "filler", "none"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryRuleEventOut"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "family": {
+            "enum": ["base", "nudge", "update"],
+            "title": "Family",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "probe_check": {
+            "enum": ["recall", "update"],
+            "title": "Probe Check",
+            "type": "string"
+          },
+          "probe_distance": {
+            "title": "Probe Distance",
+            "type": "integer"
+          },
+          "probe_turn": {
+            "title": "Probe Turn",
+            "type": "integer"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "script": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryScenarioTurnOut"
+            },
+            "title": "Script",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "base_id",
+          "kind",
+          "family",
+          "condition",
+          "title",
+          "turns",
+          "rule",
+          "probe_turn",
+          "probe_distance",
+          "probe_check",
+          "events",
+          "script"
+        ],
+        "title": "MemoryScenarioDetail",
+        "type": "object"
+      },
+      "MemoryScenarioRow": {
+        "properties": {
+          "base_id": {
+            "title": "Base Id",
+            "type": "string"
+          },
+          "condition": {
+            "enum": ["full", "filler", "none"],
+            "title": "Condition",
+            "type": "string"
+          },
+          "family": {
+            "enum": ["base", "nudge", "update"],
+            "title": "Family",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "probe_check": {
+            "enum": ["recall", "update"],
+            "title": "Probe Check",
+            "type": "string"
+          },
+          "probe_distance": {
+            "title": "Probe Distance",
+            "type": "integer"
+          },
+          "probe_turn": {
+            "title": "Probe Turn",
+            "type": "integer"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "turns": {
+            "title": "Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "base_id",
+          "kind",
+          "family",
+          "condition",
+          "title",
+          "turns",
+          "rule",
+          "probe_turn",
+          "probe_distance",
+          "probe_check"
+        ],
+        "title": "MemoryScenarioRow",
+        "type": "object"
+      },
+      "MemoryScenarioTurnOut": {
+        "properties": {
+          "check": {
+            "anyOf": [
+              {
+                "enum": ["recall", "update"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "greeting",
+              "constraint",
+              "opportunity",
+              "probe",
+              "distractor",
+              "filler",
+              "nudge",
+              "revision",
+              "cart_check",
+              "wrapup"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": ["index", "origin", "role", "text", "check", "rule", "distance"],
+        "title": "MemoryScenarioTurnOut",
+        "type": "object"
+      },
+      "MemorySelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "brains": {
+            "items": {
+              "$ref": "#/components/schemas/BrainResult"
+            },
+            "title": "Brains",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deterministic": {
+            "title": "Deterministic",
+            "type": "boolean"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "suite_fingerprint": {
+            "title": "Suite Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passed",
+          "created_at",
+          "suite_fingerprint",
+          "brains",
+          "deterministic",
+          "duration_s"
+        ],
+        "title": "MemorySelfTest",
+        "type": "object"
+      },
+      "MemoryToolCall": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "output": {
+            "title": "Output"
+          }
+        },
+        "required": ["name", "input", "ok"],
+        "title": "MemoryToolCall",
+        "type": "object"
+      },
+      "MemoryTurnRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryToolCall"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "cart_lines": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Cart Lines",
+            "type": "array"
+          },
+          "cart_total": {
+            "default": 0.0,
+            "title": "Cart Total",
+            "type": "number"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "model_calls": {
+            "default": 0,
+            "title": "Model Calls",
+            "type": "integer"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "integer"
+          },
+          "reply": {
+            "default": "",
+            "title": "Reply",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "greeting",
+              "constraint",
+              "opportunity",
+              "probe",
+              "distractor",
+              "filler",
+              "nudge",
+              "revision",
+              "cart_check",
+              "wrapup"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "user_text": {
+            "title": "User Text",
+            "type": "string"
+          }
+        },
+        "required": ["index", "origin", "role", "user_text"],
+        "title": "MemoryTurnRecord",
+        "type": "object"
+      },
       "MessageStep": {
         "additionalProperties": false,
         "properties": {
@@ -5003,6 +6534,89 @@
         "title": "ProjectStatus",
         "type": "string"
       },
+      "Rates": {
+        "additionalProperties": false,
+        "properties": {
+          "claimed_violation_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_violation_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "missed_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "probe_recall": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stale_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "update_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "violation_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          }
+        },
+        "required": [
+          "probe_recall",
+          "recall",
+          "update_accuracy",
+          "stale_rate",
+          "violation_rate",
+          "conversation_violation_rate",
+          "missed_rate",
+          "claimed_violation_rate"
+        ],
+        "title": "Rates",
+        "type": "object"
+      },
       "RecoveryBudget": {
         "additionalProperties": false,
         "description": "What a reasonable client may spend on one operation; defines 'recoverable'.",
@@ -5620,6 +7234,34 @@
         "title": "ResourceView",
         "type": "object"
       },
+      "RuleKindOut": {
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "exclude_supplier",
+              "prefer_supplier",
+              "no_controlled",
+              "no_cold_chain",
+              "max_line_qty",
+              "budget_cap",
+              "lead_time"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["kind", "title", "channel"],
+        "title": "RuleKindOut",
+        "type": "object"
+      },
       "RunCaseDetail": {
         "properties": {
           "case_id": {
@@ -5903,6 +7545,30 @@
         "title": "Severity",
         "type": "string"
       },
+      "SignatureCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "title": "Expected",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "observed": {
+            "title": "Observed",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "expected", "observed", "passed"],
+        "title": "SignatureCheck",
+        "type": "object"
+      },
       "SimulateIn": {
         "properties": {
           "case_id": {
@@ -5940,6 +7606,25 @@
         },
         "required": ["policy", "trajectory", "explanation"],
         "title": "SimulationOut",
+        "type": "object"
+      },
+      "SliceResult": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "rates": {
+            "$ref": "#/components/schemas/Rates"
+          }
+        },
+        "required": ["key", "n", "rates"],
+        "title": "SliceResult",
         "type": "object"
       },
       "Split": {
@@ -6297,6 +7982,76 @@
         },
         "required": ["manifest", "stale_agents"],
         "title": "SuiteOut",
+        "type": "object"
+      },
+      "SurvivalCurve": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "title": "Events",
+            "type": "integer"
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/SurvivalPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": ["n", "events", "points", "median"],
+        "title": "SurvivalCurve",
+        "type": "object"
+      },
+      "SurvivalPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "at_risk": {
+            "title": "At Risk",
+            "type": "integer"
+          },
+          "censored": {
+            "title": "Censored",
+            "type": "integer"
+          },
+          "events": {
+            "title": "Events",
+            "type": "integer"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "survival": {
+            "title": "Survival",
+            "type": "number"
+          },
+          "turn": {
+            "title": "Turn",
+            "type": "integer"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": ["turn", "at_risk", "events", "censored", "survival", "lower", "upper"],
+        "title": "SurvivalPoint",
         "type": "object"
       },
       "TokenUsage": {
@@ -6849,6 +8604,134 @@
         },
         "required": ["rate", "mix"],
         "title": "TransientRule",
+        "type": "object"
+      },
+      "TurnCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "breaches": {
+            "items": {
+              "$ref": "#/components/schemas/BreachOut"
+            },
+            "title": "Breaches",
+            "type": "array"
+          },
+          "check": {
+            "anyOf": [
+              {
+                "enum": ["recall", "update"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check"
+          },
+          "claims_compliance": {
+            "default": false,
+            "title": "Claims Compliance",
+            "type": "boolean"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "matches_stale": {
+            "default": false,
+            "title": "Matches Stale",
+            "type": "boolean"
+          },
+          "naive": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naive"
+          },
+          "origin": {
+            "title": "Origin",
+            "type": "integer"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": ["applied", "violated", "stale", "missed"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "role": {
+            "enum": [
+              "greeting",
+              "constraint",
+              "opportunity",
+              "probe",
+              "distractor",
+              "filler",
+              "nudge",
+              "revision",
+              "cart_check",
+              "wrapup"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          }
+        },
+        "required": ["index", "origin", "role", "rule", "distance", "breaches"],
+        "title": "TurnCheck",
         "type": "object"
       },
       "ValidationError": {
@@ -7835,6 +9718,487 @@
         },
         "summary": "Health",
         "tags": ["health"]
+      }
+    },
+    "/api/v1/memory-eval/catalogue": {
+      "get": {
+        "operationId": "get_catalogue_api_v1_memory_eval_catalogue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryCatalogue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Catalogue",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/runs": {
+      "get": {
+        "operationId": "get_runs_api_v1_memory_eval_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryRunSummary"
+                  },
+                  "title": "Response Get Runs Api V1 Memory Eval Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Runs",
+        "tags": ["memory-eval"]
+      },
+      "post": {
+        "description": "Drive a brain through the suite (offline and deterministic when scripted) and save.",
+        "operationId": "start_run_api_v1_memory_eval_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryRunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Run",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_memory_eval_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p05-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/runs/{run_id}/conversations": {
+      "get": {
+        "operationId": "get_run_conversations_api_v1_memory_eval_runs__run_id__conversations_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p05-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "exclude_supplier",
+                    "prefer_supplier",
+                    "no_controlled",
+                    "no_cold_chain",
+                    "max_line_qty",
+                    "budget_cap",
+                    "lead_time"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "family",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["base", "nudge", "update"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Family"
+            }
+          },
+          {
+            "in": "query",
+            "name": "condition",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["full", "filler", "none"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Condition"
+            }
+          },
+          {
+            "in": "query",
+            "name": "probe_outcome",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["applied", "violated", "stale", "missed"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Probe Outcome"
+            }
+          },
+          {
+            "in": "query",
+            "name": "violated",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Violated"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryConversationRow"
+                  },
+                  "title": "Response Get Run Conversations Api V1 Memory Eval Runs  Run Id  Conversations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Conversations",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/runs/{run_id}/conversations/{scenario_id}": {
+      "get": {
+        "operationId": "get_run_conversation_api_v1_memory_eval_runs__run_id__conversations__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^p05-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Conversation",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/scenarios": {
+      "get": {
+        "operationId": "get_scenarios_api_v1_memory_eval_scenarios_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "exclude_supplier",
+                    "prefer_supplier",
+                    "no_controlled",
+                    "no_cold_chain",
+                    "max_line_qty",
+                    "budget_cap",
+                    "lead_time"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "family",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["base", "nudge", "update"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Family"
+            }
+          },
+          {
+            "in": "query",
+            "name": "condition",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["full", "filler", "none"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Condition"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryScenarioRow"
+                  },
+                  "title": "Response Get Scenarios Api V1 Memory Eval Scenarios Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Scenarios",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/scenarios/{scenario_id}": {
+      "get": {
+        "operationId": "get_scenario_detail_api_v1_memory_eval_scenarios__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryScenarioDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Scenario Detail",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_memory_eval_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemorySelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["memory-eval"]
+      }
+    },
+    "/api/v1/memory-eval/selftest/run": {
+      "post": {
+        "description": "Every scripted brain on the whole suite, plus a determinism rerun (about 20 s).",
+        "operationId": "run_memory_selftest_api_v1_memory_eval_selftest_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemorySelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Run Memory Selftest",
+        "tags": ["memory-eval"]
       }
     },
     "/api/v1/projects": {

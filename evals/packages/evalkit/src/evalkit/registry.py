@@ -93,7 +93,8 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         build="A 20-turn conversation that forces recall of a strict constraint from turn 2 "
         "and its flawless application at turn 18 without context drift.",
         shows="Measures state management and episodic recall in long workflows.",
-        key_metrics=("constraint_recall", "drift_onset_turn", "violation_rate"),
+        status=ProjectStatus.READY,
+        key_metrics=("probe_recall", "drift_onset_median", "violation_rate", "distance_effect"),
     ),
     ProjectInfo(
         number=6,

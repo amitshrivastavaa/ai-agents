@@ -51,12 +51,12 @@
   },
   {
     "build": "A 20-turn conversation that forces recall of a strict constraint from turn 2 and its flawless application at turn 18 without context drift.",
-    "key_metrics": ["constraint_recall", "drift_onset_turn", "violation_rate"],
+    "key_metrics": ["probe_recall", "drift_onset_median", "violation_rate", "distance_effect"],
     "number": 5,
     "package": "memory_eval",
     "shows": "Measures state management and episodic recall in long workflows.",
     "slug": "memory-eval",
-    "status": "planned",
+    "status": "ready",
     "title": "Multi-Turn State & Memory Eval"
   },
   {

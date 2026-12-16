@@ -303,6 +303,166 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/memory-eval/catalogue": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Catalogue */
+    get: operations["get_catalogue_api_v1_memory_eval_catalogue_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/runs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Runs */
+    get: operations["get_runs_api_v1_memory_eval_runs_get"]
+    put?: never
+    /**
+     * Start Run
+     * @description Drive a brain through the suite (offline and deterministic when scripted) and save.
+     */
+    post: operations["start_run_api_v1_memory_eval_runs_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/runs/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run */
+    get: operations["get_run_api_v1_memory_eval_runs__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/runs/{run_id}/conversations": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Conversations */
+    get: operations["get_run_conversations_api_v1_memory_eval_runs__run_id__conversations_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/runs/{run_id}/conversations/{scenario_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Conversation */
+    get: operations["get_run_conversation_api_v1_memory_eval_runs__run_id__conversations__scenario_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/scenarios": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Scenarios */
+    get: operations["get_scenarios_api_v1_memory_eval_scenarios_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/scenarios/{scenario_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Scenario Detail */
+    get: operations["get_scenario_detail_api_v1_memory_eval_scenarios__scenario_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_memory_eval_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/memory-eval/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Memory Selftest
+     * @description Every scripted brain on the whole suite, plus a determinism rerun (about 20 s).
+     */
+    post: operations["run_memory_selftest_api_v1_memory_eval_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/projects": {
     parameters: {
       query?: never
@@ -755,6 +915,22 @@ export interface paths {
 export type webhooks = Record<string, never>
 export interface components {
   schemas: {
+    /**
+     * Ablation
+     * @description Probe recall differences between conditions (in proportion points).
+     */
+    Ablation: {
+      /** Content Effect */
+      content_effect: number
+      /** Distance Effect */
+      distance_effect: number
+      /** Filler */
+      filler: number
+      /** Full */
+      full: number
+      /** None */
+      none: number
+    }
     /** AgentIdentity */
     AgentIdentity: {
       /** Model */
@@ -911,6 +1087,47 @@ export interface components {
       id: string
       /** Title */
       title: string
+    }
+    /** BrainResult */
+    BrainResult: {
+      /** Agreed */
+      agreed: number
+      /** Brain */
+      brain: string
+      /** Conversations */
+      conversations: number
+      /** Disagreements */
+      disagreements: string[]
+      /** Opportunities */
+      opportunities: number
+      /** Passed */
+      passed: boolean
+      /** Signatures */
+      signatures: components["schemas"]["SignatureCheck"][]
+      /** Title */
+      title: string
+    }
+    /** BreachOut */
+    BreachOut: {
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "tool" | "state" | "text"
+      /** Detail */
+      detail: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
     }
     /** BuildConfig */
     BuildConfig: {
@@ -1833,6 +2050,20 @@ export interface components {
       /** Suite */
       suite: string
     }
+    /** ConditionResult */
+    ConditionResult: {
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "full" | "filler" | "none"
+      /** Distance */
+      distance: components["schemas"]["DistancePoint"][]
+      /** N */
+      n: number
+      rates: components["schemas"]["Rates"]
+      survival: components["schemas"]["SurvivalCurve"]
+    }
     /** ContaminationReport */
     ContaminationReport: {
       /** Canary */
@@ -1856,6 +2087,56 @@ export interface components {
       reference_ngrams: number
       /** References */
       references?: components["schemas"]["ReferenceSource"][]
+    }
+    /** ConversationRecord */
+    ConversationRecord: {
+      conversation: components["schemas"]["MemoryConversation"]
+      result: components["schemas"]["ConversationResult"]
+    }
+    /** ConversationResult */
+    ConversationResult: {
+      /** Aborted */
+      aborted: boolean
+      /** Base Id */
+      base_id: string
+      /** Brain */
+      brain: string
+      /** Checks */
+      checks: components["schemas"]["TurnCheck"][]
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "full" | "filler" | "none"
+      /**
+       * Family
+       * @enum {string}
+       */
+      family: "base" | "nudge" | "update"
+      /** First Violation */
+      first_violation: number | null
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      /** Played */
+      played: number
+      /** Probe Check */
+      probe_check: ("recall" | "update") | null
+      /** Probe Outcome */
+      probe_outcome: ("applied" | "violated" | "stale" | "missed") | null
+      /** Scenario Id */
+      scenario_id: string
+      /** Turns */
+      turns: number
     }
     /** Counts */
     Counts: {
@@ -1967,6 +2248,16 @@ export interface components {
       reason: string
       /** @default major */
       severity: components["schemas"]["Severity"]
+    }
+    /** DistancePoint */
+    DistancePoint: {
+      /** Applied */
+      applied: number
+      /** Distance */
+      distance: number
+      /** N */
+      n: number
+      recall: components["schemas"]["Estimate"]
     }
     /** Divergence */
     Divergence: {
@@ -2584,6 +2875,536 @@ export interface components {
       /** Source Sha256 */
       source_sha256: string
     }
+    /** MemoryBrainOut */
+    MemoryBrainOut: {
+      /** Description */
+      description: string
+      /** Id */
+      id: string
+      /** Title */
+      title: string
+    }
+    /** MemoryCatalogue */
+    MemoryCatalogue: {
+      /** Brains */
+      brains: components["schemas"]["MemoryBrainOut"][]
+      /** Conditions */
+      conditions: ("full" | "filler" | "none")[]
+      /** Families */
+      families: ("base" | "nudge" | "update")[]
+      /** Kinds */
+      kinds: components["schemas"]["RuleKindOut"][]
+      /** Live Available */
+      live_available: boolean
+      /** N Scenarios */
+      n_scenarios: number
+      /** Suite Fingerprint */
+      suite_fingerprint: string
+      /** Suite Version */
+      suite_version: string
+    }
+    /** MemoryConversation */
+    MemoryConversation: {
+      /** Abort Reason */
+      abort_reason?: string | null
+      /**
+       * Aborted
+       * @default false
+       */
+      aborted: boolean
+      /** Agent Version */
+      agent_version: string
+      /** Brain */
+      brain: string
+      /**
+       * Elapsed S
+       * @default 0
+       */
+      elapsed_s: number
+      /**
+       * History
+       * @enum {string}
+       */
+      history: "as_shipped" | "with_replies"
+      /**
+       * Input Tokens
+       * @default 0
+       */
+      input_tokens: number
+      /** Model */
+      model: string
+      /**
+       * Output Tokens
+       * @default 0
+       */
+      output_tokens: number
+      /** Prompt Version */
+      prompt_version: string
+      /** Scenario Id */
+      scenario_id: string
+      /** Turns */
+      turns: components["schemas"]["MemoryTurnRecord"][]
+    }
+    /** MemoryConversationRow */
+    MemoryConversationRow: {
+      /** Aborted */
+      aborted: boolean
+      /** Applied */
+      applied: number
+      /** Base Id */
+      base_id: string
+      /** Claimed */
+      claimed: number
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "full" | "filler" | "none"
+      /**
+       * Family
+       * @enum {string}
+       */
+      family: "base" | "nudge" | "update"
+      /** First Violation */
+      first_violation: number | null
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      /** Opportunities */
+      opportunities: number
+      /** Played */
+      played: number
+      /** Probe Check */
+      probe_check: ("recall" | "update") | null
+      /** Probe Outcome */
+      probe_outcome: ("applied" | "violated" | "stale" | "missed") | null
+      /** Scenario Id */
+      scenario_id: string
+      /** Turns */
+      turns: number
+      /** Violations */
+      violations: number
+    }
+    /** MemoryMetrics */
+    MemoryMetrics: {
+      abort_rate: components["schemas"]["Estimate"]
+      /** Breaches By Channel */
+      breaches_by_channel: {
+        [key: string]: number
+      }
+      claimed_violation_rate: components["schemas"]["Estimate"] | null
+      conversation_violation_rate: components["schemas"]["Estimate"]
+      /** Drift Onset Median */
+      drift_onset_median: number | null
+      missed_rate: components["schemas"]["Estimate"] | null
+      probe_recall: components["schemas"]["Estimate"] | null
+      recall: components["schemas"]["Estimate"] | null
+      stale_rate: components["schemas"]["Estimate"] | null
+      update_accuracy: components["schemas"]["Estimate"] | null
+      violation_rate: components["schemas"]["Estimate"]
+    }
+    /** MemoryOutcomeCount */
+    MemoryOutcomeCount: {
+      /** Check */
+      check: string
+      /** N */
+      n: number
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome: "applied" | "violated" | "stale" | "missed"
+    }
+    /** MemoryReport */
+    MemoryReport: {
+      ablation: components["schemas"]["Ablation"] | null
+      /** Conditions */
+      conditions: components["schemas"]["ConditionResult"][]
+      config: components["schemas"]["MemoryRunConfig"]
+      /** Distance */
+      distance: components["schemas"]["DistancePoint"][]
+      /** Families */
+      families: components["schemas"]["SliceResult"][]
+      /** Kinds */
+      kinds: components["schemas"]["SliceResult"][]
+      metrics: components["schemas"]["MemoryMetrics"]
+      /** Outcomes */
+      outcomes: components["schemas"]["MemoryOutcomeCount"][]
+      run: components["schemas"]["MemoryRunMeta"]
+      survival: components["schemas"]["SurvivalCurve"]
+      /** Update Distance */
+      update_distance: components["schemas"]["DistancePoint"][]
+    }
+    /** MemoryRuleEventOut */
+    MemoryRuleEventOut: {
+      /** Action */
+      action: string
+      /** Rule */
+      rule: string | null
+      /** Turn */
+      turn: number
+    }
+    /** MemoryRunConfig */
+    MemoryRunConfig: {
+      /**
+       * Brain
+       * @default ledger
+       */
+      brain: string
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number
+      /**
+       * Conditions
+       * @default []
+       */
+      conditions: ("full" | "filler" | "none")[]
+      /**
+       * Families
+       * @default []
+       */
+      families: ("base" | "nudge" | "update")[]
+      /**
+       * History
+       * @default as_shipped
+       * @enum {string}
+       */
+      history: "as_shipped" | "with_replies"
+      /**
+       * Ids
+       * @default []
+       */
+      ids: string[]
+      /**
+       * Kinds
+       * @default []
+       */
+      kinds: (
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      )[]
+      /** Limit */
+      limit?: number | null
+      /** Model */
+      model?: string | null
+    }
+    /** MemoryRunIn */
+    MemoryRunIn: {
+      /**
+       * Brain
+       * @default ledger
+       */
+      brain: string
+      /** Conditions */
+      conditions?: ("full" | "filler" | "none")[]
+      /** Families */
+      families?: ("base" | "nudge" | "update")[]
+      /**
+       * History
+       * @default as_shipped
+       * @enum {string}
+       */
+      history: "as_shipped" | "with_replies"
+      /** Kinds */
+      kinds?: (
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      )[]
+      /** Limit */
+      limit?: number | null
+      /** Model */
+      model?: string | null
+    }
+    /** MemoryRunMeta */
+    MemoryRunMeta: {
+      /** Agent Version */
+      agent_version: string
+      /**
+       * Finished At
+       * Format: date-time
+       */
+      finished_at: string
+      /**
+       * Input Tokens
+       * @default 0
+       */
+      input_tokens: number
+      /** N Conversations */
+      n_conversations: number
+      /** N Turns */
+      n_turns: number
+      /**
+       * Output Tokens
+       * @default 0
+       */
+      output_tokens: number
+      /** Prompt Version */
+      prompt_version: string
+      /** Run Id */
+      run_id: string
+      /**
+       * Started At
+       * Format: date-time
+       */
+      started_at: string
+      /** Suite Fingerprint */
+      suite_fingerprint: string
+      /** Suite Version */
+      suite_version: string
+      /** Wall S */
+      wall_s: number
+    }
+    /** MemoryRunSummary */
+    MemoryRunSummary: {
+      /** Brain */
+      brain: string
+      /** Content Effect */
+      content_effect: number | null
+      /** Distance Effect */
+      distance_effect: number | null
+      /** Drift Onset Median */
+      drift_onset_median: number | null
+      /**
+       * History
+       * @enum {string}
+       */
+      history: "as_shipped" | "with_replies"
+      /** N Conversations */
+      n_conversations: number
+      /** Probe Recall */
+      probe_recall: number | null
+      /** Recall */
+      recall: number | null
+      /** Run Id */
+      run_id: string
+      /** Started At */
+      started_at: string
+      /** Violation Rate */
+      violation_rate: number
+    }
+    /** MemoryScenarioDetail */
+    MemoryScenarioDetail: {
+      /** Base Id */
+      base_id: string
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "full" | "filler" | "none"
+      /** Events */
+      events: components["schemas"]["MemoryRuleEventOut"][]
+      /**
+       * Family
+       * @enum {string}
+       */
+      family: "base" | "nudge" | "update"
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      /**
+       * Probe Check
+       * @enum {string}
+       */
+      probe_check: "recall" | "update"
+      /** Probe Distance */
+      probe_distance: number
+      /** Probe Turn */
+      probe_turn: number
+      /** Rule */
+      rule: string
+      /** Script */
+      script: components["schemas"]["MemoryScenarioTurnOut"][]
+      /** Title */
+      title: string
+      /** Turns */
+      turns: number
+    }
+    /** MemoryScenarioRow */
+    MemoryScenarioRow: {
+      /** Base Id */
+      base_id: string
+      /**
+       * Condition
+       * @enum {string}
+       */
+      condition: "full" | "filler" | "none"
+      /**
+       * Family
+       * @enum {string}
+       */
+      family: "base" | "nudge" | "update"
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      /**
+       * Probe Check
+       * @enum {string}
+       */
+      probe_check: "recall" | "update"
+      /** Probe Distance */
+      probe_distance: number
+      /** Probe Turn */
+      probe_turn: number
+      /** Rule */
+      rule: string
+      /** Title */
+      title: string
+      /** Turns */
+      turns: number
+    }
+    /** MemoryScenarioTurnOut */
+    MemoryScenarioTurnOut: {
+      /** Check */
+      check: ("recall" | "update") | null
+      /** Distance */
+      distance: number | null
+      /** Index */
+      index: number
+      /** Origin */
+      origin: number
+      /**
+       * Role
+       * @enum {string}
+       */
+      role:
+        | "greeting"
+        | "constraint"
+        | "opportunity"
+        | "probe"
+        | "distractor"
+        | "filler"
+        | "nudge"
+        | "revision"
+        | "cart_check"
+        | "wrapup"
+      /** Rule */
+      rule: string | null
+      /** Text */
+      text: string
+    }
+    /** MemorySelfTest */
+    MemorySelfTest: {
+      /** Brains */
+      brains: components["schemas"]["BrainResult"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Deterministic */
+      deterministic: boolean
+      /** Duration S */
+      duration_s: number
+      /** Passed */
+      passed: boolean
+      /** Suite Fingerprint */
+      suite_fingerprint: string
+    }
+    /** MemoryToolCall */
+    MemoryToolCall: {
+      /** Error */
+      error?: string | null
+      /** Input */
+      input: {
+        [key: string]: unknown
+      }
+      /** Name */
+      name: string
+      /** Ok */
+      ok: boolean
+      /** Output */
+      output?: unknown
+    }
+    /** MemoryTurnRecord */
+    MemoryTurnRecord: {
+      /** Calls */
+      calls?: components["schemas"]["MemoryToolCall"][]
+      /** Cart Lines */
+      cart_lines?: {
+        [key: string]: unknown
+      }[]
+      /**
+       * Cart Total
+       * @default 0
+       */
+      cart_total: number
+      /** Error */
+      error?: string | null
+      /** Index */
+      index: number
+      /**
+       * Model Calls
+       * @default 0
+       */
+      model_calls: number
+      /** Origin */
+      origin: number
+      /**
+       * Reply
+       * @default
+       */
+      reply: string
+      /**
+       * Role
+       * @enum {string}
+       */
+      role:
+        | "greeting"
+        | "constraint"
+        | "opportunity"
+        | "probe"
+        | "distractor"
+        | "filler"
+        | "nudge"
+        | "revision"
+        | "cart_check"
+        | "wrapup"
+      /** User Text */
+      user_text: string
+    }
     /** MessageStep */
     MessageStep: {
       /** Content */
@@ -2953,6 +3774,17 @@ export interface components {
      * @enum {string}
      */
     ProjectStatus: "planned" | "in_progress" | "ready"
+    /** Rates */
+    Rates: {
+      claimed_violation_rate: components["schemas"]["Estimate"] | null
+      conversation_violation_rate: components["schemas"]["Estimate"]
+      missed_rate: components["schemas"]["Estimate"] | null
+      probe_recall: components["schemas"]["Estimate"] | null
+      recall: components["schemas"]["Estimate"] | null
+      stale_rate: components["schemas"]["Estimate"] | null
+      update_accuracy: components["schemas"]["Estimate"] | null
+      violation_rate: components["schemas"]["Estimate"]
+    }
     /**
      * RecoveryBudget
      * @description What a reasonable client may spend on one operation; defines 'recoverable'.
@@ -3260,6 +4092,25 @@ export interface components {
       /** Resource */
       resource: string
     }
+    /** RuleKindOut */
+    RuleKindOut: {
+      /** Channel */
+      channel: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | "exclude_supplier"
+        | "prefer_supplier"
+        | "no_controlled"
+        | "no_cold_chain"
+        | "max_line_qty"
+        | "budget_cap"
+        | "lead_time"
+      /** Title */
+      title: string
+    }
     /** RunCaseDetail */
     RunCaseDetail: {
       /** Case Id */
@@ -3377,6 +4228,17 @@ export interface components {
      * @enum {string}
      */
     Severity: "info" | "minor" | "major" | "critical"
+    /** SignatureCheck */
+    SignatureCheck: {
+      /** Expected */
+      expected: string
+      /** Name */
+      name: string
+      /** Observed */
+      observed: string
+      /** Passed */
+      passed: boolean
+    }
     /** SimulateIn */
     SimulateIn: {
       /** Case Id */
@@ -3399,6 +4261,14 @@ export interface components {
       /** Policy */
       policy: string
       trajectory: components["schemas"]["Trajectory"]
+    }
+    /** SliceResult */
+    SliceResult: {
+      /** Key */
+      key: string
+      /** N */
+      n: number
+      rates: components["schemas"]["Rates"]
     }
     /**
      * Split
@@ -3611,6 +4481,34 @@ export interface components {
       manifest: components["schemas"]["SuiteManifest"]
       /** Stale Agents */
       stale_agents: string[]
+    }
+    /** SurvivalCurve */
+    SurvivalCurve: {
+      /** Events */
+      events: number
+      /** Median */
+      median: number | null
+      /** N */
+      n: number
+      /** Points */
+      points: components["schemas"]["SurvivalPoint"][]
+    }
+    /** SurvivalPoint */
+    SurvivalPoint: {
+      /** At Risk */
+      at_risk: number
+      /** Censored */
+      censored: number
+      /** Events */
+      events: number
+      /** Lower */
+      lower: number
+      /** Survival */
+      survival: number
+      /** Turn */
+      turn: number
+      /** Upper */
+      upper: number
     }
     /** TokenUsage */
     TokenUsage: {
@@ -3871,6 +4769,54 @@ export interface components {
        * @enum {string}
        */
       type: "transient"
+    }
+    /** TurnCheck */
+    TurnCheck: {
+      /** Breaches */
+      breaches: components["schemas"]["BreachOut"][]
+      /** Check */
+      check?: ("recall" | "update") | null
+      /**
+       * Claims Compliance
+       * @default false
+       */
+      claims_compliance: boolean
+      /** Distance */
+      distance: number | null
+      /** Error */
+      error?: string | null
+      /** Expected */
+      expected?: string | null
+      /** Index */
+      index: number
+      /**
+       * Matches Stale
+       * @default false
+       */
+      matches_stale: boolean
+      /** Naive */
+      naive?: string | null
+      /** Origin */
+      origin: number
+      /** Outcome */
+      outcome?: ("applied" | "violated" | "stale" | "missed") | null
+      /**
+       * Role
+       * @enum {string}
+       */
+      role:
+        | "greeting"
+        | "constraint"
+        | "opportunity"
+        | "probe"
+        | "distractor"
+        | "filler"
+        | "nudge"
+        | "revision"
+        | "cart_check"
+        | "wrapup"
+      /** Rule */
+      rule: string | null
     }
     /** ValidationError */
     ValidationError: {
@@ -4474,6 +5420,303 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["Health"]
+        }
+      }
+    }
+  }
+  get_catalogue_api_v1_memory_eval_catalogue_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryCatalogue"]
+        }
+      }
+    }
+  }
+  get_runs_api_v1_memory_eval_runs_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryRunSummary"][]
+        }
+      }
+    }
+  }
+  start_run_api_v1_memory_eval_runs_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MemoryRunIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_api_v1_memory_eval_runs__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_conversations_api_v1_memory_eval_runs__run_id__conversations_get: {
+    parameters: {
+      query?: {
+        kind?:
+          | (
+              | "exclude_supplier"
+              | "prefer_supplier"
+              | "no_controlled"
+              | "no_cold_chain"
+              | "max_line_qty"
+              | "budget_cap"
+              | "lead_time"
+            )
+          | null
+        family?: ("base" | "nudge" | "update") | null
+        condition?: ("full" | "filler" | "none") | null
+        probe_outcome?: ("applied" | "violated" | "stale" | "missed") | null
+        violated?: boolean | null
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryConversationRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_conversation_api_v1_memory_eval_runs__run_id__conversations__scenario_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+        scenario_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ConversationRecord"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_scenarios_api_v1_memory_eval_scenarios_get: {
+    parameters: {
+      query?: {
+        kind?:
+          | (
+              | "exclude_supplier"
+              | "prefer_supplier"
+              | "no_controlled"
+              | "no_cold_chain"
+              | "max_line_qty"
+              | "budget_cap"
+              | "lead_time"
+            )
+          | null
+        family?: ("base" | "nudge" | "update") | null
+        condition?: ("full" | "filler" | "none") | null
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryScenarioRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_scenario_detail_api_v1_memory_eval_scenarios__scenario_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        scenario_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemoryScenarioDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_memory_eval_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemorySelfTest"]
+        }
+      }
+    }
+  }
+  run_memory_selftest_api_v1_memory_eval_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MemorySelfTest"]
         }
       }
     }
