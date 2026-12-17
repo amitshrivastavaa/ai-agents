@@ -1,0 +1,4665 @@
+{
+  "overview": {
+    "default_configs": [
+      {
+        "config": {
+          "id": "large-high",
+          "label": "Large \u00b7 standard \u00b7 high",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "high",
+          "max_tokens": 16000
+        },
+        "version": "cfg-0787392a45",
+        "spec": "claude-opus-5-5/standard@high"
+      },
+      {
+        "config": {
+          "id": "large-low",
+          "label": "Large \u00b7 standard \u00b7 low",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        "version": "cfg-e7e67ce9ff",
+        "spec": "claude-opus-5-5/standard@low"
+      },
+      {
+        "config": {
+          "id": "mid-checklist",
+          "label": "Mid \u00b7 checklist \u00b7 low",
+          "model": "claude-sonnet-5-5",
+          "prompt": "checklist",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        "version": "cfg-828445ce4d",
+        "spec": "claude-sonnet-5-5/checklist@low"
+      },
+      {
+        "config": {
+          "id": "mid-lean",
+          "label": "Mid \u00b7 lean \u00b7 medium",
+          "model": "claude-sonnet-5-5",
+          "prompt": "lean",
+          "effort": "medium",
+          "max_tokens": 16000
+        },
+        "version": "cfg-fdd59b9910",
+        "spec": "claude-sonnet-5-5/lean@medium"
+      },
+      {
+        "config": {
+          "id": "small-lean",
+          "label": "Small \u00b7 lean",
+          "model": "claude-haiku-5-5",
+          "prompt": "lean",
+          "effort": null,
+          "max_tokens": 16000
+        },
+        "version": "cfg-2389eb45a9",
+        "spec": "claude-haiku-5-5/lean@default"
+      }
+    ],
+    "prompts": [
+      {
+        "id": "standard",
+        "version": "answer-v1",
+        "description": "The platform's default answering prompt (same as the P01 baseline).",
+        "text_hash": "59204d7ddc77",
+        "system": "You are a careful pharmaceutical-procurement analyst.\n\nAnswer the user's question exactly as asked. Follow any rounding, formatting and output instructions in the question. Return your final answer in the `answer` field of the JSON response; do not include explanations, units or currency symbols unless the question explicitly asks for them."
+      },
+      {
+        "id": "lean",
+        "version": "answer-lean-v1",
+        "description": "Minimal instructions: fewest input tokens, no guidance on rounding.",
+        "text_hash": "4edc515803a3",
+        "system": "Answer the question. Put only the final answer in the `answer` field of the JSON."
+      },
+      {
+        "id": "checklist",
+        "version": "answer-checklist-v1",
+        "description": "Standard prompt plus a self-verification checklist: more input tokens, fewer formatting slips.",
+        "text_hash": "601fe42011fc",
+        "system": "You are a careful pharmaceutical-procurement analyst.\n\nAnswer the user's question exactly as asked. Follow any rounding, formatting and output instructions in the question. Return your final answer in the `answer` field of the JSON response; do not include explanations, units or currency symbols unless the question explicitly asks for them.\n\nBefore answering, check: (1) every rule or policy line in the question was applied; (2) units and rounding follow the question exactly; (3) list answers contain every qualifying item and nothing else; (4) structured answers use exactly the requested field names."
+      }
+    ],
+    "prices": [
+      {
+        "model": "claude-fable-5-2",
+        "input": 8.0,
+        "output": 40.0,
+        "cache_read": 0.2,
+        "cache_write": 10.0,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.010000000000000002,
+        "cache_write": 0.125,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "claude-opus-5",
+        "input": 5.0,
+        "output": 25.0,
+        "cache_read": 0.5,
+        "cache_write": 6.25,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "input": 4.0,
+        "output": 20.0,
+        "cache_read": 0.2,
+        "cache_write": 5.0,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "claude-sonnet-5",
+        "input": 2.0,
+        "output": 10.0,
+        "cache_read": 0.2,
+        "cache_write": 2.5,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "input": 2.0,
+        "output": 10.0,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "fake-large",
+        "input": 4.0,
+        "output": 20.0,
+        "cache_read": 0.4,
+        "cache_write": 5.0,
+        "simulated_behaviour": true
+      },
+      {
+        "model": "fake-small",
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.010000000000000002,
+        "cache_write": 0.125,
+        "simulated_behaviour": true
+      }
+    ],
+    "simulation": {
+      "version": "sim-v1",
+      "models": {
+        "claude-fable-5-2": {
+          "skill": 4.9,
+          "reasoning_scale": 1.2,
+          "ttft_ms": 1100.0,
+          "tokens_per_s": 55.0
+        },
+        "claude-opus-5-5": {
+          "skill": 4.4,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 850.0,
+          "tokens_per_s": 70.0
+        },
+        "claude-opus-5": {
+          "skill": 4.1,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 900.0,
+          "tokens_per_s": 65.0
+        },
+        "claude-sonnet-5-5": {
+          "skill": 3.7,
+          "reasoning_scale": 0.9,
+          "ttft_ms": 550.0,
+          "tokens_per_s": 105.0
+        },
+        "claude-sonnet-5": {
+          "skill": 3.4,
+          "reasoning_scale": 0.9,
+          "ttft_ms": 600.0,
+          "tokens_per_s": 95.0
+        },
+        "claude-haiku-5-5": {
+          "skill": 1.2,
+          "reasoning_scale": 0.6,
+          "ttft_ms": 280.0,
+          "tokens_per_s": 190.0
+        },
+        "fake-large": {
+          "skill": 3.0,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 800.0,
+          "tokens_per_s": 70.0
+        },
+        "fake-small": {
+          "skill": 0.8,
+          "reasoning_scale": 0.6,
+          "ttft_ms": 250.0,
+          "tokens_per_s": 200.0
+        }
+      },
+      "effort_bonus": {
+        "low": 0.0,
+        "default": 0.35,
+        "medium": 0.6,
+        "high": 1.5,
+        "xhigh": 1.7,
+        "max": 1.8
+      },
+      "effort_reasoning_tokens": {
+        "low": 160.0,
+        "default": 420.0,
+        "medium": 650.0,
+        "high": 1500.0,
+        "xhigh": 2600.0,
+        "max": 4200.0
+      },
+      "prompt_bonus": {
+        "standard": 0.0,
+        "lean": -0.5,
+        "checklist": 0.3
+      },
+      "prompt_malformed_rate": {
+        "standard": 0.03,
+        "lean": 0.12,
+        "checklist": 0.02
+      },
+      "difficulty_offset": {
+        "easy": -1.3,
+        "medium": 0.0,
+        "hard": 1.3,
+        "adversarial": 2.0
+      },
+      "difficulty_reasoning_scale": {
+        "easy": 0.6,
+        "medium": 1.0,
+        "hard": 1.7,
+        "adversarial": 2.0
+      },
+      "category_offset": {
+        "compliance": 0.2,
+        "dosage": 0.1,
+        "ndc": -0.1,
+        "po_extraction": 0.3,
+        "spend": 0.0
+      },
+      "case_effect_sd": 0.7,
+      "rho": 0.5,
+      "refusal_rate": 0.04,
+      "reasoning_sd": 0.35,
+      "latency_sd": 0.2
+    },
+    "live_available": false,
+    "sweeps": 1,
+    "latest_sweep": {
+      "id": "fp-8523c976a992",
+      "created_at": "2026-12-17T23:38:33.742836Z",
+      "backend": "simulated",
+      "simulated": true,
+      "dataset": "procurement-golden@1.0.0",
+      "n_cases": 300,
+      "n_configs": 5,
+      "target": 0.95,
+      "chosen": "large-low",
+      "naive_choice": "mid-checklist",
+      "naive_is_unsafe": true,
+      "frontier": ["small-lean", "mid-checklist", "large-low", "large-high"],
+      "total_cost_usd": 15.95881379999999,
+      "reconciled": true
+    },
+    "selftest": {
+      "created_at": "2026-12-17T23:38:49.174615Z",
+      "passed": true,
+      "checks": [
+        {
+          "name": "cost_exact",
+          "passed": true,
+          "detail": "mean cost per task equals price book \u00d7 planted tokens for every config, and every run reconciles three ways",
+          "expected": "exact",
+          "observed": "exact"
+        },
+        {
+          "name": "accuracy_exact",
+          "passed": true,
+          "detail": "the grader recovers exactly the planted number of correct answers per config",
+          "expected": {
+            "cheap-bad": 120,
+            "cheap-risky": 192,
+            "safe": 199,
+            "dominated": 180,
+            "premium": 200
+          },
+          "observed": {
+            "cheap-bad": 120,
+            "cheap-risky": 192,
+            "safe": 199,
+            "dominated": 180,
+            "premium": 200
+          }
+        },
+        {
+          "name": "frontier_excludes_dominated",
+          "passed": true,
+          "detail": "non-dominated set, cheapest first; `dominated` is beaten by `safe` on both axes",
+          "expected": ["cheap-bad", "cheap-risky", "safe", "premium"],
+          "observed": ["cheap-bad", "cheap-risky", "safe", "premium"]
+        },
+        {
+          "name": "selects_on_lower_bound",
+          "passed": true,
+          "detail": "cheap-risky scores 96.0% (point \u2265 95%) but its lower bound is below target; the selector must pick `safe` and flag the naive choice as unsafe",
+          "expected": {
+            "chosen": "safe",
+            "naive": "cheap-risky"
+          },
+          "observed": {
+            "chosen": "safe",
+            "naive": "cheap-risky"
+          }
+        },
+        {
+          "name": "saving_and_paired_delta",
+          "passed": true,
+          "detail": "saving vs `premium` is exact; paired accuracy delta is \u22121 case",
+          "expected": 0.891473,
+          "observed": 0.891473
+        },
+        {
+          "name": "cases_needed_minimal",
+          "passed": true,
+          "detail": "for a config rejected only on its interval, the reported sample size is the smallest at which the lower bound clears the target",
+          "expected": null,
+          "observed": 1848
+        },
+        {
+          "name": "unattainable_target",
+          "passed": true,
+          "detail": "at a 99.9% target no config's lower bound qualifies; selection returns none",
+          "expected": null,
+          "observed": null
+        },
+        {
+          "name": "reconciliation_catches_misbilling",
+          "passed": true,
+          "detail": "a provider billing at half the price-book rate fails reconciliation for that run only",
+          "expected": "safe fails, others pass",
+          "observed": {
+            "cheap-bad": true,
+            "cheap-risky": true,
+            "safe": false,
+            "dominated": true,
+            "premium": true
+          }
+        },
+        {
+          "name": "harness_errors_excluded",
+          "passed": true,
+          "detail": "10 transport failures: denominator 190, no cost billed for them, a sweep warning",
+          "expected": {
+            "graded": 190,
+            "errors": 10
+          },
+          "observed": {
+            "graded": 190,
+            "errors": 10
+          }
+        },
+        {
+          "name": "live_budget_cap",
+          "passed": true,
+          "detail": "a live sweep without max_cost_usd is refused, and one with a cap stops within `concurrency` responses of it",
+          "expected": null,
+          "observed": "live sweep stopped: spent $0.0102 of a $0.0100 budget"
+        },
+        {
+          "name": "deterministic",
+          "passed": true,
+          "detail": "re-running the same spec gives a byte-identical analysis",
+          "expected": null,
+          "observed": "fp-e2107829a329"
+        },
+        {
+          "name": "interval_coverage",
+          "passed": true,
+          "detail": "95% intervals cover planted truth in 300 replications (accuracy p=0.95, log-normal cost)",
+          "expected": "\u22480.95",
+          "observed": {
+            "accuracy": 0.95,
+            "cost_per_task": 0.93
+          }
+        },
+        {
+          "name": "exports_consistent",
+          "passed": true,
+          "detail": "the CSV has one row per config and per case, and the JSON report carries the same frontier and selection",
+          "expected": null,
+          "observed": null
+        }
+      ],
+      "duration_s": 15.383401043000049
+    }
+  },
+  "sweeps": [
+    {
+      "id": "fp-8523c976a992",
+      "created_at": "2026-12-17T23:38:33.742836Z",
+      "backend": "simulated",
+      "simulated": true,
+      "dataset": "procurement-golden@1.0.0",
+      "n_cases": 300,
+      "n_configs": 5,
+      "target": 0.95,
+      "chosen": "large-low",
+      "naive_choice": "mid-checklist",
+      "naive_is_unsafe": true,
+      "frontier": ["small-lean", "mid-checklist", "large-low", "large-high"],
+      "total_cost_usd": 15.95881379999999,
+      "reconciled": true
+    }
+  ],
+  "sweep": {
+    "id": "fp-8523c976a992",
+    "created_at": "2026-12-17T23:38:33.742836Z",
+    "spec": {
+      "dataset": "procurement-golden",
+      "dataset_version": null,
+      "configs": [
+        {
+          "id": "large-high",
+          "label": "Large \u00b7 standard \u00b7 high",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "high",
+          "max_tokens": 16000
+        },
+        {
+          "id": "large-low",
+          "label": "Large \u00b7 standard \u00b7 low",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        {
+          "id": "mid-checklist",
+          "label": "Mid \u00b7 checklist \u00b7 low",
+          "model": "claude-sonnet-5-5",
+          "prompt": "checklist",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        {
+          "id": "mid-lean",
+          "label": "Mid \u00b7 lean \u00b7 medium",
+          "model": "claude-sonnet-5-5",
+          "prompt": "lean",
+          "effort": "medium",
+          "max_tokens": 16000
+        },
+        {
+          "id": "small-lean",
+          "label": "Small \u00b7 lean",
+          "model": "claude-haiku-5-5",
+          "prompt": "lean",
+          "effort": null,
+          "max_tokens": 16000
+        }
+      ],
+      "n_cases": 300,
+      "splits": ["dev", "test"],
+      "allocation": "proportional",
+      "seed": 7,
+      "backend": "simulated",
+      "target": 0.95,
+      "confidence": 0.95,
+      "objective": "cost_per_task",
+      "n_resamples": 2000,
+      "concurrency": 8,
+      "max_cost_usd": null
+    },
+    "backend": "simulated",
+    "simulated": true,
+    "simulation": {
+      "version": "sim-v1",
+      "models": {
+        "claude-fable-5-2": {
+          "skill": 4.9,
+          "reasoning_scale": 1.2,
+          "ttft_ms": 1100.0,
+          "tokens_per_s": 55.0
+        },
+        "claude-opus-5-5": {
+          "skill": 4.4,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 850.0,
+          "tokens_per_s": 70.0
+        },
+        "claude-opus-5": {
+          "skill": 4.1,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 900.0,
+          "tokens_per_s": 65.0
+        },
+        "claude-sonnet-5-5": {
+          "skill": 3.7,
+          "reasoning_scale": 0.9,
+          "ttft_ms": 550.0,
+          "tokens_per_s": 105.0
+        },
+        "claude-sonnet-5": {
+          "skill": 3.4,
+          "reasoning_scale": 0.9,
+          "ttft_ms": 600.0,
+          "tokens_per_s": 95.0
+        },
+        "claude-haiku-5-5": {
+          "skill": 1.2,
+          "reasoning_scale": 0.6,
+          "ttft_ms": 280.0,
+          "tokens_per_s": 190.0
+        },
+        "fake-large": {
+          "skill": 3.0,
+          "reasoning_scale": 1.0,
+          "ttft_ms": 800.0,
+          "tokens_per_s": 70.0
+        },
+        "fake-small": {
+          "skill": 0.8,
+          "reasoning_scale": 0.6,
+          "ttft_ms": 250.0,
+          "tokens_per_s": 200.0
+        }
+      },
+      "effort_bonus": {
+        "low": 0.0,
+        "default": 0.35,
+        "medium": 0.6,
+        "high": 1.5,
+        "xhigh": 1.7,
+        "max": 1.8
+      },
+      "effort_reasoning_tokens": {
+        "low": 160.0,
+        "default": 420.0,
+        "medium": 650.0,
+        "high": 1500.0,
+        "xhigh": 2600.0,
+        "max": 4200.0
+      },
+      "prompt_bonus": {
+        "standard": 0.0,
+        "lean": -0.5,
+        "checklist": 0.3
+      },
+      "prompt_malformed_rate": {
+        "standard": 0.03,
+        "lean": 0.12,
+        "checklist": 0.02
+      },
+      "difficulty_offset": {
+        "easy": -1.3,
+        "medium": 0.0,
+        "hard": 1.3,
+        "adversarial": 2.0
+      },
+      "difficulty_reasoning_scale": {
+        "easy": 0.6,
+        "medium": 1.0,
+        "hard": 1.7,
+        "adversarial": 2.0
+      },
+      "category_offset": {
+        "compliance": 0.2,
+        "dosage": 0.1,
+        "ndc": -0.1,
+        "po_extraction": 0.3,
+        "spend": 0.0
+      },
+      "case_effect_sd": 0.7,
+      "rho": 0.5,
+      "refusal_rate": 0.04,
+      "reasoning_sd": 0.35,
+      "latency_sd": 0.2
+    },
+    "dataset_name": "procurement-golden",
+    "dataset_version": "1.0.0",
+    "dataset_fingerprint": "ebe33ac4fad0d4a8",
+    "n_cases": 300,
+    "strata": {
+      "compliance/easy": 20,
+      "compliance/hard": 20,
+      "compliance/medium": 20,
+      "dosage/easy": 20,
+      "dosage/hard": 20,
+      "dosage/medium": 20,
+      "ndc/easy": 20,
+      "ndc/hard": 20,
+      "ndc/medium": 20,
+      "po_extraction/easy": 20,
+      "po_extraction/hard": 20,
+      "po_extraction/medium": 20,
+      "spend/easy": 20,
+      "spend/hard": 20,
+      "spend/medium": 20
+    },
+    "git_sha": "ea660759004c265fa12affed2bc94c4522d54ced",
+    "configs": [
+      {
+        "config": {
+          "id": "large-high",
+          "label": "Large \u00b7 standard \u00b7 high",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "high",
+          "max_tokens": 16000
+        },
+        "version": "cfg-0787392a45",
+        "spec": "claude-opus-5-5/standard@high",
+        "run_id": "fp-8523c976a992:large-high",
+        "estimates": {
+          "accuracy": {
+            "value": 0.9866666666666667,
+            "lower": 0.9662244697474675,
+            "upper": 0.9948030382606411,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "cost_per_task": {
+            "value": 0.03768436,
+            "lower": 0.03527140599999997,
+            "upper": 0.040209875000000006,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "cost_per_correct_task": {
+            "value": 0.03819360810810811,
+            "lower": 0.03563936659222011,
+            "upper": 0.040888565421438386,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p50_ms": {
+            "value": 22630.970019472312,
+            "lower": 21360.241900579604,
+            "upper": 24236.54134544003,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p95_ms": {
+            "value": 58332.06212233804,
+            "lower": 52533.19618396084,
+            "upper": 65285.815445273554,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "total_cost_usd": 11.305308,
+          "n_graded": 300,
+          "n_correct": 296,
+          "n_errors": 0,
+          "frontier_probability": 0.6985
+        },
+        "reconciliation": {
+          "reported_usd": 11.305307999999995,
+          "recomputed_usd": 11.305307999999995,
+          "run_total_usd": 11.305307999999995,
+          "max_case_abs_diff_usd": 0.0,
+          "mismatched_cases": [],
+          "ok": true,
+          "price": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_write": 5.0
+          }
+        },
+        "n_refusals": 0,
+        "n_malformed": 0,
+        "slices": {
+          "compliance/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/hard": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/hard": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/hard": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          }
+        },
+        "on_frontier": true,
+        "dominated_by": [],
+        "duration_s": 0.372648356000127
+      },
+      {
+        "config": {
+          "id": "large-low",
+          "label": "Large \u00b7 standard \u00b7 low",
+          "model": "claude-opus-5-5",
+          "prompt": "standard",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        "version": "cfg-e7e67ce9ff",
+        "spec": "claude-opus-5-5/standard@low",
+        "run_id": "fp-8523c976a992:large-low",
+        "estimates": {
+          "accuracy": {
+            "value": 0.98,
+            "lower": 0.9570603791821394,
+            "upper": 0.9908023684422963,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "cost_per_task": {
+            "value": 0.00520216,
+            "lower": 0.004948499333333331,
+            "upper": 0.005469414666666668,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "cost_per_correct_task": {
+            "value": 0.005308326530612245,
+            "lower": 0.005028291296653796,
+            "upper": 0.005606276344956199,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p50_ms": {
+            "value": 3487.688065998007,
+            "lower": 3314.058395516841,
+            "upper": 3802.0219636222573,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p95_ms": {
+            "value": 6873.559641984539,
+            "lower": 6155.962102826973,
+            "upper": 7725.223091026976,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "total_cost_usd": 1.560648,
+          "n_graded": 300,
+          "n_correct": 294,
+          "n_errors": 0,
+          "frontier_probability": 0.932
+        },
+        "reconciliation": {
+          "reported_usd": 1.5606479999999998,
+          "recomputed_usd": 1.5606479999999998,
+          "run_total_usd": 1.5606479999999998,
+          "max_case_abs_diff_usd": 0.0,
+          "mismatched_cases": [],
+          "ok": true,
+          "price": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_write": 5.0
+          }
+        },
+        "n_refusals": 0,
+        "n_malformed": 1,
+        "slices": {
+          "compliance/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/hard": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/hard": {
+            "value": 0.85,
+            "lower": 0.6395811352592431,
+            "upper": 0.9476312541037835,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          }
+        },
+        "on_frontier": true,
+        "dominated_by": [],
+        "duration_s": 0.30527263999988463
+      },
+      {
+        "config": {
+          "id": "mid-checklist",
+          "label": "Mid \u00b7 checklist \u00b7 low",
+          "model": "claude-sonnet-5-5",
+          "prompt": "checklist",
+          "effort": "low",
+          "max_tokens": 16000
+        },
+        "version": "cfg-828445ce4d",
+        "spec": "claude-sonnet-5-5/checklist@low",
+        "run_id": "fp-8523c976a992:mid-checklist",
+        "estimates": {
+          "accuracy": {
+            "value": 0.96,
+            "lower": 0.9313957879613599,
+            "upper": 0.9769726785120576,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "cost_per_task": {
+            "value": 0.0025903466666666666,
+            "lower": 0.002451810666666667,
+            "upper": 0.002729300000000001,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "cost_per_correct_task": {
+            "value": 0.0026982777777777777,
+            "lower": 0.002534418729681262,
+            "upper": 0.0028671911829937615,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p50_ms": {
+            "value": 2099.9887366228795,
+            "lower": 1966.9987484697897,
+            "upper": 2201.172555068183,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p95_ms": {
+            "value": 4529.9852614573365,
+            "lower": 4345.534577391537,
+            "upper": 5103.8396014540285,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "total_cost_usd": 0.777104,
+          "n_graded": 300,
+          "n_correct": 288,
+          "n_errors": 0,
+          "frontier_probability": 1.0
+        },
+        "reconciliation": {
+          "reported_usd": 0.7771039999999997,
+          "recomputed_usd": 0.7771039999999997,
+          "run_total_usd": 0.7771039999999997,
+          "max_case_abs_diff_usd": 0.0,
+          "mismatched_cases": [],
+          "ok": true,
+          "price": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write": 2.5
+          }
+        },
+        "n_refusals": 0,
+        "n_malformed": 1,
+        "slices": {
+          "compliance/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/medium": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/hard": {
+            "value": 0.8,
+            "lower": 0.5839825677481065,
+            "upper": 0.9193423374202019,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/medium": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/hard": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/medium": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          }
+        },
+        "on_frontier": true,
+        "dominated_by": [],
+        "duration_s": 0.3159424579998813
+      },
+      {
+        "config": {
+          "id": "mid-lean",
+          "label": "Mid \u00b7 lean \u00b7 medium",
+          "model": "claude-sonnet-5-5",
+          "prompt": "lean",
+          "effort": "medium",
+          "max_tokens": 16000
+        },
+        "version": "cfg-fdd59b9910",
+        "spec": "claude-sonnet-5-5/lean@medium",
+        "run_id": "fp-8523c976a992:mid-lean",
+        "estimates": {
+          "accuracy": {
+            "value": 0.94,
+            "lower": 0.9071605548470915,
+            "upper": 0.9617136304753079,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "cost_per_task": {
+            "value": 0.007541819999999999,
+            "lower": 0.007070335499999999,
+            "upper": 0.00802470966666666,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "cost_per_correct_task": {
+            "value": 0.008023212765957447,
+            "lower": 0.007448767499531748,
+            "upper": 0.008628234490055012,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p50_ms": {
+            "value": 6358.480184345539,
+            "lower": 5787.69453303975,
+            "upper": 6820.744309936795,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p95_ms": {
+            "value": 16391.387913274477,
+            "lower": 15301.891379106926,
+            "upper": 17661.30024949231,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "total_cost_usd": 2.262546,
+          "n_graded": 300,
+          "n_correct": 282,
+          "n_errors": 0,
+          "frontier_probability": 0.0
+        },
+        "reconciliation": {
+          "reported_usd": 2.2625459999999973,
+          "recomputed_usd": 2.2625459999999973,
+          "run_total_usd": 2.2625459999999973,
+          "max_case_abs_diff_usd": 0.0,
+          "mismatched_cases": [],
+          "ok": true,
+          "price": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_write": 2.5
+          }
+        },
+        "n_refusals": 1,
+        "n_malformed": 0,
+        "slices": {
+          "compliance/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/hard": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/hard": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/medium": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/hard": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/medium": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/hard": {
+            "value": 0.75,
+            "lower": 0.531299122381256,
+            "upper": 0.8881382985923343,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/medium": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/easy": {
+            "value": 1.0,
+            "lower": 0.8388748419471808,
+            "upper": 1.0,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/hard": {
+            "value": 0.85,
+            "lower": 0.6395811352592431,
+            "upper": 0.9476312541037835,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/medium": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          }
+        },
+        "on_frontier": false,
+        "dominated_by": ["large-low", "mid-checklist"],
+        "duration_s": 0.32961166599989156
+      },
+      {
+        "config": {
+          "id": "small-lean",
+          "label": "Small \u00b7 lean",
+          "model": "claude-haiku-5-5",
+          "prompt": "lean",
+          "effort": null,
+          "max_tokens": 16000
+        },
+        "version": "cfg-2389eb45a9",
+        "spec": "claude-haiku-5-5/lean@default",
+        "run_id": "fp-8523c976a992:small-lean",
+        "estimates": {
+          "accuracy": {
+            "value": 0.6733333333333333,
+            "lower": 0.6183622089237593,
+            "upper": 0.7239215610517313,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "cost_per_task": {
+            "value": 0.00017735933333333333,
+            "lower": 0.00016742470833333337,
+            "upper": 0.00018711593333333346,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "cost_per_correct_task": {
+            "value": 0.0002634049504950495,
+            "lower": 0.00023633336074714253,
+            "upper": 0.0002952359257127193,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p50_ms": {
+            "value": 1711.966018010408,
+            "lower": 1583.9078320814779,
+            "upper": 1806.7120761685335,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "latency_p95_ms": {
+            "value": 3783.186671649445,
+            "lower": 3590.512288038033,
+            "upper": 4128.330081025083,
+            "n": 300,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "total_cost_usd": 0.0532078,
+          "n_graded": 300,
+          "n_correct": 202,
+          "n_errors": 0,
+          "frontier_probability": 1.0
+        },
+        "reconciliation": {
+          "reported_usd": 0.053207800000000006,
+          "recomputed_usd": 0.053207800000000006,
+          "run_total_usd": 0.053207800000000006,
+          "max_case_abs_diff_usd": 0.0,
+          "mismatched_cases": [],
+          "ok": true,
+          "price": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.010000000000000002,
+            "cache_write": 0.125
+          }
+        },
+        "n_refusals": 3,
+        "n_malformed": 15,
+        "slices": {
+          "compliance/easy": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/hard": {
+            "value": 0.35,
+            "lower": 0.1811918241010821,
+            "upper": 0.5671457233147637,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "compliance/medium": {
+            "value": 0.75,
+            "lower": 0.531299122381256,
+            "upper": 0.8881382985923343,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/easy": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/hard": {
+            "value": 0.2,
+            "lower": 0.08065766257979806,
+            "upper": 0.4160174322518935,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "dosage/medium": {
+            "value": 0.9,
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/easy": {
+            "value": 0.85,
+            "lower": 0.6395811352592431,
+            "upper": 0.9476312541037835,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/hard": {
+            "value": 0.45,
+            "lower": 0.25819785825562425,
+            "upper": 0.6579146575496576,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "ndc/medium": {
+            "value": 0.75,
+            "lower": 0.531299122381256,
+            "upper": 0.8881382985923343,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/easy": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/hard": {
+            "value": 0.3,
+            "lower": 0.1454772448676043,
+            "upper": 0.5189728183535234,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "po_extraction/medium": {
+            "value": 0.7,
+            "lower": 0.4810271816464765,
+            "upper": 0.8545227551323956,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/easy": {
+            "value": 0.95,
+            "lower": 0.763868806553258,
+            "upper": 0.9911185511992047,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/hard": {
+            "value": 0.45,
+            "lower": 0.25819785825562425,
+            "upper": 0.6579146575496576,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "spend/medium": {
+            "value": 0.7,
+            "lower": 0.4810271816464765,
+            "upper": 0.8545227551323956,
+            "n": 20,
+            "confidence": 0.95,
+            "method": "wilson"
+          }
+        },
+        "on_frontier": true,
+        "dominated_by": [],
+        "duration_s": 0.3241274079998675
+      }
+    ],
+    "frontier": ["small-lean", "mid-checklist", "large-low", "large-high"],
+    "band": [
+      {
+        "budget_usd": 0.00017735933333333333,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.6333333333333333,
+        "median": 0.68,
+        "upper": 0.7323333333333331
+      },
+      {
+        "budget_usd": 0.0001997253243399711,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.00022491179027909453,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.00025327440860950295,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0002852137096809907,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0003211807329315,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.00036168339636196307,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.00040729366923707833,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0004586556493032551,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0005164946585883234,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0005816274862318059,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0006549739229926223,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0007375697503218976,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.000830581367429545,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0009353222629047023,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0010532715634984195,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.001186094922010253,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0013356680392526499,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0015041031522649065,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0016937788628371105,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0019073737275756332,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.002147904083861295,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.7266666666666667
+      },
+      {
+        "budget_usd": 0.0024187666458696617,
+        "best_accuracy": 0.6733333333333333,
+        "best_config": "small-lean",
+        "lower": 0.62,
+        "median": 0.6733333333333333,
+        "upper": 0.73
+      },
+      {
+        "budget_usd": 0.0027237864721846544,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.6632500000000001,
+        "median": 0.96,
+        "upper": 0.98
+      },
+      {
+        "budget_usd": 0.0030672709823930267,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.9366666666666666,
+        "median": 0.96,
+        "upper": 0.98
+      },
+      {
+        "budget_usd": 0.003454070785469591,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.9366666666666666,
+        "median": 0.96,
+        "upper": 0.98
+      },
+      {
+        "budget_usd": 0.0038896481789575965,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.9366666666666666,
+        "median": 0.96,
+        "upper": 0.98
+      },
+      {
+        "budget_usd": 0.004380154286273913,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.9366666666666666,
+        "median": 0.96,
+        "upper": 0.98
+      },
+      {
+        "budget_usd": 0.004932515921454214,
+        "best_accuracy": 0.96,
+        "best_config": "mid-checklist",
+        "lower": 0.9366666666666666,
+        "median": 0.96,
+        "upper": 0.9800833333333329
+      },
+      {
+        "budget_usd": 0.005554533408022031,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.006254990733357173,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.007043779594138124,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.007932039084599475,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.008932313000249733,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.010058726978456273,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.011327187977436,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.01275560891064784,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.0143641616088222,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.016175561681898758,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.018215389303627132,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.020512450448876493,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.023099183684964122,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.026012118261615935,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.029292389968600088,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.0329863220458555,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.98,
+        "upper": 0.9934166666666662
+      },
+      {
+        "budget_usd": 0.0371460793495948,
+        "best_accuracy": 0.98,
+        "best_config": "large-low",
+        "lower": 0.9633333333333334,
+        "median": 0.9833333333333333,
+        "upper": 0.9966666666666667
+      },
+      {
+        "budget_usd": 0.04183040501236354,
+        "best_accuracy": 0.9866666666666667,
+        "best_config": "large-high",
+        "lower": 0.9733333333333334,
+        "median": 0.9866666666666667,
+        "upper": 0.9966666666666667
+      },
+      {
+        "budget_usd": 0.04710545,
+        "best_accuracy": 0.9866666666666667,
+        "best_config": "large-high",
+        "lower": 0.9733333333333334,
+        "median": 0.9866666666666667,
+        "upper": 0.9966666666666667
+      }
+    ],
+    "confidence": 0.95,
+    "n_resamples": 2000,
+    "selection": {
+      "target": 0.95,
+      "confidence": 0.95,
+      "objective": "cost_per_task",
+      "chosen": "large-low",
+      "eligible": ["large-low", "large-high"],
+      "naive_choice": "mid-checklist",
+      "naive_is_unsafe": true,
+      "rejections": [
+        {
+          "config_id": "mid-checklist",
+          "reason": "lower_bound_below_target",
+          "accuracy": 0.96,
+          "lower": 0.9313957879613599,
+          "cases_needed": 1848
+        },
+        {
+          "config_id": "mid-lean",
+          "reason": "point_below_target",
+          "accuracy": 0.94,
+          "lower": 0.9071605548470915,
+          "cases_needed": null
+        },
+        {
+          "config_id": "small-lean",
+          "reason": "point_below_target",
+          "accuracy": 0.6733333333333333,
+          "lower": 0.6183622089237593,
+          "cases_needed": null
+        }
+      ],
+      "most_accurate": "large-high",
+      "saving_vs_most_accurate": 0.8619544023037674,
+      "versus_most_accurate": {
+        "a": "large-high",
+        "b": "large-low",
+        "n": 300,
+        "accuracy_delta": -0.006666666666666667,
+        "accuracy_delta_lower": -0.023333333333333334,
+        "accuracy_delta_upper": 0.01,
+        "mcnemar_p": 0.6875,
+        "only_a_correct": 4,
+        "only_b_correct": 2,
+        "cost_per_task_delta": -0.0324822,
+        "cost_ratio": 0.1380455976962326
+      },
+      "explanation": "large-low is the cheapest config whose 95% lower bound (95.7%) is at or above 95%. Point-estimate selection would pick mid-checklist (96.0%), but its lower bound is 93.1%."
+    },
+    "total_cost_usd": 15.95881379999999,
+    "warnings": [],
+    "duration_s": 2.5062380439999288
+  },
+  "cases": {
+    "total": 100,
+    "offset": 0,
+    "limit": 50,
+    "rows": [
+      {
+        "case_id": "compliance.easy.86fb580e2d",
+        "stratum": "compliance/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.019724,
+            "latency_ms": 17265.5578464649,
+            "input_tokens": 391,
+            "output_tokens": 908,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.002704,
+            "latency_ms": 2087.5926689936005,
+            "input_tokens": 391,
+            "output_tokens": 57,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001794,
+            "latency_ms": 1522.1491840352119,
+            "input_tokens": 457,
+            "output_tokens": 88,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.005492,
+            "latency_ms": 5209.617209089799,
+            "input_tokens": 326,
+            "output_tokens": 484,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001456,
+            "latency_ms": 1735.1354063183983,
+            "input_tokens": 326,
+            "output_tokens": 226,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.easy.35fdb5f783",
+        "stratum": "compliance/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.01528,
+            "latency_ms": 12122.851209559289,
+            "input_tokens": 385,
+            "output_tokens": 687,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.0036,
+            "latency_ms": 2645.7755731030597,
+            "input_tokens": 385,
+            "output_tokens": 103,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001582,
+            "latency_ms": 1486.1866452141323,
+            "input_tokens": 451,
+            "output_tokens": 68,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.00507,
+            "latency_ms": 3501.768704400636,
+            "input_tokens": 320,
+            "output_tokens": 443,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001085,
+            "latency_ms": 971.5723228978608,
+            "input_tokens": 320,
+            "output_tokens": 153,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.c77fb4aa77",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.0928,
+            "latency_ms": 65276.494686759186,
+            "input_tokens": 560,
+            "output_tokens": 4528,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.00646,
+            "latency_ms": 3859.4970548036645,
+            "input_tokens": 560,
+            "output_tokens": 211,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004612,
+            "latency_ms": 4343.2128409558945,
+            "input_tokens": 626,
+            "output_tokens": 336,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.011228,
+            "latency_ms": 11031.848949324676,
+            "input_tokens": 494,
+            "output_tokens": 1024,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002369,
+            "latency_ms": 2384.7359873966816,
+            "input_tokens": 494,
+            "output_tokens": 375,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.823a8fd1fe",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.043372,
+            "latency_ms": 22583.141016774865,
+            "input_tokens": 553,
+            "output_tokens": 2058,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.008512,
+            "latency_ms": 4000.837180832101,
+            "input_tokens": 553,
+            "output_tokens": 315,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.006278,
+            "latency_ms": 4625.253791707465,
+            "input_tokens": 619,
+            "output_tokens": 504,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.015896,
+            "latency_ms": 16845.427693905116,
+            "input_tokens": 488,
+            "output_tokens": 1492,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002323,
+            "latency_ms": 1969.9143597287207,
+            "input_tokens": 488,
+            "output_tokens": 367,
+            "failure": "refusal"
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.dcf8f13088",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.050304,
+            "latency_ms": 29397.58097307512,
+            "input_tokens": 516,
+            "output_tokens": 2412,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.008064,
+            "latency_ms": 4283.4605706652665,
+            "input_tokens": 516,
+            "output_tokens": 300,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.005664,
+            "latency_ms": 5575.215598166966,
+            "input_tokens": 582,
+            "output_tokens": 450,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.01412,
+            "latency_ms": 13175.68674723575,
+            "input_tokens": 450,
+            "output_tokens": 1322,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.000232,
+            "latency_ms": 1968.940120087892,
+            "input_tokens": 450,
+            "output_tokens": 374,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.b1629c749f",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.070592,
+            "latency_ms": 64854.00374035739,
+            "input_tokens": 558,
+            "output_tokens": 3418,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.009912,
+            "latency_ms": 8283.808280529609,
+            "input_tokens": 558,
+            "output_tokens": 384,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": false,
+            "cost_usd": 0.005738,
+            "latency_ms": 4279.5294349691585,
+            "input_tokens": 624,
+            "output_tokens": 449,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.012036,
+            "latency_ms": 14059.900974882134,
+            "input_tokens": 493,
+            "output_tokens": 1105,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002253,
+            "latency_ms": 2497.431289587929,
+            "input_tokens": 493,
+            "output_tokens": 352,
+            "failure": null
+          }
+        },
+        "n_correct": 2,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.677bb29ba2",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.077792,
+            "latency_ms": 40370.51420656005,
+            "input_tokens": 473,
+            "output_tokens": 3795,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005592,
+            "latency_ms": 2567.291222665421,
+            "input_tokens": 473,
+            "output_tokens": 185,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.005398,
+            "latency_ms": 3777.1522755041033,
+            "input_tokens": 539,
+            "output_tokens": 432,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.013936,
+            "latency_ms": 11498.798506776853,
+            "input_tokens": 408,
+            "output_tokens": 1312,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00036930000000000003,
+            "latency_ms": 3431.6272754144534,
+            "input_tokens": 408,
+            "output_tokens": 657,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.9ed9f8b23d",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.06514,
+            "latency_ms": 32801.890232766826,
+            "input_tokens": 515,
+            "output_tokens": 3154,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.0108,
+            "latency_ms": 5074.258634806553,
+            "input_tokens": 515,
+            "output_tokens": 437,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002512,
+            "latency_ms": 2236.4883582332072,
+            "input_tokens": 581,
+            "output_tokens": 135,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.01019,
+            "latency_ms": 12966.198248696597,
+            "input_tokens": 450,
+            "output_tokens": 929,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001905,
+            "latency_ms": 1993.461137484876,
+            "input_tokens": 450,
+            "output_tokens": 291,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.59e0478bf9",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.067028,
+            "latency_ms": 54630.076833395266,
+            "input_tokens": 517,
+            "output_tokens": 3248,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.008148,
+            "latency_ms": 6014.579236915953,
+            "input_tokens": 517,
+            "output_tokens": 304,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004316,
+            "latency_ms": 2892.9287795910195,
+            "input_tokens": 583,
+            "output_tokens": 315,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.014284,
+            "latency_ms": 9636.266123272573,
+            "input_tokens": 452,
+            "output_tokens": 1338,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00017419999999999998,
+            "latency_ms": 1712.1510836903387,
+            "input_tokens": 452,
+            "output_tokens": 258,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.7fb91c2d46",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.097828,
+            "latency_ms": 49791.30399412204,
+            "input_tokens": 552,
+            "output_tokens": 4781,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006288,
+            "latency_ms": 2717.980966116558,
+            "input_tokens": 552,
+            "output_tokens": 204,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002526,
+            "latency_ms": 1509.7589944205247,
+            "input_tokens": 618,
+            "output_tokens": 129,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.007044,
+            "latency_ms": 7308.679493005217,
+            "input_tokens": 487,
+            "output_tokens": 607,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00022319999999999998,
+            "latency_ms": 2174.654779069697,
+            "input_tokens": 487,
+            "output_tokens": 349,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.5b7cd6ffe6",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.04904,
+            "latency_ms": 30578.637238787967,
+            "input_tokens": 520,
+            "output_tokens": 2348,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.01012,
+            "latency_ms": 5869.171163864254,
+            "input_tokens": 520,
+            "output_tokens": 402,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.005442,
+            "latency_ms": 4854.742950255144,
+            "input_tokens": 586,
+            "output_tokens": 427,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.01411,
+            "latency_ms": 15056.123597957616,
+            "input_tokens": 455,
+            "output_tokens": 1320,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002325,
+            "latency_ms": 2325.642569073174,
+            "input_tokens": 455,
+            "output_tokens": 374,
+            "failure": "structured_output"
+          }
+        },
+        "n_correct": 3,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.c57f2aae37",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.04846,
+            "latency_ms": 49494.0534078614,
+            "input_tokens": 510,
+            "output_tokens": 2321,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.01166,
+            "latency_ms": 11249.251273124677,
+            "input_tokens": 510,
+            "output_tokens": 481,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.005952,
+            "latency_ms": 4374.801831674713,
+            "input_tokens": 576,
+            "output_tokens": 480,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.01453,
+            "latency_ms": 12673.056213368787,
+            "input_tokens": 445,
+            "output_tokens": 1364,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002905,
+            "latency_ms": 1695.6743179106386,
+            "input_tokens": 445,
+            "output_tokens": 492,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.42cba9988a",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.064852,
+            "latency_ms": 38090.779541208205,
+            "input_tokens": 563,
+            "output_tokens": 3130,
+            "failure": null
+          },
+          "large-low": {
+            "correct": false,
+            "cost_usd": 0.007812,
+            "latency_ms": 4039.0273353962652,
+            "input_tokens": 563,
+            "output_tokens": 278,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004918,
+            "latency_ms": 3378.9647894391815,
+            "input_tokens": 629,
+            "output_tokens": 366,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.005994,
+            "latency_ms": 5721.765195624147,
+            "input_tokens": 497,
+            "output_tokens": 500,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0004272,
+            "latency_ms": 3737.306999415414,
+            "input_tokens": 497,
+            "output_tokens": 755,
+            "failure": null
+          }
+        },
+        "n_correct": 3,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.1907245990",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.087192,
+            "latency_ms": 71189.03349389035,
+            "input_tokens": 558,
+            "output_tokens": 4248,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.007712,
+            "latency_ms": 5523.584566201913,
+            "input_tokens": 558,
+            "output_tokens": 274,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004998,
+            "latency_ms": 3342.839674197563,
+            "input_tokens": 624,
+            "output_tokens": 375,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.019086,
+            "latency_ms": 14765.896640267005,
+            "input_tokens": 493,
+            "output_tokens": 1810,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00035830000000000004,
+            "latency_ms": 3967.8047942108196,
+            "input_tokens": 493,
+            "output_tokens": 618,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.hard.59c3afad80",
+        "stratum": "compliance/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.05922,
+            "latency_ms": 49951.719543351224,
+            "input_tokens": 565,
+            "output_tokens": 2848,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.0083,
+            "latency_ms": 6222.574847248869,
+            "input_tokens": 565,
+            "output_tokens": 302,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004842,
+            "latency_ms": 3696.3290390536395,
+            "input_tokens": 631,
+            "output_tokens": 358,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.00711,
+            "latency_ms": 8072.073730161143,
+            "input_tokens": 500,
+            "output_tokens": 611,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.000208,
+            "latency_ms": 2634.4356851986436,
+            "input_tokens": 500,
+            "output_tokens": 316,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.medium.ebc9ee6c63",
+        "stratum": "compliance/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.049428,
+            "latency_ms": 41641.36381190893,
+            "input_tokens": 392,
+            "output_tokens": 2393,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.004768,
+            "latency_ms": 3735.4055643630036,
+            "input_tokens": 392,
+            "output_tokens": 160,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001936,
+            "latency_ms": 1212.3720505327015,
+            "input_tokens": 458,
+            "output_tokens": 102,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.005702,
+            "latency_ms": 6005.399052687893,
+            "input_tokens": 326,
+            "output_tokens": 505,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001266,
+            "latency_ms": 906.7348234854384,
+            "input_tokens": 326,
+            "output_tokens": 188,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.medium.2977e56229",
+        "stratum": "compliance/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.068604,
+            "latency_ms": 51311.00046129596,
+            "input_tokens": 396,
+            "output_tokens": 3351,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.004364,
+            "latency_ms": 2994.2883380056887,
+            "input_tokens": 396,
+            "output_tokens": 139,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002824,
+            "latency_ms": 2884.391000732855,
+            "input_tokens": 462,
+            "output_tokens": 190,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.00653,
+            "latency_ms": 5220.232194453384,
+            "input_tokens": 330,
+            "output_tokens": 587,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001845,
+            "latency_ms": 1296.4196186442248,
+            "input_tokens": 330,
+            "output_tokens": 303,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.medium.4fbaa11f01",
+        "stratum": "compliance/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.019084,
+            "latency_ms": 14938.937813646075,
+            "input_tokens": 436,
+            "output_tokens": 867,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005584,
+            "latency_ms": 4062.365806459982,
+            "input_tokens": 436,
+            "output_tokens": 192,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001974,
+            "latency_ms": 2012.858159634887,
+            "input_tokens": 502,
+            "output_tokens": 97,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.009482,
+            "latency_ms": 8194.713529847111,
+            "input_tokens": 371,
+            "output_tokens": 874,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001541,
+            "latency_ms": 2406.0180187009096,
+            "input_tokens": 371,
+            "output_tokens": 234,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.medium.86076f3902",
+        "stratum": "compliance/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.045356,
+            "latency_ms": 36321.30103971418,
+            "input_tokens": 429,
+            "output_tokens": 2182,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.004816,
+            "latency_ms": 3484.559812536129,
+            "input_tokens": 429,
+            "output_tokens": 155,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00332,
+            "latency_ms": 4413.843907200287,
+            "input_tokens": 495,
+            "output_tokens": 233,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.006748,
+            "latency_ms": 5613.781199271725,
+            "input_tokens": 364,
+            "output_tokens": 602,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00015690000000000002,
+            "latency_ms": 1711.7809523304775,
+            "input_tokens": 364,
+            "output_tokens": 241,
+            "failure": "structured_output"
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "compliance.medium.f77f8cbab8",
+        "stratum": "compliance/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.028896,
+            "latency_ms": 16754.146830446138,
+            "input_tokens": 389,
+            "output_tokens": 1367,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.008176,
+            "latency_ms": 4591.039863542512,
+            "input_tokens": 389,
+            "output_tokens": 331,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00433,
+            "latency_ms": 4189.522381861747,
+            "input_tokens": 455,
+            "output_tokens": 342,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.005178,
+            "latency_ms": 6452.729845707242,
+            "input_tokens": 324,
+            "output_tokens": 453,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00015690000000000002,
+            "latency_ms": 2019.2756136122618,
+            "input_tokens": 324,
+            "output_tokens": 249,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.easy.adfe9fa3e5",
+        "stratum": "dosage/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.017092,
+            "latency_ms": 11910.556769043707,
+            "input_tokens": 123,
+            "output_tokens": 830,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.001992,
+            "latency_ms": 1802.9347025927168,
+            "input_tokens": 123,
+            "output_tokens": 75,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001738,
+            "latency_ms": 1471.346197620451,
+            "input_tokens": 189,
+            "output_tokens": 136,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.002386,
+            "latency_ms": 2945.4838751820776,
+            "input_tokens": 58,
+            "output_tokens": 227,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 6.379999999999999e-5,
+            "latency_ms": 1080.0174330684524,
+            "input_tokens": 58,
+            "output_tokens": 116,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.easy.27f0d61590",
+        "stratum": "dosage/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.022992,
+            "latency_ms": 17035.11261896598,
+            "input_tokens": 123,
+            "output_tokens": 1125,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.002132,
+            "latency_ms": 2037.1895972376763,
+            "input_tokens": 123,
+            "output_tokens": 82,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001518,
+            "latency_ms": 1974.322875188033,
+            "input_tokens": 189,
+            "output_tokens": 114,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.002756,
+            "latency_ms": 2469.112227808288,
+            "input_tokens": 58,
+            "output_tokens": 264,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 6.18e-5,
+            "latency_ms": 833.434391184491,
+            "input_tokens": 58,
+            "output_tokens": 112,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.9b04cf701a",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.046368,
+            "latency_ms": 27853.95459186136,
+            "input_tokens": 167,
+            "output_tokens": 2285,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.003968,
+            "latency_ms": 2669.695408688378,
+            "input_tokens": 167,
+            "output_tokens": 165,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004946,
+            "latency_ms": 6711.848292537993,
+            "input_tokens": 233,
+            "output_tokens": 448,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.017732,
+            "latency_ms": 18871.0060022115,
+            "input_tokens": 101,
+            "output_tokens": 1753,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002506,
+            "latency_ms": 2523.688873562773,
+            "input_tokens": 101,
+            "output_tokens": 481,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.d040e4b191",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.087152,
+            "latency_ms": 55358.76764280683,
+            "input_tokens": 168,
+            "output_tokens": 4324,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.008192,
+            "latency_ms": 5502.559481830007,
+            "input_tokens": 168,
+            "output_tokens": 376,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001968,
+            "latency_ms": 1757.6050333986586,
+            "input_tokens": 234,
+            "output_tokens": 150,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.005856,
+            "latency_ms": 4086.370924825832,
+            "input_tokens": 103,
+            "output_tokens": 565,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0003413,
+            "latency_ms": 3949.614467497365,
+            "input_tokens": 103,
+            "output_tokens": 662,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.6bba8ae181",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.079452,
+            "latency_ms": 83684.28196002111,
+            "input_tokens": 168,
+            "output_tokens": 3939,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006672,
+            "latency_ms": 7528.425965226349,
+            "input_tokens": 168,
+            "output_tokens": 300,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003248,
+            "latency_ms": 2411.6390615983037,
+            "input_tokens": 234,
+            "output_tokens": 278,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.015966,
+            "latency_ms": 16016.52022752088,
+            "input_tokens": 103,
+            "output_tokens": 1576,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002988,
+            "latency_ms": 3360.3652708481663,
+            "input_tokens": 103,
+            "output_tokens": 577,
+            "failure": "structured_output"
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.50c45053fc",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.050152,
+            "latency_ms": 52181.84267911322,
+            "input_tokens": 168,
+            "output_tokens": 2474,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.003912,
+            "latency_ms": 4566.598483859602,
+            "input_tokens": 168,
+            "output_tokens": 162,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002238,
+            "latency_ms": 2509.2981836595277,
+            "input_tokens": 234,
+            "output_tokens": 177,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.013806,
+            "latency_ms": 14810.709736897947,
+            "input_tokens": 103,
+            "output_tokens": 1360,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002223,
+            "latency_ms": 2966.3120036003634,
+            "input_tokens": 103,
+            "output_tokens": 424,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.8651dddeb4",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.073868,
+            "latency_ms": 60128.86477974635,
+            "input_tokens": 167,
+            "output_tokens": 3660,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.007548,
+            "latency_ms": 6526.288270201798,
+            "input_tokens": 167,
+            "output_tokens": 344,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002406,
+            "latency_ms": 2741.532960778483,
+            "input_tokens": 233,
+            "output_tokens": 194,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.009504,
+            "latency_ms": 9003.012003957036,
+            "input_tokens": 102,
+            "output_tokens": 930,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0003232,
+            "latency_ms": 2395.5960155494845,
+            "input_tokens": 102,
+            "output_tokens": 626,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.062327a9aa",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.050612,
+            "latency_ms": 42232.43485775926,
+            "input_tokens": 168,
+            "output_tokens": 2497,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006372,
+            "latency_ms": 5694.37416795318,
+            "input_tokens": 168,
+            "output_tokens": 285,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002568,
+            "latency_ms": 2509.0299283919157,
+            "input_tokens": 234,
+            "output_tokens": 210,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.008236,
+            "latency_ms": 11243.96302421095,
+            "input_tokens": 103,
+            "output_tokens": 803,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0004033,
+            "latency_ms": 4469.634762630445,
+            "input_tokens": 103,
+            "output_tokens": 786,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.e1ecf95888",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.076652,
+            "latency_ms": 56560.53564931672,
+            "input_tokens": 168,
+            "output_tokens": 3799,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005452,
+            "latency_ms": 4378.798246976304,
+            "input_tokens": 168,
+            "output_tokens": 239,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003668,
+            "latency_ms": 4265.472159165968,
+            "input_tokens": 234,
+            "output_tokens": 320,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.008724,
+            "latency_ms": 7705.4458850779565,
+            "input_tokens": 102,
+            "output_tokens": 852,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002027,
+            "latency_ms": 2384.4598779656812,
+            "input_tokens": 102,
+            "output_tokens": 385,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.c537e07ff4",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.041948,
+            "latency_ms": 26520.61973565703,
+            "input_tokens": 167,
+            "output_tokens": 2064,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006748,
+            "latency_ms": 4542.210419594738,
+            "input_tokens": 167,
+            "output_tokens": 304,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.005106,
+            "latency_ms": 5593.7427787223005,
+            "input_tokens": 233,
+            "output_tokens": 464,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.012814,
+            "latency_ms": 16390.940395898248,
+            "input_tokens": 102,
+            "output_tokens": 1261,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0003472,
+            "latency_ms": 5778.342703059949,
+            "input_tokens": 102,
+            "output_tokens": 674,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.b81dedab1b",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.080392,
+            "latency_ms": 65409.334228615226,
+            "input_tokens": 168,
+            "output_tokens": 3986,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005312,
+            "latency_ms": 4716.622383751636,
+            "input_tokens": 168,
+            "output_tokens": 232,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003498,
+            "latency_ms": 3046.1879521841115,
+            "input_tokens": 234,
+            "output_tokens": 303,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.010456,
+            "latency_ms": 11440.45720721412,
+            "input_tokens": 103,
+            "output_tokens": 1025,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002938,
+            "latency_ms": 3603.9152216400184,
+            "input_tokens": 103,
+            "output_tokens": 567,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.d1b0d2bdb8",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.070768,
+            "latency_ms": 51642.36775789772,
+            "input_tokens": 167,
+            "output_tokens": 3505,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006028,
+            "latency_ms": 4747.8859224476455,
+            "input_tokens": 167,
+            "output_tokens": 268,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002766,
+            "latency_ms": 3221.0784259478455,
+            "input_tokens": 233,
+            "output_tokens": 230,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.010164,
+            "latency_ms": 9588.674494347259,
+            "input_tokens": 102,
+            "output_tokens": 996,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00021219999999999998,
+            "latency_ms": 1933.8779582931031,
+            "input_tokens": 102,
+            "output_tokens": 404,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.e7e9edeef1",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.064368,
+            "latency_ms": 46385.623651259055,
+            "input_tokens": 167,
+            "output_tokens": 3185,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006648,
+            "latency_ms": 5128.337812422713,
+            "input_tokens": 167,
+            "output_tokens": 299,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.001686,
+            "latency_ms": 1594.5408846818968,
+            "input_tokens": 233,
+            "output_tokens": 122,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.012204,
+            "latency_ms": 11096.59472062405,
+            "input_tokens": 102,
+            "output_tokens": 1200,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00016219999999999999,
+            "latency_ms": 1804.5666050733764,
+            "input_tokens": 102,
+            "output_tokens": 304,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.45848ec63a",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.031708,
+            "latency_ms": 30570.476604455464,
+            "input_tokens": 167,
+            "output_tokens": 1552,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005728,
+            "latency_ms": 5931.762004570763,
+            "input_tokens": 167,
+            "output_tokens": 253,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002846,
+            "latency_ms": 2512.267421106841,
+            "input_tokens": 233,
+            "output_tokens": 238,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.010134,
+            "latency_ms": 11511.106220909203,
+            "input_tokens": 102,
+            "output_tokens": 993,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002517,
+            "latency_ms": 2938.97060829365,
+            "input_tokens": 102,
+            "output_tokens": 483,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.52ac4c967d",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.034408,
+            "latency_ms": 27203.431881590295,
+            "input_tokens": 167,
+            "output_tokens": 1687,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.007888,
+            "latency_ms": 6552.459950441581,
+            "input_tokens": 167,
+            "output_tokens": 361,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003136,
+            "latency_ms": 4335.4363552479435,
+            "input_tokens": 233,
+            "output_tokens": 267,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.008084,
+            "latency_ms": 8285.993461755372,
+            "input_tokens": 102,
+            "output_tokens": 788,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001847,
+            "latency_ms": 2014.5688825774753,
+            "input_tokens": 102,
+            "output_tokens": 349,
+            "failure": null
+          }
+        },
+        "n_correct": 3,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.1241ebceb2",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.043612,
+            "latency_ms": 39748.021284800896,
+            "input_tokens": 168,
+            "output_tokens": 2147,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005832,
+            "latency_ms": 5723.090605764783,
+            "input_tokens": 168,
+            "output_tokens": 258,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002608,
+            "latency_ms": 2339.9960010137406,
+            "input_tokens": 234,
+            "output_tokens": 214,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.009304,
+            "latency_ms": 7120.930298007601,
+            "input_tokens": 102,
+            "output_tokens": 910,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0005372,
+            "latency_ms": 6055.575600114456,
+            "input_tokens": 102,
+            "output_tokens": 1054,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.hard.e749d50ae2",
+        "stratum": "dosage/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.088052,
+            "latency_ms": 58361.122192648334,
+            "input_tokens": 168,
+            "output_tokens": 4369,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006132,
+            "latency_ms": 4384.728096860539,
+            "input_tokens": 168,
+            "output_tokens": 273,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004088,
+            "latency_ms": 3271.640327850592,
+            "input_tokens": 234,
+            "output_tokens": 362,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.008244,
+            "latency_ms": 7331.269178689793,
+            "input_tokens": 102,
+            "output_tokens": 804,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00023769999999999998,
+            "latency_ms": 2281.6221064433284,
+            "input_tokens": 102,
+            "output_tokens": 455,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.medium.c4af303703",
+        "stratum": "dosage/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.013856,
+            "latency_ms": 7259.47720477973,
+            "input_tokens": 144,
+            "output_tokens": 664,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.005756,
+            "latency_ms": 3196.9073998548956,
+            "input_tokens": 144,
+            "output_tokens": 259,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00177,
+            "latency_ms": 1659.2265965001138,
+            "input_tokens": 210,
+            "output_tokens": 135,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.002218,
+            "latency_ms": 2456.3826925945896,
+            "input_tokens": 79,
+            "output_tokens": 206,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001089,
+            "latency_ms": 1331.054030293482,
+            "input_tokens": 79,
+            "output_tokens": 202,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "dosage.medium.269fe2e401",
+        "stratum": "dosage/medium",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.024772,
+            "latency_ms": 14408.746735188279,
+            "input_tokens": 143,
+            "output_tokens": 1210,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.002212,
+            "latency_ms": 1608.0349472462287,
+            "input_tokens": 143,
+            "output_tokens": 82,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": false,
+            "cost_usd": 0.001788,
+            "latency_ms": 1270.1736273639056,
+            "input_tokens": 209,
+            "output_tokens": 137,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.005726,
+            "latency_ms": 5786.111411867401,
+            "input_tokens": 78,
+            "output_tokens": 557,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001393,
+            "latency_ms": 1704.9622691271081,
+            "input_tokens": 78,
+            "output_tokens": 263,
+            "failure": null
+          }
+        },
+        "n_correct": 2,
+        "split": true
+      },
+      {
+        "case_id": "ndc.easy.8647f111ca",
+        "stratum": "ndc/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.015076,
+            "latency_ms": 7405.410142592732,
+            "input_tokens": 124,
+            "output_tokens": 729,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.001576,
+            "latency_ms": 1067.3612383944755,
+            "input_tokens": 124,
+            "output_tokens": 54,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00223,
+            "latency_ms": 2297.519155990679,
+            "input_tokens": 190,
+            "output_tokens": 185,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.002248,
+            "latency_ms": 2926.2796328989866,
+            "input_tokens": 59,
+            "output_tokens": 213,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 7.890000000000001e-5,
+            "latency_ms": 837.7701967970115,
+            "input_tokens": 59,
+            "output_tokens": 146,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.easy.7d21d878ed",
+        "stratum": "ndc/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.012636,
+            "latency_ms": 8227.014658894563,
+            "input_tokens": 124,
+            "output_tokens": 607,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.001776,
+            "latency_ms": 1526.1809078959518,
+            "input_tokens": 124,
+            "output_tokens": 64,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00156,
+            "latency_ms": 1761.307056227799,
+            "input_tokens": 190,
+            "output_tokens": 118,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.003568,
+            "latency_ms": 3547.2906508930887,
+            "input_tokens": 59,
+            "output_tokens": 345,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 5.44e-5,
+            "latency_ms": 792.6798395573032,
+            "input_tokens": 59,
+            "output_tokens": 97,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.easy.0298454885",
+        "stratum": "ndc/easy",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.017676,
+            "latency_ms": 16247.497647133998,
+            "input_tokens": 124,
+            "output_tokens": 859,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.002816,
+            "latency_ms": 3106.9319970265383,
+            "input_tokens": 124,
+            "output_tokens": 116,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.00152,
+            "latency_ms": 1699.1910954501727,
+            "input_tokens": 190,
+            "output_tokens": 114,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.006018,
+            "latency_ms": 6949.427965708593,
+            "input_tokens": 59,
+            "output_tokens": 590,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001404,
+            "latency_ms": 1198.3079475311217,
+            "input_tokens": 59,
+            "output_tokens": 269,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.fcf8be1bc4",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.026124,
+            "latency_ms": 20453.644320125677,
+            "input_tokens": 151,
+            "output_tokens": 1276,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006164,
+            "latency_ms": 5171.34828560398,
+            "input_tokens": 151,
+            "output_tokens": 278,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": false,
+            "cost_usd": 0.002204,
+            "latency_ms": 2084.626839427079,
+            "input_tokens": 217,
+            "output_tokens": 177,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.010942,
+            "latency_ms": 12374.833077581896,
+            "input_tokens": 86,
+            "output_tokens": 1077,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001846,
+            "latency_ms": 2870.036727974565,
+            "input_tokens": 86,
+            "output_tokens": 352,
+            "failure": "structured_output"
+          }
+        },
+        "n_correct": 2,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.947ba949fd",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.038744,
+            "latency_ms": 24829.57736306321,
+            "input_tokens": 161,
+            "output_tokens": 1905,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.006344,
+            "latency_ms": 4356.530428279143,
+            "input_tokens": 161,
+            "output_tokens": 285,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002924,
+            "latency_ms": 2942.249081703154,
+            "input_tokens": 227,
+            "output_tokens": 247,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.00931,
+            "latency_ms": 10583.110353933755,
+            "input_tokens": 95,
+            "output_tokens": 912,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.000334,
+            "latency_ms": 3714.0388330714754,
+            "input_tokens": 95,
+            "output_tokens": 649,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.4ea719fc33",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.041744,
+            "latency_ms": 27826.927795501022,
+            "input_tokens": 151,
+            "output_tokens": 2057,
+            "failure": null
+          },
+          "large-low": {
+            "correct": false,
+            "cost_usd": 0.005184,
+            "latency_ms": 3795.4873212937837,
+            "input_tokens": 151,
+            "output_tokens": 229,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003004,
+            "latency_ms": 3531.058438510152,
+            "input_tokens": 217,
+            "output_tokens": 257,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": false,
+            "cost_usd": 0.00569,
+            "latency_ms": 4653.658437870768,
+            "input_tokens": 85,
+            "output_tokens": 552,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": true,
+            "cost_usd": 0.00022,
+            "latency_ms": 1595.6097769374555,
+            "input_tokens": 85,
+            "output_tokens": 423,
+            "failure": null
+          }
+        },
+        "n_correct": 3,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.d1a75b4625",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.044972,
+            "latency_ms": 29425.882785256275,
+            "input_tokens": 158,
+            "output_tokens": 2217,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.004812,
+            "latency_ms": 3473.1343183844415,
+            "input_tokens": 158,
+            "output_tokens": 209,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003208,
+            "latency_ms": 3461.48501523979,
+            "input_tokens": 224,
+            "output_tokens": 276,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.019366,
+            "latency_ms": 26714.616417924426,
+            "input_tokens": 93,
+            "output_tokens": 1918,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0003353,
+            "latency_ms": 3350.2111523563503,
+            "input_tokens": 93,
+            "output_tokens": 652,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.48b7d55c96",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.035124,
+            "latency_ms": 19159.1655035907,
+            "input_tokens": 151,
+            "output_tokens": 1726,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.009044,
+            "latency_ms": 5168.353877097039,
+            "input_tokens": 151,
+            "output_tokens": 422,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.004054,
+            "latency_ms": 2863.3725200571284,
+            "input_tokens": 217,
+            "output_tokens": 362,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.00934,
+            "latency_ms": 8709.578712607987,
+            "input_tokens": 85,
+            "output_tokens": 917,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.000198,
+            "latency_ms": 2603.3879608235384,
+            "input_tokens": 85,
+            "output_tokens": 379,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.807042fe5e",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.093612,
+            "latency_ms": 73772.39867755373,
+            "input_tokens": 158,
+            "output_tokens": 4649,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.007032,
+            "latency_ms": 5949.161685919973,
+            "input_tokens": 158,
+            "output_tokens": 320,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.002458,
+            "latency_ms": 2184.637748038466,
+            "input_tokens": 224,
+            "output_tokens": 201,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.012006,
+            "latency_ms": 14859.446534376155,
+            "input_tokens": 93,
+            "output_tokens": 1182,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0002998,
+            "latency_ms": 3357.986902501092,
+            "input_tokens": 93,
+            "output_tokens": 581,
+            "failure": "structured_output"
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.1d62c03ada",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.121852,
+            "latency_ms": 96453.04382491721,
+            "input_tokens": 158,
+            "output_tokens": 6061,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.004472,
+            "latency_ms": 3966.7344977681305,
+            "input_tokens": 158,
+            "output_tokens": 192,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003778,
+            "latency_ms": 2663.7037900242663,
+            "input_tokens": 224,
+            "output_tokens": 333,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.006156,
+            "latency_ms": 4603.066318066478,
+            "input_tokens": 93,
+            "output_tokens": 597,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.00022180000000000002,
+            "latency_ms": 2475.501479757873,
+            "input_tokens": 93,
+            "output_tokens": 425,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      },
+      {
+        "case_id": "ndc.hard.e6aac712e9",
+        "stratum": "ndc/hard",
+        "outcomes": {
+          "large-high": {
+            "correct": true,
+            "cost_usd": 0.042504,
+            "latency_ms": 22434.837277015286,
+            "input_tokens": 151,
+            "output_tokens": 2095,
+            "failure": null
+          },
+          "large-low": {
+            "correct": true,
+            "cost_usd": 0.010464,
+            "latency_ms": 5754.82652579427,
+            "input_tokens": 151,
+            "output_tokens": 493,
+            "failure": null
+          },
+          "mid-checklist": {
+            "correct": true,
+            "cost_usd": 0.003514,
+            "latency_ms": 3819.2651073615984,
+            "input_tokens": 217,
+            "output_tokens": 308,
+            "failure": null
+          },
+          "mid-lean": {
+            "correct": true,
+            "cost_usd": 0.01185,
+            "latency_ms": 12835.912643003474,
+            "input_tokens": 85,
+            "output_tokens": 1168,
+            "failure": null
+          },
+          "small-lean": {
+            "correct": false,
+            "cost_usd": 0.0001445,
+            "latency_ms": 1543.6760202934452,
+            "input_tokens": 85,
+            "output_tokens": 272,
+            "failure": null
+          }
+        },
+        "n_correct": 4,
+        "split": true
+      }
+    ],
+    "strata": [
+      "compliance/easy",
+      "compliance/hard",
+      "compliance/medium",
+      "dosage/easy",
+      "dosage/hard",
+      "dosage/medium",
+      "ndc/easy",
+      "ndc/hard",
+      "ndc/medium",
+      "po_extraction/easy",
+      "po_extraction/hard",
+      "po_extraction/medium",
+      "spend/easy",
+      "spend/hard",
+      "spend/medium"
+    ]
+  },
+  "strict": {
+    "target": 0.97,
+    "confidence": 0.95,
+    "objective": "cost_per_task",
+    "chosen": null,
+    "eligible": [],
+    "naive_choice": "large-low",
+    "naive_is_unsafe": true,
+    "rejections": [
+      {
+        "config_id": "large-high",
+        "reason": "lower_bound_below_target",
+        "accuracy": 0.9866666666666667,
+        "lower": 0.9662244697474675,
+        "cases_needed": 432
+      },
+      {
+        "config_id": "large-low",
+        "reason": "lower_bound_below_target",
+        "accuracy": 0.98,
+        "lower": 0.9570603791821394,
+        "cases_needed": 1024
+      },
+      {
+        "config_id": "mid-checklist",
+        "reason": "point_below_target",
+        "accuracy": 0.96,
+        "lower": 0.9313957879613599,
+        "cases_needed": null
+      },
+      {
+        "config_id": "mid-lean",
+        "reason": "point_below_target",
+        "accuracy": 0.94,
+        "lower": 0.9071605548470915,
+        "cases_needed": null
+      },
+      {
+        "config_id": "small-lean",
+        "reason": "point_below_target",
+        "accuracy": 0.6733333333333333,
+        "lower": 0.6183622089237593,
+        "cases_needed": null
+      }
+    ],
+    "most_accurate": "large-high",
+    "saving_vs_most_accurate": null,
+    "versus_most_accurate": null,
+    "explanation": "No config's 95% lower bound reaches 97%. Highest lower bound: large-high at 96.6%."
+  },
+  "selftest": {
+    "created_at": "2026-12-17T23:38:49.174615Z",
+    "passed": true,
+    "checks": [
+      {
+        "name": "cost_exact",
+        "passed": true,
+        "detail": "mean cost per task equals price book \u00d7 planted tokens for every config, and every run reconciles three ways",
+        "expected": "exact",
+        "observed": "exact"
+      },
+      {
+        "name": "accuracy_exact",
+        "passed": true,
+        "detail": "the grader recovers exactly the planted number of correct answers per config",
+        "expected": {
+          "cheap-bad": 120,
+          "cheap-risky": 192,
+          "safe": 199,
+          "dominated": 180,
+          "premium": 200
+        },
+        "observed": {
+          "cheap-bad": 120,
+          "cheap-risky": 192,
+          "safe": 199,
+          "dominated": 180,
+          "premium": 200
+        }
+      },
+      {
+        "name": "frontier_excludes_dominated",
+        "passed": true,
+        "detail": "non-dominated set, cheapest first; `dominated` is beaten by `safe` on both axes",
+        "expected": ["cheap-bad", "cheap-risky", "safe", "premium"],
+        "observed": ["cheap-bad", "cheap-risky", "safe", "premium"]
+      },
+      {
+        "name": "selects_on_lower_bound",
+        "passed": true,
+        "detail": "cheap-risky scores 96.0% (point \u2265 95%) but its lower bound is below target; the selector must pick `safe` and flag the naive choice as unsafe",
+        "expected": {
+          "chosen": "safe",
+          "naive": "cheap-risky"
+        },
+        "observed": {
+          "chosen": "safe",
+          "naive": "cheap-risky"
+        }
+      },
+      {
+        "name": "saving_and_paired_delta",
+        "passed": true,
+        "detail": "saving vs `premium` is exact; paired accuracy delta is \u22121 case",
+        "expected": 0.891473,
+        "observed": 0.891473
+      },
+      {
+        "name": "cases_needed_minimal",
+        "passed": true,
+        "detail": "for a config rejected only on its interval, the reported sample size is the smallest at which the lower bound clears the target",
+        "expected": null,
+        "observed": 1848
+      },
+      {
+        "name": "unattainable_target",
+        "passed": true,
+        "detail": "at a 99.9% target no config's lower bound qualifies; selection returns none",
+        "expected": null,
+        "observed": null
+      },
+      {
+        "name": "reconciliation_catches_misbilling",
+        "passed": true,
+        "detail": "a provider billing at half the price-book rate fails reconciliation for that run only",
+        "expected": "safe fails, others pass",
+        "observed": {
+          "cheap-bad": true,
+          "cheap-risky": true,
+          "safe": false,
+          "dominated": true,
+          "premium": true
+        }
+      },
+      {
+        "name": "harness_errors_excluded",
+        "passed": true,
+        "detail": "10 transport failures: denominator 190, no cost billed for them, a sweep warning",
+        "expected": {
+          "graded": 190,
+          "errors": 10
+        },
+        "observed": {
+          "graded": 190,
+          "errors": 10
+        }
+      },
+      {
+        "name": "live_budget_cap",
+        "passed": true,
+        "detail": "a live sweep without max_cost_usd is refused, and one with a cap stops within `concurrency` responses of it",
+        "expected": null,
+        "observed": "live sweep stopped: spent $0.0102 of a $0.0100 budget"
+      },
+      {
+        "name": "deterministic",
+        "passed": true,
+        "detail": "re-running the same spec gives a byte-identical analysis",
+        "expected": null,
+        "observed": "fp-e2107829a329"
+      },
+      {
+        "name": "interval_coverage",
+        "passed": true,
+        "detail": "95% intervals cover planted truth in 300 replications (accuracy p=0.95, log-normal cost)",
+        "expected": "\u22480.95",
+        "observed": {
+          "accuracy": 0.95,
+          "cost_per_task": 0.93
+        }
+      },
+      {
+        "name": "exports_consistent",
+        "passed": true,
+        "detail": "the CSV has one row per config and per case, and the JSON report carries the same frontier and selection",
+        "expected": null,
+        "observed": null
+      }
+    ],
+    "duration_s": 15.383401043000049
+  }
+}

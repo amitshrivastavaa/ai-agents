@@ -138,6 +138,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "95% accuracy at the lowest token cost.",
         shows="Treats AI as unit economics: the smartest agent is useless if it's unaffordable.",
         key_metrics=("accuracy", "cost_per_task", "cost_per_correct_task", "pareto_frontier"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=10,

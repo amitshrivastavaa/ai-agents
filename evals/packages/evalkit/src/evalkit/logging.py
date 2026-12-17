@@ -11,6 +11,28 @@ import structlog
 _CONFIGURED = False
 
 
+class _StderrLogger:
+    """Writes each line to the *current* ``sys.stderr``.
+
+    ``structlog.PrintLoggerFactory(file=sys.stderr)`` captures the stream object
+    at configure time; if ``sys.stderr`` is later replaced (test capture, daemon
+    redirection) and the old stream closed, every log call raises. Looking the
+    stream up per call avoids that.
+    """
+
+    def msg(self, message: str) -> None:
+        stream = sys.stderr
+        if stream is None or getattr(stream, "closed", False):
+            return
+        print(message, file=stream, flush=True)
+
+    log = debug = info = warn = warning = error = critical = exception = fatal = msg
+
+
+def _stderr_logger_factory(*_args: Any) -> _StderrLogger:
+    return _StderrLogger()
+
+
 def configure_logging(level: str = "INFO", fmt: str = "console") -> None:
     """Idempotently configure structlog + stdlib logging."""
     global _CONFIGURED
@@ -33,7 +55,7 @@ def configure_logging(level: str = "INFO", fmt: str = "console") -> None:
         wrapper_class=structlog.make_filtering_bound_logger(
             logging.getLevelNamesMapping().get(level.upper(), logging.INFO)
         ),
-        logger_factory=structlog.PrintLoggerFactory(file=sys.stderr),
+        logger_factory=_stderr_logger_factory,
         cache_logger_on_first_use=True,
     )
     logging.basicConfig(level=level.upper(), stream=sys.stderr, format="%(message)s")

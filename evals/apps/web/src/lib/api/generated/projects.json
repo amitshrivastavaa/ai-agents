@@ -96,7 +96,7 @@
     "package": "finops_pareto",
     "shows": "Treats AI as unit economics: the smartest agent is useless if it's unaffordable.",
     "slug": "finops-pareto",
-    "status": "planned",
+    "status": "ready",
     "title": "FinOps Pareto Curve Generator"
   },
   {

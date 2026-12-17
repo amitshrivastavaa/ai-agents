@@ -1,15 +1,21 @@
 [project]
 name = "finops-pareto"
 version = "0.1.0"
-description = "Agent Eval Platform — Project 09."
+description = "Agent Eval Platform — Project 09: cost/accuracy Pareto frontier and CI-safe config selection."
 requires-python = ">=3.12"
-dependencies = ["evalkit"]
+dependencies = [
+    "evalkit[anthropic]",
+    "golden-dataset",
+    "numpy>=2.1",
+    "matplotlib>=3.9",
+]
 
 [project.scripts]
 finops-pareto = "finops_pareto.cli:main"
 
 [tool.uv.sources]
 evalkit = { workspace = true }
+golden-dataset = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.26"]

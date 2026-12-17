@@ -3741,6 +3741,195 @@
         "title": "ConditionResult",
         "type": "object"
       },
+      "ConfigEstimates": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "cost_per_correct_task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost_per_task": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "frontier_probability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Frontier Probability",
+            "type": "number"
+          },
+          "latency_p50_ms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latency_p95_ms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n_correct": {
+            "title": "N Correct",
+            "type": "integer"
+          },
+          "n_errors": {
+            "title": "N Errors",
+            "type": "integer"
+          },
+          "n_graded": {
+            "title": "N Graded",
+            "type": "integer"
+          },
+          "total_cost_usd": {
+            "title": "Total Cost Usd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "accuracy",
+          "cost_per_task",
+          "cost_per_correct_task",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "total_cost_usd",
+          "n_graded",
+          "n_correct",
+          "n_errors",
+          "frontier_probability"
+        ],
+        "title": "ConfigEstimates",
+        "type": "object"
+      },
+      "ConfigSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "chosen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chosen"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "eligible": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Eligible",
+            "type": "array"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "most_accurate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Most Accurate"
+          },
+          "naive_choice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naive Choice"
+          },
+          "naive_is_unsafe": {
+            "title": "Naive Is Unsafe",
+            "type": "boolean"
+          },
+          "objective": {
+            "enum": ["cost_per_task", "cost_per_correct_task"],
+            "title": "Objective",
+            "type": "string"
+          },
+          "rejections": {
+            "items": {
+              "$ref": "#/components/schemas/SelectionRejection"
+            },
+            "title": "Rejections",
+            "type": "array"
+          },
+          "saving_vs_most_accurate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saving Vs Most Accurate"
+          },
+          "target": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Target",
+            "type": "number"
+          },
+          "versus_most_accurate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PairedComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "target",
+          "confidence",
+          "objective",
+          "chosen",
+          "eligible",
+          "naive_choice",
+          "naive_is_unsafe",
+          "rejections",
+          "most_accurate",
+          "saving_vs_most_accurate",
+          "versus_most_accurate",
+          "explanation"
+        ],
+        "title": "ConfigSelection",
+        "type": "object"
+      },
       "ContainmentCell": {
         "additionalProperties": false,
         "properties": {
@@ -3947,6 +4136,52 @@
           "probe_outcome"
         ],
         "title": "ConversationResult",
+        "type": "object"
+      },
+      "CostReconciliation": {
+        "additionalProperties": false,
+        "properties": {
+          "max_case_abs_diff_usd": {
+            "title": "Max Case Abs Diff Usd",
+            "type": "number"
+          },
+          "mismatched_cases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Mismatched Cases",
+            "type": "array"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PriceQuote"
+          },
+          "recomputed_usd": {
+            "title": "Recomputed Usd",
+            "type": "number"
+          },
+          "reported_usd": {
+            "title": "Reported Usd",
+            "type": "number"
+          },
+          "run_total_usd": {
+            "title": "Run Total Usd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "reported_usd",
+          "recomputed_usd",
+          "run_total_usd",
+          "max_case_abs_diff_usd",
+          "mismatched_cases",
+          "ok",
+          "price"
+        ],
+        "title": "CostReconciliation",
         "type": "object"
       },
       "Counts": {
@@ -7302,6 +7537,60 @@
         "title": "FindingReplay",
         "type": "object"
       },
+      "FinopsCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "expected": {
+            "title": "Expected"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "observed": {
+            "title": "Observed"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "passed", "detail"],
+        "title": "FinopsCheck",
+        "type": "object"
+      },
+      "FinopsSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/FinopsCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["passed", "checks", "duration_s"],
+        "title": "FinopsSelfTest",
+        "type": "object"
+      },
       "FirstBreak": {
         "additionalProperties": false,
         "properties": {
@@ -7390,6 +7679,626 @@
         },
         "required": ["call", "reason"],
         "title": "ForbiddenCall",
+        "type": "object"
+      },
+      "FpCaseCell": {
+        "properties": {
+          "correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correct"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "enum": ["refusal", "structured_output", "harness"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correct",
+          "cost_usd",
+          "latency_ms",
+          "input_tokens",
+          "output_tokens",
+          "failure"
+        ],
+        "title": "FpCaseCell",
+        "type": "object"
+      },
+      "FpCasePage": {
+        "properties": {
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/FpCaseRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "strata": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Strata",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows", "strata"],
+        "title": "FpCasePage",
+        "type": "object"
+      },
+      "FpCaseRow": {
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "n_correct": {
+            "title": "N Correct",
+            "type": "integer"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FpCaseCell"
+            },
+            "title": "Outcomes",
+            "type": "object"
+          },
+          "split": {
+            "title": "Split",
+            "type": "boolean"
+          },
+          "stratum": {
+            "title": "Stratum",
+            "type": "string"
+          }
+        },
+        "required": ["case_id", "stratum", "outcomes", "n_correct", "split"],
+        "title": "FpCaseRow",
+        "type": "object"
+      },
+      "FpConfigOut": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/SweepConfig"
+          },
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["config", "version", "spec"],
+        "title": "FpConfigOut",
+        "type": "object"
+      },
+      "FpConfigResult": {
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/SweepConfig"
+          },
+          "dominated_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dominated By",
+            "type": "array"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "estimates": {
+            "$ref": "#/components/schemas/ConfigEstimates"
+          },
+          "n_malformed": {
+            "title": "N Malformed",
+            "type": "integer"
+          },
+          "n_refusals": {
+            "title": "N Refusals",
+            "type": "integer"
+          },
+          "on_frontier": {
+            "title": "On Frontier",
+            "type": "boolean"
+          },
+          "reconciliation": {
+            "$ref": "#/components/schemas/CostReconciliation"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "slices": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Estimate"
+            },
+            "title": "Slices",
+            "type": "object"
+          },
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "config",
+          "version",
+          "spec",
+          "run_id",
+          "estimates",
+          "reconciliation",
+          "n_refusals",
+          "n_malformed",
+          "slices",
+          "on_frontier",
+          "dominated_by",
+          "duration_s"
+        ],
+        "title": "FpConfigResult",
+        "type": "object"
+      },
+      "FpOverview": {
+        "properties": {
+          "default_configs": {
+            "items": {
+              "$ref": "#/components/schemas/FpConfigOut"
+            },
+            "title": "Default Configs",
+            "type": "array"
+          },
+          "latest_sweep": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParetoSweepSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "live_available": {
+            "title": "Live Available",
+            "type": "boolean"
+          },
+          "prices": {
+            "items": {
+              "$ref": "#/components/schemas/FpPrice"
+            },
+            "title": "Prices",
+            "type": "array"
+          },
+          "prompts": {
+            "items": {
+              "$ref": "#/components/schemas/FpPrompt"
+            },
+            "title": "Prompts",
+            "type": "array"
+          },
+          "selftest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FinopsSelfTest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "simulation": {
+            "$ref": "#/components/schemas/SimulationModel"
+          },
+          "sweeps": {
+            "title": "Sweeps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "default_configs",
+          "prompts",
+          "prices",
+          "simulation",
+          "live_available",
+          "sweeps",
+          "latest_sweep",
+          "selftest"
+        ],
+        "title": "FpOverview",
+        "type": "object"
+      },
+      "FpPrice": {
+        "properties": {
+          "cache_read": {
+            "title": "Cache Read",
+            "type": "number"
+          },
+          "cache_write": {
+            "title": "Cache Write",
+            "type": "number"
+          },
+          "input": {
+            "title": "Input",
+            "type": "number"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "output": {
+            "title": "Output",
+            "type": "number"
+          },
+          "simulated_behaviour": {
+            "title": "Simulated Behaviour",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "input",
+          "output",
+          "cache_read",
+          "cache_write",
+          "simulated_behaviour"
+        ],
+        "title": "FpPrice",
+        "type": "object"
+      },
+      "FpPrompt": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "system": {
+            "title": "System",
+            "type": "string"
+          },
+          "text_hash": {
+            "title": "Text Hash",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["id", "version", "description", "text_hash", "system"],
+        "title": "FpPrompt",
+        "type": "object"
+      },
+      "FpSweepRequest": {
+        "properties": {
+          "backend": {
+            "default": "simulated",
+            "enum": ["simulated", "live"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "confidence": {
+            "default": 0.95,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.5,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "configs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SweepConfig"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Defaults to the built-in five-config grid.",
+            "title": "Configs"
+          },
+          "max_cost_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Cost Usd"
+          },
+          "n_cases": {
+            "default": 300,
+            "maximum": 380.0,
+            "minimum": 20.0,
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "n_resamples": {
+            "default": 2000,
+            "maximum": 5000.0,
+            "minimum": 200.0,
+            "title": "N Resamples",
+            "type": "integer"
+          },
+          "objective": {
+            "default": "cost_per_task",
+            "enum": ["cost_per_task", "cost_per_correct_task"],
+            "title": "Objective",
+            "type": "string"
+          },
+          "seed": {
+            "default": 7,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "splits": {
+            "items": {
+              "$ref": "#/components/schemas/Split"
+            },
+            "title": "Splits",
+            "type": "array"
+          },
+          "target": {
+            "default": 0.95,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Target",
+            "type": "number"
+          }
+        },
+        "title": "FpSweepRequest",
+        "type": "object"
+      },
+      "FpSweepView": {
+        "properties": {
+          "backend": {
+            "enum": ["simulated", "live"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "band": {
+            "items": {
+              "$ref": "#/components/schemas/FrontierBandPoint"
+            },
+            "title": "Band",
+            "type": "array"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "configs": {
+            "items": {
+              "$ref": "#/components/schemas/FpConfigResult"
+            },
+            "title": "Configs",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "dataset_name": {
+            "title": "Dataset Name",
+            "type": "string"
+          },
+          "dataset_version": {
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "frontier": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Frontier",
+            "type": "array"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "n_resamples": {
+            "title": "N Resamples",
+            "type": "integer"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/ConfigSelection"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "simulation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SimulationModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spec": {
+            "$ref": "#/components/schemas/ParetoSweepSpec"
+          },
+          "strata": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Strata",
+            "type": "object"
+          },
+          "total_cost_usd": {
+            "title": "Total Cost Usd",
+            "type": "number"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "spec",
+          "backend",
+          "simulated",
+          "simulation",
+          "dataset_name",
+          "dataset_version",
+          "dataset_fingerprint",
+          "n_cases",
+          "strata",
+          "git_sha",
+          "configs",
+          "frontier",
+          "band",
+          "confidence",
+          "n_resamples",
+          "selection",
+          "total_cost_usd",
+          "warnings",
+          "duration_s"
+        ],
+        "title": "FpSweepView",
+        "type": "object"
+      },
+      "FrontierBandPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "best_accuracy": {
+            "title": "Best Accuracy",
+            "type": "number"
+          },
+          "best_config": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Config"
+          },
+          "budget_usd": {
+            "title": "Budget Usd",
+            "type": "number"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": ["budget_usd", "best_accuracy", "best_config", "lower", "median", "upper"],
+        "title": "FrontierBandPoint",
         "type": "object"
       },
       "GatePolicy": {
@@ -9973,6 +10882,37 @@
         "title": "MinerSelfTest",
         "type": "object"
       },
+      "ModelBehaviour": {
+        "additionalProperties": false,
+        "properties": {
+          "reasoning_scale": {
+            "description": "Multiplier on the effort's reasoning-token budget.",
+            "exclusiveMinimum": 0.0,
+            "title": "Reasoning Scale",
+            "type": "number"
+          },
+          "skill": {
+            "description": "Logit-scale ability; higher answers more cases correctly.",
+            "title": "Skill",
+            "type": "number"
+          },
+          "tokens_per_s": {
+            "description": "Median output throughput.",
+            "exclusiveMinimum": 0.0,
+            "title": "Tokens Per S",
+            "type": "number"
+          },
+          "ttft_ms": {
+            "description": "Median time to first token.",
+            "exclusiveMinimum": 0.0,
+            "title": "Ttft Ms",
+            "type": "number"
+          }
+        },
+        "required": ["skill", "reasoning_scale", "ttft_ms", "tokens_per_s"],
+        "title": "ModelBehaviour",
+        "type": "object"
+      },
       "MutationOut": {
         "properties": {
           "change": {
@@ -10477,6 +11417,324 @@
         "title": "PackSummary",
         "type": "object"
       },
+      "PairedComparison": {
+        "additionalProperties": false,
+        "description": "``b`` relative to ``a`` on the cases both graded.",
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "accuracy_delta": {
+            "title": "Accuracy Delta",
+            "type": "number"
+          },
+          "accuracy_delta_lower": {
+            "title": "Accuracy Delta Lower",
+            "type": "number"
+          },
+          "accuracy_delta_upper": {
+            "title": "Accuracy Delta Upper",
+            "type": "number"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "cost_per_task_delta": {
+            "title": "Cost Per Task Delta",
+            "type": "number"
+          },
+          "cost_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Ratio"
+          },
+          "mcnemar_p": {
+            "title": "Mcnemar P",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "only_a_correct": {
+            "title": "Only A Correct",
+            "type": "integer"
+          },
+          "only_b_correct": {
+            "title": "Only B Correct",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "n",
+          "accuracy_delta",
+          "accuracy_delta_lower",
+          "accuracy_delta_upper",
+          "mcnemar_p",
+          "only_a_correct",
+          "only_b_correct",
+          "cost_per_task_delta",
+          "cost_ratio"
+        ],
+        "title": "PairedComparison",
+        "type": "object"
+      },
+      "ParetoSweepSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation": {
+            "$ref": "#/components/schemas/AllocationMethod",
+            "default": "proportional"
+          },
+          "backend": {
+            "default": "simulated",
+            "enum": ["simulated", "live"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 8,
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "confidence": {
+            "default": 0.95,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.5,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "configs": {
+            "default": [
+              {
+                "effort": "high",
+                "id": "large-high",
+                "label": "Large \u00b7 standard \u00b7 high",
+                "max_tokens": 16000,
+                "model": "claude-opus-5-5",
+                "prompt": "standard"
+              },
+              {
+                "effort": "low",
+                "id": "large-low",
+                "label": "Large \u00b7 standard \u00b7 low",
+                "max_tokens": 16000,
+                "model": "claude-opus-5-5",
+                "prompt": "standard"
+              },
+              {
+                "effort": "low",
+                "id": "mid-checklist",
+                "label": "Mid \u00b7 checklist \u00b7 low",
+                "max_tokens": 16000,
+                "model": "claude-sonnet-5-5",
+                "prompt": "checklist"
+              },
+              {
+                "effort": "medium",
+                "id": "mid-lean",
+                "label": "Mid \u00b7 lean \u00b7 medium",
+                "max_tokens": 16000,
+                "model": "claude-sonnet-5-5",
+                "prompt": "lean"
+              },
+              {
+                "id": "small-lean",
+                "label": "Small \u00b7 lean",
+                "max_tokens": 16000,
+                "model": "claude-haiku-5-5",
+                "prompt": "lean"
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SweepConfig"
+            },
+            "title": "Configs",
+            "type": "array"
+          },
+          "dataset": {
+            "default": "procurement-golden",
+            "title": "Dataset",
+            "type": "string"
+          },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "max_cost_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Hard spend cap for a live sweep (required for live).",
+            "title": "Max Cost Usd"
+          },
+          "n_cases": {
+            "default": 300,
+            "maximum": 5000.0,
+            "minimum": 10.0,
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "n_resamples": {
+            "default": 2000,
+            "maximum": 20000.0,
+            "minimum": 200.0,
+            "title": "N Resamples",
+            "type": "integer"
+          },
+          "objective": {
+            "default": "cost_per_task",
+            "enum": ["cost_per_task", "cost_per_correct_task"],
+            "title": "Objective",
+            "type": "string"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "splits": {
+            "default": ["dev", "test"],
+            "items": {
+              "$ref": "#/components/schemas/Split"
+            },
+            "title": "Splits",
+            "type": "array"
+          },
+          "target": {
+            "default": 0.95,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Target",
+            "type": "number"
+          }
+        },
+        "title": "ParetoSweepSpec",
+        "type": "object"
+      },
+      "ParetoSweepSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "enum": ["simulated", "live"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "chosen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chosen"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "frontier": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Frontier",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "n_cases": {
+            "title": "N Cases",
+            "type": "integer"
+          },
+          "n_configs": {
+            "title": "N Configs",
+            "type": "integer"
+          },
+          "naive_choice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Naive Choice"
+          },
+          "naive_is_unsafe": {
+            "title": "Naive Is Unsafe",
+            "type": "boolean"
+          },
+          "reconciled": {
+            "title": "Reconciled",
+            "type": "boolean"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "target": {
+            "title": "Target",
+            "type": "number"
+          },
+          "total_cost_usd": {
+            "title": "Total Cost Usd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "backend",
+          "simulated",
+          "dataset",
+          "n_cases",
+          "n_configs",
+          "target",
+          "chosen",
+          "naive_choice",
+          "naive_is_unsafe",
+          "frontier",
+          "total_cost_usd",
+          "reconciled"
+        ],
+        "title": "ParetoSweepSummary",
+        "type": "object"
+      },
       "PersistentRule": {
         "additionalProperties": false,
         "properties": {
@@ -10715,6 +11973,31 @@
         },
         "required": ["breakable", "witnesses", "of"],
         "title": "Prediction",
+        "type": "object"
+      },
+      "PriceQuote": {
+        "additionalProperties": false,
+        "description": "USD per million tokens, as read from the price book when the run was reconciled.",
+        "properties": {
+          "cache_read": {
+            "title": "Cache Read",
+            "type": "number"
+          },
+          "cache_write": {
+            "title": "Cache Write",
+            "type": "number"
+          },
+          "input": {
+            "title": "Input",
+            "type": "number"
+          },
+          "output": {
+            "title": "Output",
+            "type": "number"
+          }
+        },
+        "required": ["input", "output", "cache_read", "cache_write"],
+        "title": "PriceQuote",
         "type": "object"
       },
       "ProbeFinding": {
@@ -13409,6 +14692,43 @@
         "title": "SearchResult",
         "type": "object"
       },
+      "SelectionRejection": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "title": "Accuracy",
+            "type": "number"
+          },
+          "cases_needed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Graded cases at which the lower bound would clear the target if the observed accuracy held; None when the point estimate itself is below target.",
+            "title": "Cases Needed"
+          },
+          "config_id": {
+            "title": "Config Id",
+            "type": "string"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "reason": {
+            "enum": ["no_graded_cases", "point_below_target", "lower_bound_below_target"],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": ["config_id", "reason", "accuracy", "lower", "cases_needed"],
+        "title": "SelectionRejection",
+        "type": "object"
+      },
       "SelfTestCheck": {
         "additionalProperties": false,
         "properties": {
@@ -13573,6 +14893,121 @@
         },
         "required": ["case_id"],
         "title": "SimulateIn",
+        "type": "object"
+      },
+      "SimulationModel": {
+        "additionalProperties": false,
+        "description": "The full set of behavioural assumptions behind a simulated sweep.",
+        "properties": {
+          "case_effect_sd": {
+            "minimum": 0.0,
+            "title": "Case Effect Sd",
+            "type": "number"
+          },
+          "category_offset": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Category Offset",
+            "type": "object"
+          },
+          "difficulty_offset": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Difficulty Offset",
+            "type": "object"
+          },
+          "difficulty_reasoning_scale": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Difficulty Reasoning Scale",
+            "type": "object"
+          },
+          "effort_bonus": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Effort Bonus",
+            "type": "object"
+          },
+          "effort_reasoning_tokens": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Effort Reasoning Tokens",
+            "type": "object"
+          },
+          "latency_sd": {
+            "description": "Log-normal sd of latency.",
+            "minimum": 0.0,
+            "title": "Latency Sd",
+            "type": "number"
+          },
+          "models": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelBehaviour"
+            },
+            "title": "Models",
+            "type": "object"
+          },
+          "prompt_bonus": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Prompt Bonus",
+            "type": "object"
+          },
+          "prompt_malformed_rate": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Prompt Malformed Rate",
+            "type": "object"
+          },
+          "reasoning_sd": {
+            "description": "Log-normal sd of reasoning tokens.",
+            "minimum": 0.0,
+            "title": "Reasoning Sd",
+            "type": "number"
+          },
+          "refusal_rate": {
+            "description": "Share of wrong answers that are refusals.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Refusal Rate",
+            "type": "number"
+          },
+          "rho": {
+            "description": "Correlation of correctness draws across configs.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rho",
+            "type": "number"
+          },
+          "version": {
+            "default": "sim-v1",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "models",
+          "effort_bonus",
+          "effort_reasoning_tokens",
+          "prompt_bonus",
+          "prompt_malformed_rate",
+          "difficulty_offset",
+          "difficulty_reasoning_scale",
+          "category_offset",
+          "case_effect_sd",
+          "rho",
+          "refusal_rate",
+          "reasoning_sd",
+          "latency_sd"
+        ],
+        "title": "SimulationModel",
         "type": "object"
       },
       "SimulationOut": {
@@ -14198,6 +15633,56 @@
         },
         "required": ["turn", "at_risk", "events", "censored", "survival", "lower", "upper"],
         "title": "SurvivalPoint",
+        "type": "object"
+      },
+      "SweepConfig": {
+        "additionalProperties": false,
+        "description": "One point in the configuration space.",
+        "properties": {
+          "effort": {
+            "anyOf": [
+              {
+                "enum": ["low", "medium", "high", "xhigh", "max"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effort"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_\\-]{1,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "max_tokens": {
+            "default": 16000,
+            "maximum": 128000.0,
+            "minimum": 256.0,
+            "title": "Max Tokens",
+            "type": "integer"
+          },
+          "model": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Model",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "PromptVariant id.",
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "model", "prompt"],
+        "title": "SweepConfig",
         "type": "object"
       },
       "Target": {
@@ -16798,6 +18283,503 @@
         },
         "summary": "Get Task",
         "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/finops-pareto/overview": {
+      "get": {
+        "operationId": "get_overview_api_v1_finops_pareto_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FpOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_finops_pareto_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinopsSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/selftest/run": {
+      "post": {
+        "operationId": "post_selftest_api_v1_finops_pareto_selftest_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinopsSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Post Selftest",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps": {
+      "get": {
+        "operationId": "get_sweeps_api_v1_finops_pareto_sweeps_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ParetoSweepSummary"
+                  },
+                  "title": "Response Get Sweeps Api V1 Finops Pareto Sweeps Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Sweeps",
+        "tags": ["finops-pareto"]
+      },
+      "post": {
+        "operationId": "post_sweep_api_v1_finops_pareto_sweeps_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FpSweepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FpSweepView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Sweep",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}": {
+      "get": {
+        "operationId": "get_sweep_api_v1_finops_pareto_sweeps__sweep_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FpSweepView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Sweep",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/cases": {
+      "get": {
+        "operationId": "get_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "show",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": ["all", "split", "all_wrong", "failures"],
+              "title": "Show",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stratum",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stratum"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wrong_for",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 48,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wrong For"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FpCasePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Cases",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/cases.csv": {
+      "get": {
+        "operationId": "export_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_csv_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Cases",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.csv": {
+      "get": {
+        "operationId": "export_csv_api_v1_finops_pareto_sweeps__sweep_id__frontier_csv_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Csv",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.json": {
+      "get": {
+        "operationId": "export_json_api_v1_finops_pareto_sweeps__sweep_id__frontier_json_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Json",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.png": {
+      "get": {
+        "operationId": "export_png_api_v1_finops_pareto_sweeps__sweep_id__frontier_png_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Png",
+        "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/finops-pareto/sweeps/{sweep_id}/select": {
+      "get": {
+        "operationId": "get_selection_api_v1_finops_pareto_sweeps__sweep_id__select_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "pattern": "^fp-[0-9a-f]{12}$",
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "target",
+            "required": false,
+            "schema": {
+              "default": 0.95,
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "title": "Target",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "objective",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["cost_per_task", "cost_per_correct_task"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Objective"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigSelection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Selection",
+        "tags": ["finops-pareto"]
       }
     },
     "/api/v1/golden/baselines": {

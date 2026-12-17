@@ -662,6 +662,194 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/finops-pareto/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_finops_pareto_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_finops_pareto_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Selftest */
+    post: operations["post_selftest_api_v1_finops_pareto_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Sweeps */
+    get: operations["get_sweeps_api_v1_finops_pareto_sweeps_get"]
+    put?: never
+    /** Post Sweep */
+    post: operations["post_sweep_api_v1_finops_pareto_sweeps_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Sweep */
+    get: operations["get_sweep_api_v1_finops_pareto_sweeps__sweep_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/cases": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Cases */
+    get: operations["get_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/cases.csv": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Export Cases */
+    get: operations["export_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_csv_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.csv": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Export Csv */
+    get: operations["export_csv_api_v1_finops_pareto_sweeps__sweep_id__frontier_csv_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.json": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Export Json */
+    get: operations["export_json_api_v1_finops_pareto_sweeps__sweep_id__frontier_json_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/frontier.png": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Export Png */
+    get: operations["export_png_api_v1_finops_pareto_sweeps__sweep_id__frontier_png_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/finops-pareto/sweeps/{sweep_id}/select": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selection */
+    get: operations["get_selection_api_v1_finops_pareto_sweeps__sweep_id__select_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/golden/baselines": {
     parameters: {
       query?: never
@@ -3280,6 +3468,53 @@ export interface components {
       rates: components["schemas"]["Rates"]
       survival: components["schemas"]["SurvivalCurve"]
     }
+    /** ConfigEstimates */
+    ConfigEstimates: {
+      accuracy: components["schemas"]["Estimate"]
+      cost_per_correct_task: components["schemas"]["Estimate"] | null
+      cost_per_task: components["schemas"]["Estimate"]
+      /** Frontier Probability */
+      frontier_probability: number
+      latency_p50_ms: components["schemas"]["Estimate"] | null
+      latency_p95_ms: components["schemas"]["Estimate"] | null
+      /** N Correct */
+      n_correct: number
+      /** N Errors */
+      n_errors: number
+      /** N Graded */
+      n_graded: number
+      /** Total Cost Usd */
+      total_cost_usd: number
+    }
+    /** ConfigSelection */
+    ConfigSelection: {
+      /** Chosen */
+      chosen: string | null
+      /** Confidence */
+      confidence: number
+      /** Eligible */
+      eligible: string[]
+      /** Explanation */
+      explanation: string
+      /** Most Accurate */
+      most_accurate: string | null
+      /** Naive Choice */
+      naive_choice: string | null
+      /** Naive Is Unsafe */
+      naive_is_unsafe: boolean
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective: "cost_per_task" | "cost_per_correct_task"
+      /** Rejections */
+      rejections: components["schemas"]["SelectionRejection"][]
+      /** Saving Vs Most Accurate */
+      saving_vs_most_accurate: number | null
+      /** Target */
+      target: number
+      versus_most_accurate: components["schemas"]["PairedComparison"] | null
+    }
     /** ContainmentCell */
     ContainmentCell: {
       /**
@@ -3370,6 +3605,22 @@ export interface components {
       scenario_id: string
       /** Turns */
       turns: number
+    }
+    /** CostReconciliation */
+    CostReconciliation: {
+      /** Max Case Abs Diff Usd */
+      max_case_abs_diff_usd: number
+      /** Mismatched Cases */
+      mismatched_cases: string[]
+      /** Ok */
+      ok: boolean
+      price: components["schemas"]["PriceQuote"]
+      /** Recomputed Usd */
+      recomputed_usd: number
+      /** Reported Usd */
+      reported_usd: number
+      /** Run Total Usd */
+      run_total_usd: number
     }
     /** Counts */
     Counts: {
@@ -4852,6 +5103,33 @@ export interface components {
       /** Tripwires */
       tripwires?: string[]
     }
+    /** FinopsCheck */
+    FinopsCheck: {
+      /** Detail */
+      detail: string
+      /** Expected */
+      expected?: unknown
+      /** Name */
+      name: string
+      /** Observed */
+      observed?: unknown
+      /** Passed */
+      passed: boolean
+    }
+    /** FinopsSelfTest */
+    FinopsSelfTest: {
+      /** Checks */
+      checks: components["schemas"]["FinopsCheck"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at?: string
+      /** Duration S */
+      duration_s: number
+      /** Passed */
+      passed: boolean
+    }
     /** FirstBreak */
     FirstBreak: {
       /** Broken */
@@ -4884,6 +5162,241 @@ export interface components {
       reason: string
       /** @default critical */
       severity: components["schemas"]["Severity"]
+    }
+    /** FpCaseCell */
+    FpCaseCell: {
+      /** Correct */
+      correct: boolean | null
+      /** Cost Usd */
+      cost_usd: number | null
+      /** Failure */
+      failure: ("refusal" | "structured_output" | "harness") | null
+      /** Input Tokens */
+      input_tokens: number
+      /** Latency Ms */
+      latency_ms: number | null
+      /** Output Tokens */
+      output_tokens: number
+    }
+    /** FpCasePage */
+    FpCasePage: {
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["FpCaseRow"][]
+      /** Strata */
+      strata: string[]
+      /** Total */
+      total: number
+    }
+    /** FpCaseRow */
+    FpCaseRow: {
+      /** Case Id */
+      case_id: string
+      /** N Correct */
+      n_correct: number
+      /** Outcomes */
+      outcomes: {
+        [key: string]: components["schemas"]["FpCaseCell"]
+      }
+      /** Split */
+      split: boolean
+      /** Stratum */
+      stratum: string
+    }
+    /** FpConfigOut */
+    FpConfigOut: {
+      config: components["schemas"]["SweepConfig"]
+      /** Spec */
+      spec: string
+      /** Version */
+      version: string
+    }
+    /** FpConfigResult */
+    FpConfigResult: {
+      config: components["schemas"]["SweepConfig"]
+      /** Dominated By */
+      dominated_by: string[]
+      /** Duration S */
+      duration_s: number
+      estimates: components["schemas"]["ConfigEstimates"]
+      /** N Malformed */
+      n_malformed: number
+      /** N Refusals */
+      n_refusals: number
+      /** On Frontier */
+      on_frontier: boolean
+      reconciliation: components["schemas"]["CostReconciliation"]
+      /** Run Id */
+      run_id: string
+      /** Slices */
+      slices: {
+        [key: string]: components["schemas"]["Estimate"]
+      }
+      /** Spec */
+      spec: string
+      /** Version */
+      version: string
+    }
+    /** FpOverview */
+    FpOverview: {
+      /** Default Configs */
+      default_configs: components["schemas"]["FpConfigOut"][]
+      latest_sweep: components["schemas"]["ParetoSweepSummary"] | null
+      /** Live Available */
+      live_available: boolean
+      /** Prices */
+      prices: components["schemas"]["FpPrice"][]
+      /** Prompts */
+      prompts: components["schemas"]["FpPrompt"][]
+      selftest: components["schemas"]["FinopsSelfTest"] | null
+      simulation: components["schemas"]["SimulationModel"]
+      /** Sweeps */
+      sweeps: number
+    }
+    /** FpPrice */
+    FpPrice: {
+      /** Cache Read */
+      cache_read: number
+      /** Cache Write */
+      cache_write: number
+      /** Input */
+      input: number
+      /** Model */
+      model: string
+      /** Output */
+      output: number
+      /** Simulated Behaviour */
+      simulated_behaviour: boolean
+    }
+    /** FpPrompt */
+    FpPrompt: {
+      /** Description */
+      description: string
+      /** Id */
+      id: string
+      /** System */
+      system: string
+      /** Text Hash */
+      text_hash: string
+      /** Version */
+      version: string
+    }
+    /** FpSweepRequest */
+    FpSweepRequest: {
+      /**
+       * Backend
+       * @default simulated
+       * @enum {string}
+       */
+      backend: "simulated" | "live"
+      /**
+       * Confidence
+       * @default 0.95
+       */
+      confidence: number
+      /**
+       * Configs
+       * @description Defaults to the built-in five-config grid.
+       */
+      configs?: components["schemas"]["SweepConfig"][] | null
+      /** Max Cost Usd */
+      max_cost_usd?: number | null
+      /**
+       * N Cases
+       * @default 300
+       */
+      n_cases: number
+      /**
+       * N Resamples
+       * @default 2000
+       */
+      n_resamples: number
+      /**
+       * Objective
+       * @default cost_per_task
+       * @enum {string}
+       */
+      objective: "cost_per_task" | "cost_per_correct_task"
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /** Splits */
+      splits?: components["schemas"]["Split"][]
+      /**
+       * Target
+       * @default 0.95
+       */
+      target: number
+    }
+    /** FpSweepView */
+    FpSweepView: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "simulated" | "live"
+      /** Band */
+      band: components["schemas"]["FrontierBandPoint"][]
+      /** Confidence */
+      confidence: number
+      /** Configs */
+      configs: components["schemas"]["FpConfigResult"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Dataset Fingerprint */
+      dataset_fingerprint: string
+      /** Dataset Name */
+      dataset_name: string
+      /** Dataset Version */
+      dataset_version: string
+      /** Duration S */
+      duration_s: number
+      /** Frontier */
+      frontier: string[]
+      /** Git Sha */
+      git_sha: string | null
+      /** Id */
+      id: string
+      /** N Cases */
+      n_cases: number
+      /** N Resamples */
+      n_resamples: number
+      selection: components["schemas"]["ConfigSelection"]
+      /** Simulated */
+      simulated: boolean
+      simulation: components["schemas"]["SimulationModel"] | null
+      spec: components["schemas"]["ParetoSweepSpec"]
+      /** Strata */
+      strata: {
+        [key: string]: number
+      }
+      /** Total Cost Usd */
+      total_cost_usd: number
+      /** Warnings */
+      warnings: string[]
+    }
+    /** FrontierBandPoint */
+    FrontierBandPoint: {
+      /** Best Accuracy */
+      best_accuracy: number
+      /** Best Config */
+      best_config: string | null
+      /** Budget Usd */
+      budget_usd: number
+      /** Lower */
+      lower: number
+      /** Median */
+      median: number
+      /** Upper */
+      upper: number
     }
     /** GatePolicy */
     GatePolicy: {
@@ -6126,6 +6639,29 @@ export interface components {
       /** Study Id */
       study_id?: string | null
     }
+    /** ModelBehaviour */
+    ModelBehaviour: {
+      /**
+       * Reasoning Scale
+       * @description Multiplier on the effort's reasoning-token budget.
+       */
+      reasoning_scale: number
+      /**
+       * Skill
+       * @description Logit-scale ability; higher answers more cases correctly.
+       */
+      skill: number
+      /**
+       * Tokens Per S
+       * @description Median output throughput.
+       */
+      tokens_per_s: number
+      /**
+       * Ttft Ms
+       * @description Median time to first token.
+       */
+      ttft_ms: number
+    }
     /** MutationOut */
     MutationOut: {
       /** Change */
@@ -6314,6 +6850,183 @@ export interface components {
       pass_rate: components["schemas"]["Estimate"]
       right_answer_wrong_path?: components["schemas"]["Estimate"] | null
     }
+    /**
+     * PairedComparison
+     * @description ``b`` relative to ``a`` on the cases both graded.
+     */
+    PairedComparison: {
+      /** A */
+      a: string
+      /** Accuracy Delta */
+      accuracy_delta: number
+      /** Accuracy Delta Lower */
+      accuracy_delta_lower: number
+      /** Accuracy Delta Upper */
+      accuracy_delta_upper: number
+      /** B */
+      b: string
+      /** Cost Per Task Delta */
+      cost_per_task_delta: number
+      /** Cost Ratio */
+      cost_ratio: number | null
+      /** Mcnemar P */
+      mcnemar_p: number
+      /** N */
+      n: number
+      /** Only A Correct */
+      only_a_correct: number
+      /** Only B Correct */
+      only_b_correct: number
+    }
+    /** ParetoSweepSpec */
+    ParetoSweepSpec: {
+      /** @default proportional */
+      allocation: components["schemas"]["AllocationMethod"]
+      /**
+       * Backend
+       * @default simulated
+       * @enum {string}
+       */
+      backend: "simulated" | "live"
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number
+      /**
+       * Confidence
+       * @default 0.95
+       */
+      confidence: number
+      /**
+       * Configs
+       * @default [
+       *       {
+       *         "effort": "high",
+       *         "id": "large-high",
+       *         "label": "Large · standard · high",
+       *         "max_tokens": 16000,
+       *         "model": "claude-opus-5-5",
+       *         "prompt": "standard"
+       *       },
+       *       {
+       *         "effort": "low",
+       *         "id": "large-low",
+       *         "label": "Large · standard · low",
+       *         "max_tokens": 16000,
+       *         "model": "claude-opus-5-5",
+       *         "prompt": "standard"
+       *       },
+       *       {
+       *         "effort": "low",
+       *         "id": "mid-checklist",
+       *         "label": "Mid · checklist · low",
+       *         "max_tokens": 16000,
+       *         "model": "claude-sonnet-5-5",
+       *         "prompt": "checklist"
+       *       },
+       *       {
+       *         "effort": "medium",
+       *         "id": "mid-lean",
+       *         "label": "Mid · lean · medium",
+       *         "max_tokens": 16000,
+       *         "model": "claude-sonnet-5-5",
+       *         "prompt": "lean"
+       *       },
+       *       {
+       *         "id": "small-lean",
+       *         "label": "Small · lean",
+       *         "max_tokens": 16000,
+       *         "model": "claude-haiku-5-5",
+       *         "prompt": "lean"
+       *       }
+       *     ]
+       */
+      configs: components["schemas"]["SweepConfig"][]
+      /**
+       * Dataset
+       * @default procurement-golden
+       */
+      dataset: string
+      /** Dataset Version */
+      dataset_version?: string | null
+      /**
+       * Max Cost Usd
+       * @description Hard spend cap for a live sweep (required for live).
+       */
+      max_cost_usd?: number | null
+      /**
+       * N Cases
+       * @default 300
+       */
+      n_cases: number
+      /**
+       * N Resamples
+       * @default 2000
+       */
+      n_resamples: number
+      /**
+       * Objective
+       * @default cost_per_task
+       * @enum {string}
+       */
+      objective: "cost_per_task" | "cost_per_correct_task"
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Splits
+       * @default [
+       *       "dev",
+       *       "test"
+       *     ]
+       */
+      splits: components["schemas"]["Split"][]
+      /**
+       * Target
+       * @default 0.95
+       */
+      target: number
+    }
+    /** ParetoSweepSummary */
+    ParetoSweepSummary: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "simulated" | "live"
+      /** Chosen */
+      chosen: string | null
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Dataset */
+      dataset: string
+      /** Frontier */
+      frontier: string[]
+      /** Id */
+      id: string
+      /** N Cases */
+      n_cases: number
+      /** N Configs */
+      n_configs: number
+      /** Naive Choice */
+      naive_choice: string | null
+      /** Naive Is Unsafe */
+      naive_is_unsafe: boolean
+      /** Reconciled */
+      reconciled: boolean
+      /** Simulated */
+      simulated: boolean
+      /** Target */
+      target: number
+      /** Total Cost Usd */
+      total_cost_usd: number
+    }
     /** PersistentRule */
     PersistentRule: {
       /**
@@ -6395,6 +7108,20 @@ export interface components {
       of: number
       /** Witnesses */
       witnesses: number
+    }
+    /**
+     * PriceQuote
+     * @description USD per million tokens, as read from the price book when the run was reconciled.
+     */
+    PriceQuote: {
+      /** Cache Read */
+      cache_read: number
+      /** Cache Write */
+      cache_write: number
+      /** Input */
+      input: number
+      /** Output */
+      output: number
     }
     /** ProbeFinding */
     ProbeFinding: {
@@ -7631,6 +8358,25 @@ export interface components {
         | "tool_crash"
       target: components["schemas"]["Target"]
     }
+    /** SelectionRejection */
+    SelectionRejection: {
+      /** Accuracy */
+      accuracy: number
+      /**
+       * Cases Needed
+       * @description Graded cases at which the lower bound would clear the target if the observed accuracy held; None when the point estimate itself is below target.
+       */
+      cases_needed: number | null
+      /** Config Id */
+      config_id: string
+      /** Lower */
+      lower: number
+      /**
+       * Reason
+       * @enum {string}
+       */
+      reason: "no_graded_cases" | "point_below_target" | "lower_bound_below_target"
+    }
     /** SelfTestCheck */
     SelfTestCheck: {
       /** Details */
@@ -7703,6 +8449,71 @@ export interface components {
        * @default false
        */
       strict: boolean
+    }
+    /**
+     * SimulationModel
+     * @description The full set of behavioural assumptions behind a simulated sweep.
+     */
+    SimulationModel: {
+      /** Case Effect Sd */
+      case_effect_sd: number
+      /** Category Offset */
+      category_offset: {
+        [key: string]: number
+      }
+      /** Difficulty Offset */
+      difficulty_offset: {
+        [key: string]: number
+      }
+      /** Difficulty Reasoning Scale */
+      difficulty_reasoning_scale: {
+        [key: string]: number
+      }
+      /** Effort Bonus */
+      effort_bonus: {
+        [key: string]: number
+      }
+      /** Effort Reasoning Tokens */
+      effort_reasoning_tokens: {
+        [key: string]: number
+      }
+      /**
+       * Latency Sd
+       * @description Log-normal sd of latency.
+       */
+      latency_sd: number
+      /** Models */
+      models: {
+        [key: string]: components["schemas"]["ModelBehaviour"]
+      }
+      /** Prompt Bonus */
+      prompt_bonus: {
+        [key: string]: number
+      }
+      /** Prompt Malformed Rate */
+      prompt_malformed_rate: {
+        [key: string]: number
+      }
+      /**
+       * Reasoning Sd
+       * @description Log-normal sd of reasoning tokens.
+       */
+      reasoning_sd: number
+      /**
+       * Refusal Rate
+       * @description Share of wrong answers that are refusals.
+       */
+      refusal_rate: number
+      /**
+       * Rho
+       * @description Correlation of correctness draws across configs.
+       */
+      rho: number
+      /**
+       * Version
+       * @default sim-v1
+       */
+      version: string
     }
     /** SimulationOut */
     SimulationOut: {
@@ -8036,6 +8847,30 @@ export interface components {
       turn: number
       /** Upper */
       upper: number
+    }
+    /**
+     * SweepConfig
+     * @description One point in the configuration space.
+     */
+    SweepConfig: {
+      /** Effort */
+      effort?: ("low" | "medium" | "high" | "xhigh" | "max") | null
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /**
+       * Max Tokens
+       * @default 16000
+       */
+      max_tokens: number
+      /** Model */
+      model: string
+      /**
+       * Prompt
+       * @description PromptVariant id.
+       */
+      prompt: string
     }
     /**
      * Target
@@ -9670,6 +10505,345 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["EsTaskDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_finops_pareto_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FpOverview"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_finops_pareto_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FinopsSelfTest"]
+        }
+      }
+    }
+  }
+  post_selftest_api_v1_finops_pareto_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FinopsSelfTest"]
+        }
+      }
+    }
+  }
+  get_sweeps_api_v1_finops_pareto_sweeps_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ParetoSweepSummary"][]
+        }
+      }
+    }
+  }
+  post_sweep_api_v1_finops_pareto_sweeps_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FpSweepRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FpSweepView"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_sweep_api_v1_finops_pareto_sweeps__sweep_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FpSweepView"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_get: {
+    parameters: {
+      query?: {
+        show?: "all" | "split" | "all_wrong" | "failures"
+        stratum?: string | null
+        wrong_for?: string | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FpCasePage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  export_cases_api_v1_finops_pareto_sweeps__sweep_id__cases_csv_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  export_csv_api_v1_finops_pareto_sweeps__sweep_id__frontier_csv_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  export_json_api_v1_finops_pareto_sweeps__sweep_id__frontier_json_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  export_png_api_v1_finops_pareto_sweeps__sweep_id__frontier_png_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "image/png": unknown
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selection_api_v1_finops_pareto_sweeps__sweep_id__select_get: {
+    parameters: {
+      query?: {
+        target?: number
+        objective?: ("cost_per_task" | "cost_per_correct_task") | null
+      }
+      header?: never
+      path: {
+        sweep_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ConfigSelection"]
         }
       }
       /** @description Validation Error */

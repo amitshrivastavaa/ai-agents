@@ -12,6 +12,7 @@ from evals_api.routers import (
     chaos_harness,
     disagreement_miner,
     exec_sandbox,
+    finops_pareto,
     golden,
     health,
     memory_eval,
@@ -52,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redteam_fuzzer.router,
         exec_sandbox.router,
         disagreement_miner.router,
+        finops_pareto.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

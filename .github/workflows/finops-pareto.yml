@@ -1,0 +1,62 @@
+name: finops-pareto
+
+# Project 09: run the planted-truth self-test (exact costs and accuracies must
+# be recovered, the dominated config excluded, selection must use the CI lower
+# bound and refuse the config that only clears the target on its point
+# estimate, mis-billing must fail reconciliation, the live spend cap must hold),
+# then an offline sweep whose frontier exports are uploaded and summarised.
+# Offline: the sweep uses the simulated backend, labelled as such in every
+# export; no API key is needed or used.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p01-golden-dataset/**"
+      - "evals/projects/p09-finops-pareto/**"
+      - ".github/workflows/finops-pareto.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finops-pareto-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finops:
+    name: Self-test + offline sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/finops-pareto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Self-test (13 checks)
+        run: uv run finops-pareto selftest
+      - name: Offline sweep (simulated backend)
+        run: |
+          uv run finops-pareto sweep --out "$RUNNER_TEMP/frontier"
+          {
+            echo "## FinOps Pareto — simulated sweep (method check, not model results)"
+            echo '```'
+            uv run finops-pareto frontier
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finops-pareto-frontier
+          path: ${{ runner.temp }}/frontier
+          if-no-files-found: ignore
