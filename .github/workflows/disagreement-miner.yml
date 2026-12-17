@@ -1,0 +1,61 @@
+name: disagreement-miner
+
+# Project 08: run the miner's self-test (the planted rubric gaps must each be
+# found in one cluster and fixed on held-out items with a lift whose interval
+# excludes zero; the contested criterion must be routed to people; the gate
+# must reject harmful and noise revisions; no leakage; deterministic), then a
+# full offline study whose disagreement rows are uploaded for inspection.
+# Offline: the rubric-executor judge and the simulated panel need no API key.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/procurement_assistant/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p08-disagreement-miner/**"
+      - ".github/workflows/disagreement-miner.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disagreement-miner-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  miner:
+    name: Self-test + offline study
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/disagreement-miner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Self-test (10 checks)
+        run: uv run disagreement-miner selftest
+      - name: Offline study
+        run: |
+          uv run disagreement-miner study | tee "$RUNNER_TEMP/study.json"
+          id=$(uv run python -c "import json,sys; print(json.load(open(sys.argv[1]))['id'])" "$RUNNER_TEMP/study.json")
+          uv run disagreement-miner export disagreements "$id" --out "$RUNNER_TEMP/disagreements.csv"
+          uv run disagreement-miner rubric --study "$id" > "$RUNNER_TEMP/rubric.md"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: disagreement-miner-study
+          path: |
+            ${{ runner.temp }}/study.json
+            ${{ runner.temp }}/disagreements.csv
+            ${{ runner.temp }}/rubric.md
+          if-no-files-found: ignore

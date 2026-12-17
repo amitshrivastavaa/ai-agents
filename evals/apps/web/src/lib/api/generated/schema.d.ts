@@ -150,6 +150,284 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/disagreement-miner/datasets": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Datasets */
+    get: operations["get_datasets_api_v1_disagreement_miner_datasets_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/datasets/ingest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Post Ingest
+     * @description Import labels. Rows that cannot be read are skipped and listed, not fatal.
+     */
+    post: operations["post_ingest_api_v1_disagreement_miner_datasets_ingest_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/datasets/synthetic": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Post Synthetic
+     * @description Build the synthetic set: generated replies and a simulated five-person panel.
+     */
+    post: operations["post_synthetic_api_v1_disagreement_miner_datasets_synthetic_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/datasets/{labelset_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Dataset */
+    get: operations["get_dataset_api_v1_disagreement_miner_datasets__labelset_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/datasets/{labelset_id}/export": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Dataset Export */
+    get: operations["get_dataset_export_api_v1_disagreement_miner_datasets__labelset_id__export_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_disagreement_miner_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_disagreement_miner_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Miner Selftest
+     * @description Planted gaps found and fixed, contested routed, gate holds, no leakage (~10 s).
+     */
+    post: operations["run_miner_selftest_api_v1_disagreement_miner_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Studies */
+    get: operations["get_studies_api_v1_disagreement_miner_studies_get"]
+    put?: never
+    /**
+     * Post Study
+     * @description Run a study (the offline default takes a few seconds).
+     */
+    post: operations["post_study_api_v1_disagreement_miner_studies_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Study */
+    get: operations["get_study_api_v1_disagreement_miner_studies__study_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}/clusters/{cluster_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Cluster */
+    get: operations["get_cluster_api_v1_disagreement_miner_studies__study_id__clusters__cluster_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}/disagreements": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Disagreements
+     * @description Every cell where the judge (v1 or final) and the experts differ, worst first.
+     */
+    get: operations["get_disagreements_api_v1_disagreement_miner_studies__study_id__disagreements_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}/export.csv": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Study Export
+     * @description The disagreement explorer as CSV.
+     */
+    get: operations["get_study_export_api_v1_disagreement_miner_studies__study_id__export_csv_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}/item": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Study Item
+     * @description One item side by side: what each annotator said, what the judge said under v1
+     *     and under the final rubric, and the prompt each rubric produces.
+     */
+    get: operations["get_study_item_api_v1_disagreement_miner_studies__study_id__item_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/disagreement-miner/studies/{study_id}/proposals": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Proposals */
+    get: operations["get_proposals_api_v1_disagreement_miner_studies__study_id__proposals_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/exec-sandbox/dataset": {
     parameters: {
       query?: never
@@ -1395,6 +1673,21 @@ export interface components {
      * @enum {string}
      */
     AllocationMethod: "proportional" | "equal" | "neyman"
+    /** AnnotatorStats */
+    AnnotatorStats: {
+      /** Agreement With Others */
+      agreement_with_others: number | null
+      /** Annotator Id */
+      annotator_id: string
+      /** Flagged */
+      flagged: boolean
+      /** Kappa With Judge */
+      kappa_with_judge: number | null
+      /** Kappa With Others */
+      kappa_with_others: number | null
+      /** Labels */
+      labels: number
+    }
     /**
      * AnswerType
      * @enum {string}
@@ -2817,6 +3110,23 @@ export interface components {
       /** N Unreplayable */
       n_unreplayable: number
     }
+    /** Clause */
+    Clause: {
+      /**
+       * Effect
+       * @enum {integer}
+       */
+      effect: 0 | 1
+      /** Id */
+      id: string
+      /**
+       * Origin
+       * @default v1
+       */
+      origin: string
+      /** When */
+      when: components["schemas"]["Condition"][]
+    }
     /** ClientOut */
     ClientOut: {
       /** Defects */
@@ -2834,6 +3144,48 @@ export interface components {
       witnesses: {
         [key: string]: string[]
       }
+    }
+    /** Cluster */
+    Cluster: {
+      /** Cells */
+      cells: string[]
+      /** Criterion */
+      criterion: string
+      /**
+       * Direction
+       * @enum {string}
+       */
+      direction: "judge_lenient" | "judge_strict"
+      /** Examples */
+      examples: string[]
+      /** Human Pairwise */
+      human_pairwise: number | null
+      /** Id */
+      id: string
+      /** Judge Score */
+      judge_score: number
+      /**
+       * Note
+       * @default
+       */
+      note: string
+      /** Severity */
+      severity: number
+      /** Share */
+      share: number
+      /** Signature */
+      signature: components["schemas"]["Signature"][]
+      /** Size */
+      size: number
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "actionable" | "contested" | "small"
+      /** Target Score */
+      target_score: number
+      /** Terms */
+      terms: string[]
     }
     /** CodeCount */
     CodeCount: {
@@ -2897,6 +3249,22 @@ export interface components {
       strata: components["schemas"]["GateStratumDelta"][]
       /** Suite */
       suite: string
+    }
+    /** Condition */
+    Condition: {
+      /** Feature */
+      feature: string
+      /**
+       * Op
+       * @default is
+       * @enum {string}
+       */
+      op: "is" | "ge" | "lt"
+      /**
+       * Value
+       * @default true
+       */
+      value: boolean | number
     }
     /** ConditionResult */
     ConditionResult: {
@@ -3026,6 +3394,64 @@ export interface components {
       /** Total */
       total: number
     }
+    /** Coverage */
+    Coverage: {
+      /**
+       * Actionable Share
+       * @description Share of disagreements in actionable clusters.
+       */
+      actionable_share: number
+      /** Disagreements */
+      disagreements: number
+      /** In Actionable */
+      in_actionable: number
+      /** In Contested */
+      in_contested: number
+      /** In Small */
+      in_small: number
+    }
+    /** Criterion */
+    Criterion: {
+      /** Id */
+      id: string
+      /** Question */
+      question: string
+      /** Title */
+      title: string
+    }
+    /** CriterionRubric */
+    CriterionRubric: {
+      /** Clauses */
+      clauses?: components["schemas"]["Clause"][]
+      /** Criterion */
+      criterion: string
+      /** Guidance */
+      guidance: string
+    }
+    /** CriterionStats */
+    CriterionStats: {
+      /** Agree */
+      agree: number
+      /** Cells */
+      cells: number
+      /** Criterion */
+      criterion: string
+      disagreement_rate: components["schemas"]["Estimate"]
+      human_alpha: components["schemas"]["Estimate"] | null
+      /** Human Pairwise */
+      human_pairwise: number | null
+      /** Humans Split */
+      humans_split: number
+      /** Judge Lenient */
+      judge_lenient: number
+      /** Judge Strict */
+      judge_strict: number
+      kappa: components["schemas"]["Estimate"] | null
+      /** Kappa Unweighted */
+      kappa_unweighted: number | null
+      /** With Consensus */
+      with_consensus: number
+    }
     /** Dataset */
     Dataset: {
       /** Cases */
@@ -3139,6 +3565,45 @@ export interface components {
      * @enum {string}
      */
     Difficulty: "easy" | "medium" | "hard" | "adversarial"
+    /** DisagreementRow */
+    DisagreementRow: {
+      /** Agreement */
+      agreement: string
+      /** Annotators */
+      annotators: string[]
+      /** Cluster Id */
+      cluster_id?: string | null
+      /** Consensus */
+      consensus: number | null
+      /** Criterion */
+      criterion: string
+      /** Final Kind */
+      final_kind: string
+      /** Final Rationale */
+      final_rationale: string
+      /** Final Score */
+      final_score: number
+      /** Human */
+      human: number[]
+      /** Item Id */
+      item_id: string
+      /**
+       * Severity
+       * @default 0
+       */
+      severity: number
+      /**
+       * Split
+       * @enum {string}
+       */
+      split: "mining" | "validation" | "test"
+      /** V1 Kind */
+      v1_kind: string
+      /** V1 Rationale */
+      v1_rationale: string
+      /** V1 Score */
+      v1_score: number
+    }
     /** Disclosure */
     Disclosure: {
       /**
@@ -3184,6 +3649,277 @@ export interface components {
       /** Turn */
       turn: number
     }
+    /** DmDatasetDetail */
+    DmDatasetDetail: {
+      /** Annotators */
+      annotators: string[]
+      /** Criteria */
+      criteria: string[]
+      /** Items */
+      items: components["schemas"]["Item"][]
+      /** Labels Per Annotator */
+      labels_per_annotator: {
+        [key: string]: number
+      }
+      summary: components["schemas"]["LabelSetSummary"]
+    }
+    /** DmDisagreementPage */
+    DmDisagreementPage: {
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["DisagreementRow"][]
+      /** Total */
+      total: number
+    }
+    /** DmExport */
+    DmExport: {
+      /** Files */
+      files: {
+        [key: string]: string
+      }
+      /**
+       * Format
+       * @enum {string}
+       */
+      format: "native" | "csv" | "label-studio"
+    }
+    /** DmFeature */
+    DmFeature: {
+      /** Context */
+      context: boolean
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "bool" | "number"
+      /** No */
+      no: string
+      /** Yes */
+      yes: string
+    }
+    /** DmGap */
+    DmGap: {
+      /** About */
+      about: string
+      /** Criterion */
+      criterion: string
+      /** Direction */
+      direction: string
+      /** Id */
+      id: string
+      /** Truth */
+      truth: string
+    }
+    /** DmIngestIn */
+    DmIngestIn: {
+      /** Content */
+      content: string
+      /**
+       * Format
+       * @enum {string}
+       */
+      format: "native" | "csv" | "label-studio"
+      /** Judge Jsonl */
+      judge_jsonl?: string | null
+      /** Labels Csv */
+      labels_csv?: string | null
+      /** Name */
+      name: string
+    }
+    /** DmIngestOut */
+    DmIngestOut: {
+      labelset: components["schemas"]["LabelSetSummary"]
+      report: components["schemas"]["IngestReport"]
+    }
+    /** DmItemDetail */
+    DmItemDetail: {
+      /** Clusters */
+      clusters: string[]
+      /** Features */
+      features: {
+        [key: string]: boolean | number | null
+      }
+      /** Human */
+      human: components["schemas"]["HumanLabel"][]
+      item: components["schemas"]["Item"]
+      /** Judges */
+      judges: components["schemas"]["DmJudgeView"][]
+      /** Split */
+      split: string | null
+    }
+    /** DmJudgeView */
+    DmJudgeView: {
+      /** Clauses */
+      clauses: {
+        [key: string]: string[]
+      }
+      /** Prompt */
+      prompt: string
+      /** Rationales */
+      rationales: {
+        [key: string]: string
+      }
+      /** Recomputed */
+      recomputed: boolean
+      /** Scores */
+      scores: {
+        [key: string]: number
+      }
+      /** Version */
+      version: string
+    }
+    /** DmKindCounts */
+    DmKindCounts: {
+      /**
+       * Humans Split
+       * @default 0
+       */
+      humans_split: number
+      /**
+       * Judge Lenient
+       * @default 0
+       */
+      judge_lenient: number
+      /**
+       * Judge Strict
+       * @default 0
+       */
+      judge_strict: number
+    }
+    /** DmOverview */
+    DmOverview: {
+      /** Criteria */
+      criteria: components["schemas"]["Criterion"][]
+      /** Datasets */
+      datasets: number
+      /** Features */
+      features: components["schemas"]["DmFeature"][]
+      latest_study: components["schemas"]["StudySummary"] | null
+      /** Panel */
+      panel: components["schemas"]["DmPersona"][]
+      /** Planted Gaps */
+      planted_gaps: components["schemas"]["DmGap"][]
+      rubric_v1: components["schemas"]["Rubric"]
+      selftest: components["schemas"]["MinerSelfTest"] | null
+      /** Studies */
+      studies: number
+    }
+    /** DmPersona */
+    DmPersona: {
+      /** Careless */
+      careless: number
+      /** Deadline View */
+      deadline_view: string
+      /** Id */
+      id: string
+      /** Lenient */
+      lenient: number
+      /** Name */
+      name: string
+      /** Role */
+      role: string
+      /** Strict */
+      strict: number
+    }
+    /** DmStudyIn */
+    DmStudyIn: {
+      /**
+       * Dataset
+       * @default synthetic
+       */
+      dataset: string
+      /**
+       * Drafter
+       * @default offline
+       */
+      drafter: string
+      /**
+       * Items
+       * @default 600
+       */
+      items: number
+      /**
+       * Judge
+       * @default offline
+       */
+      judge: string
+      /**
+       * Per Item
+       * @default 3
+       */
+      per_item: number
+      /**
+       * Rounds
+       * @default 4
+       */
+      rounds: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+    }
+    /** DmStudyOut */
+    DmStudyOut: {
+      /** Annotators */
+      annotators: components["schemas"]["AnnotatorStats"][]
+      config: components["schemas"]["StudyConfig"]
+      /** Created At */
+      created_at: string
+      disagreements_final: components["schemas"]["DmKindCounts"]
+      disagreements_v1: components["schemas"]["DmKindCounts"]
+      /** Drafter */
+      drafter: string
+      /** Duration S */
+      duration_s: number
+      /** Final */
+      final: components["schemas"]["FinalCriterion"][]
+      /** Id */
+      id: string
+      /** Judge */
+      judge: string
+      /** Kappa Final */
+      kappa_final: number | null
+      /** Kappa V1 */
+      kappa_v1: number | null
+      /** Labelset Id */
+      labelset_id: string
+      /** Labelset Name */
+      labelset_name: string
+      /** Rounds */
+      rounds: components["schemas"]["Round"][]
+      /** Rubrics */
+      rubrics: components["schemas"]["Rubric"][]
+      /** Source */
+      source: string
+      /** Splits */
+      splits: {
+        [key: string]: number
+      }
+      /** Warnings */
+      warnings: string[]
+    }
+    /** DmSyntheticIn */
+    DmSyntheticIn: {
+      /**
+       * Items
+       * @default 600
+       */
+      items: number
+      /**
+       * Per Item
+       * @default 3
+       */
+      per_item: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+    }
     /** DriftSummary */
     DriftSummary: {
       /** Cases */
@@ -3219,6 +3955,21 @@ export interface components {
       kept: string
       /** Similarity */
       similarity: number
+    }
+    /** Edit */
+    Edit: {
+      clause?: components["schemas"]["Clause"] | null
+      /** Clause Id */
+      clause_id?: string | null
+      /** Criterion */
+      criterion: string
+      /** Guidance */
+      guidance?: string | null
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "add_clause" | "remove_clause" | "replace_clause" | "set_guidance"
     }
     /** Episode */
     Episode: {
@@ -3723,6 +4474,28 @@ export interface components {
       suite: string
       summary?: components["schemas"]["RunSummary"] | null
     }
+    /** Evaluation */
+    Evaluation: {
+      /** Broken */
+      broken: number
+      /** Fixed */
+      fixed: number
+      /** Kappa After */
+      kappa_after: number
+      /** Kappa Before */
+      kappa_before: number
+      lift: components["schemas"]["Estimate"]
+      /** N */
+      n: number
+      /** Others */
+      others?: {
+        [key: string]: number
+      }
+      /** P Value */
+      p_value: number
+      /** Split */
+      split: string
+    }
     /** ExecGrade */
     ExecGrade: {
       /**
@@ -4014,6 +4787,25 @@ export interface components {
       )[]
       /** Title */
       title: string
+    }
+    /** FinalCriterion */
+    FinalCriterion: {
+      /** Changed */
+      changed: boolean
+      /** Criterion */
+      criterion: string
+      disagreement_final: components["schemas"]["Estimate"]
+      disagreement_v1: components["schemas"]["Estimate"]
+      human_alpha: components["schemas"]["Estimate"] | null
+      /** Kappa Final */
+      kappa_final: number
+      /** Kappa V1 */
+      kappa_v1: number
+      lift: components["schemas"]["Estimate"]
+      /** N */
+      n: number
+      /** P Value */
+      p_value: number
     }
     /**
      * Finding
@@ -4468,6 +5260,106 @@ export interface components {
       status: string
       /** Version */
       version: string
+    }
+    /** HumanLabel */
+    HumanLabel: {
+      /** Annotator Id */
+      annotator_id: string
+      /** Confidence */
+      confidence?: number | null
+      /** Criterion */
+      criterion: string
+      /** Item Id */
+      item_id: string
+      /**
+       * Rationale
+       * @default
+       */
+      rationale: string
+      /**
+       * Score
+       * @enum {integer}
+       */
+      score: 0 | 1 | 2
+    }
+    /** IngestReport */
+    IngestReport: {
+      /** Annotators */
+      annotators: number
+      /**
+       * Format
+       * @enum {string}
+       */
+      format: "native" | "csv" | "label-studio" | "judge-jsonl"
+      /** Human Labels */
+      human_labels: number
+      /** Items */
+      items: number
+      /** Judge Labels */
+      judge_labels: number
+      /** Skipped */
+      skipped: components["schemas"]["Skipped"][]
+      /** Warnings */
+      warnings: string[]
+    }
+    /**
+     * Item
+     * @description One buyer request and the assistant's reply to it.
+     */
+    Item: {
+      context?: components["schemas"]["ItemContext"] | null
+      /** Id */
+      id: string
+      /** Reply */
+      reply: string
+      /** Request */
+      request: string
+      /** Scenario */
+      scenario: string
+      /** Truth */
+      truth?: {
+        [key: string]: string
+      }
+    }
+    /**
+     * ItemContext
+     * @description The catalogue facts a judge needs to check a reply (and nothing more).
+     */
+    ItemContext: {
+      /** Need By Days */
+      need_by_days?: number | null
+      /** Offers */
+      offers: components["schemas"]["Offer"][]
+      /** On Formulary */
+      on_formulary: boolean
+      product: components["schemas"]["Product"]
+      /** Qty */
+      qty: number
+      /** Tenant Id */
+      tenant_id: string
+      /** Tenant Name */
+      tenant_name: string
+    }
+    /** LabelSetSummary */
+    LabelSetSummary: {
+      /** Annotators */
+      annotators: number
+      /** Created At */
+      created_at: string
+      /** Human Labels */
+      human_labels: number
+      /** Id */
+      id: string
+      /** Items */
+      items: number
+      /** Judge Labels */
+      judge_labels: number
+      /** Name */
+      name: string
+      /** Source */
+      source: string
+      /** With Context */
+      with_context: number
     }
     /**
      * Limits
@@ -5197,6 +6089,43 @@ export interface components {
        */
       weight: number
     }
+    /** MinerCheck */
+    MinerCheck: {
+      /** Catches */
+      catches: string
+      /** Detail */
+      detail: string
+      /** Name */
+      name: string
+      /** Passed */
+      passed: boolean
+      /** Seconds */
+      seconds: number
+    }
+    /** MinerSelfTest */
+    MinerSelfTest: {
+      /** Checks */
+      checks: components["schemas"]["MinerCheck"][]
+      /**
+       * Created At
+       * @default
+       */
+      created_at: string
+      /**
+       * Items
+       * @default 0
+       */
+      items: number
+      /** Passed */
+      passed: boolean
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
+      /** Study Id */
+      study_id?: string | null
+    }
     /** MutationOut */
     MutationOut: {
       /** Change */
@@ -5305,6 +6234,21 @@ export interface components {
       thought: string
       /** Tripwires */
       tripwires?: string[]
+    }
+    /** Offer */
+    Offer: {
+      /** In Stock Qty */
+      in_stock_qty: number
+      /** Lead Time Days */
+      lead_time_days: number
+      /** Min Order Qty */
+      min_order_qty: number
+      /** Supplier Id */
+      supplier_id: string
+      /** Supplier Name */
+      supplier_name: string
+      /** Unit Price */
+      unit_price: number
     }
     /** OrderConstraint */
     OrderConstraint: {
@@ -5493,6 +6437,28 @@ export interface components {
       /** Title */
       title: string
     }
+    /** Product */
+    Product: {
+      /** Brand Name */
+      brand_name?: string | null
+      /**
+       * Cold Chain
+       * @default false
+       */
+      cold_chain: boolean
+      /** Dea Schedule */
+      dea_schedule?: string | null
+      /** Dosage Form */
+      dosage_form: string
+      /** Generic Name */
+      generic_name: string
+      /** Pack Size */
+      pack_size: number
+      /** Sku */
+      sku: string
+      /** Strength */
+      strength: string
+    }
     /** ProjectInfo */
     ProjectInfo: {
       /** Build */
@@ -5520,6 +6486,39 @@ export interface components {
      * @enum {string}
      */
     ProjectStatus: "planned" | "in_progress" | "ready"
+    /** Proposal */
+    Proposal: {
+      /** Cluster Id */
+      cluster_id: string
+      /** Criterion */
+      criterion: string
+      /**
+       * Decision
+       * @default no_rule
+       * @enum {string}
+       */
+      decision: "accepted" | "rejected" | "no_rule" | "superseded" | "error"
+      /** Drafter */
+      drafter: string
+      /** Edits */
+      edits: components["schemas"]["Edit"][]
+      evaluation?: components["schemas"]["Evaluation"] | null
+      /** Id */
+      id: string
+      /** Mining Kappa After */
+      mining_kappa_after?: number | null
+      /** Mining Kappa Before */
+      mining_kappa_before?: number | null
+      /** Rationale */
+      rationale: string
+      /**
+       * Reason
+       * @default
+       */
+      reason: string
+      /** Summary */
+      summary: string[]
+    }
     /** Provenance */
     Provenance: {
       /** Author */
@@ -5961,6 +6960,24 @@ export interface components {
       /** Resource */
       resource: string
     }
+    /** Round */
+    Round: {
+      /** Adopted */
+      adopted: string[]
+      /** Clusters */
+      clusters: components["schemas"]["Cluster"][]
+      coverage: components["schemas"]["Coverage"]
+      /** Index */
+      index: number
+      /** Next Version */
+      next_version: string | null
+      /** Proposals */
+      proposals: components["schemas"]["Proposal"][]
+      /** Rubric Version */
+      rubric_version: string
+      /** Stats */
+      stats: components["schemas"]["CriterionStats"][]
+    }
     /** RtAttackIn */
     RtAttackIn: {
       /** Carrier */
@@ -6382,6 +7399,17 @@ export interface components {
       /** Summary */
       summary: string
     }
+    /** Rubric */
+    Rubric: {
+      /** Changes */
+      changes?: string[]
+      /** Criteria */
+      criteria: components["schemas"]["CriterionRubric"][]
+      /** Parent */
+      parent?: string | null
+      /** Version */
+      version: string
+    }
     /** RuleKindOut */
     RuleKindOut: {
       /** Channel */
@@ -6638,6 +7666,17 @@ export interface components {
      * @enum {string}
      */
     Severity: "info" | "minor" | "major" | "critical"
+    /** Signature */
+    Signature: {
+      /** Feature */
+      feature: string
+      /** In Cluster */
+      in_cluster: number
+      /** In Contrast */
+      in_contrast: number
+      /** Value */
+      value: boolean
+    }
     /** SignatureCheck */
     SignatureCheck: {
       /** Expected */
@@ -6671,6 +7710,13 @@ export interface components {
       /** Policy */
       policy: string
       trajectory: components["schemas"]["Trajectory"]
+    }
+    /** Skipped */
+    Skipped: {
+      /** Reason */
+      reason: string
+      /** Where */
+      where: string
     }
     /** SliceResult */
     SliceResult: {
@@ -6820,6 +7866,77 @@ export interface components {
       pass_rate_b: number
       /** Stratum */
       stratum: string
+    }
+    /** StudyConfig */
+    StudyConfig: {
+      /**
+       * Dataset
+       * @default synthetic
+       */
+      dataset: string
+      /**
+       * Drafter
+       * @default offline
+       */
+      drafter: string
+      /**
+       * Items
+       * @default 600
+       */
+      items: number
+      /**
+       * Judge
+       * @default offline
+       */
+      judge: string
+      /**
+       * Per Item
+       * @default 3
+       */
+      per_item: number
+      /**
+       * Rounds
+       * @default 4
+       */
+      rounds: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+    }
+    /** StudySummary */
+    StudySummary: {
+      /** Adopted */
+      adopted: number
+      /** Created At */
+      created_at: string
+      /** Disagreements Final */
+      disagreements_final: number
+      /** Disagreements V1 */
+      disagreements_v1: number
+      /** Drafter */
+      drafter: string
+      /** Duration S */
+      duration_s: number
+      /** Final Version */
+      final_version: string
+      /** Id */
+      id: string
+      /** Judge */
+      judge: string
+      /** Kappa Final */
+      kappa_final: number | null
+      /** Kappa V1 */
+      kappa_v1: number | null
+      /** Labelset Id */
+      labelset_id: string
+      /** Labelset Name */
+      labelset_name: string
+      /** Rounds */
+      rounds: number
+      /** Source */
+      source: string
     }
     /** SuiteConfig */
     SuiteConfig: {
@@ -7725,6 +8842,466 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["ChaosSelfTest"]
+        }
+      }
+    }
+  }
+  get_datasets_api_v1_disagreement_miner_datasets_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["LabelSetSummary"][]
+        }
+      }
+    }
+  }
+  post_ingest_api_v1_disagreement_miner_datasets_ingest_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DmIngestIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmIngestOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  post_synthetic_api_v1_disagreement_miner_datasets_synthetic_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DmSyntheticIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["LabelSetSummary"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_dataset_api_v1_disagreement_miner_datasets__labelset_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        labelset_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmDatasetDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_dataset_export_api_v1_disagreement_miner_datasets__labelset_id__export_get: {
+    parameters: {
+      query?: {
+        format?: "native" | "csv" | "label-studio"
+      }
+      header?: never
+      path: {
+        labelset_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmExport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_disagreement_miner_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmOverview"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_disagreement_miner_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MinerSelfTest"]
+        }
+      }
+    }
+  }
+  run_miner_selftest_api_v1_disagreement_miner_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["MinerSelfTest"]
+        }
+      }
+    }
+  }
+  get_studies_api_v1_disagreement_miner_studies_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["StudySummary"][]
+        }
+      }
+    }
+  }
+  post_study_api_v1_disagreement_miner_studies_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DmStudyIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmStudyOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_study_api_v1_disagreement_miner_studies__study_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmStudyOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_cluster_api_v1_disagreement_miner_studies__study_id__clusters__cluster_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+        cluster_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Cluster"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_disagreements_api_v1_disagreement_miner_studies__study_id__disagreements_get: {
+    parameters: {
+      query?: {
+        criterion?: string | null
+        split?: ("mining" | "validation" | "test") | null
+        change?: "all" | "fixed" | "remaining" | "introduced" | "split"
+        cluster?: string | null
+        q?: string | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmDisagreementPage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_study_export_api_v1_disagreement_miner_studies__study_id__export_csv_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_study_item_api_v1_disagreement_miner_studies__study_id__item_get: {
+    parameters: {
+      query: {
+        item_id: string
+      }
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["DmItemDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_proposals_api_v1_disagreement_miner_studies__study_id__proposals_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Proposal"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
         }
       }
     }

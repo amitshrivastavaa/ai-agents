@@ -127,6 +127,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "used to auto-draft rubric updates.",
         shows="Continuously aligns automated grading with domain reality.",
         key_metrics=("disagreement_rate", "cohens_kappa", "rubric_revision_lift"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=9,

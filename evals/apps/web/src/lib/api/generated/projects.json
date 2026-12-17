@@ -86,7 +86,7 @@
     "package": "disagreement_miner",
     "shows": "Continuously aligns automated grading with domain reality.",
     "slug": "disagreement-miner",
-    "status": "planned",
+    "status": "ready",
     "title": "Human-Judge Disagreement Miner"
   },
   {

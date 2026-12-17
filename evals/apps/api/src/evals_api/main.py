@@ -10,6 +10,7 @@ from evalkit.config import Settings, get_settings
 from evalkit.logging import configure_logging
 from evals_api.routers import (
     chaos_harness,
+    disagreement_miner,
     exec_sandbox,
     golden,
     health,
@@ -50,6 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         memory_eval.router,
         redteam_fuzzer.router,
         exec_sandbox.router,
+        disagreement_miner.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

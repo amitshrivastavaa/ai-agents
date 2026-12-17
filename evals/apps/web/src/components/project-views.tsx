@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import { ChaosHarnessView } from "@/components/chaos-harness/chaos-harness-view"
+import { DisagreementMinerView } from "@/components/disagreement-miner/disagreement-miner-view"
 import { ExecSandboxView } from "@/components/exec-sandbox/exec-sandbox-view"
 import { GoldenDatasetView } from "@/components/golden/golden-view"
 import { MemoryEvalView } from "@/components/memory-eval/memory-eval-view"
@@ -20,4 +21,5 @@ export const PROJECT_VIEWS: Partial<Record<string, ComponentType>> = {
   "memory-eval": MemoryEvalView,
   "redteam-fuzzer": RedteamFuzzerView,
   "exec-sandbox": ExecSandboxView,
+  "disagreement-miner": DisagreementMinerView,
 }

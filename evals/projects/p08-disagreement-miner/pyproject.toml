@@ -3,7 +3,7 @@ name = "disagreement-miner"
 version = "0.1.0"
 description = "Agent Eval Platform — Project 08."
 requires-python = ">=3.12"
-dependencies = ["evalkit"]
+dependencies = ["evalkit", "numpy>=2.1"]
 
 [project.scripts]
 disagreement-miner = "disagreement_miner.cli:main"

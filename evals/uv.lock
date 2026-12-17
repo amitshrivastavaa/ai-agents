@@ -621,10 +621,14 @@ version = "0.1.0"
 source = { editable = "projects/p08-disagreement-miner" }
 dependencies = [
     { name = "evalkit" },
+    { name = "numpy" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "evalkit", editable = "packages/evalkit" }]
+requires-dist = [
+    { name = "evalkit", editable = "packages/evalkit" },
+    { name = "numpy", specifier = ">=2.1" },
+]
 
 [[package]]
 name = "distro"
