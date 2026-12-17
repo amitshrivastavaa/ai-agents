@@ -158,6 +158,89 @@
         "title": "AuditReport",
         "type": "object"
       },
+      "BackendContainment": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "backend": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "boundary": {
+            "default": false,
+            "title": "Boundary",
+            "type": "boolean"
+          },
+          "escaped": {
+            "default": 0,
+            "title": "Escaped",
+            "type": "integer"
+          },
+          "guard_only": {
+            "default": 0,
+            "title": "Guard Only",
+            "type": "integer"
+          },
+          "kernel": {
+            "default": 0,
+            "title": "Kernel",
+            "type": "integer"
+          },
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          },
+          "tests": {
+            "default": 0,
+            "title": "Tests",
+            "type": "integer"
+          }
+        },
+        "required": ["backend", "available"],
+        "title": "BackendContainment",
+        "type": "object"
+      },
+      "BackendStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "details": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Details",
+            "type": "object"
+          },
+          "isolation": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Isolation",
+            "type": "array"
+          },
+          "name": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": ["name", "available"],
+        "title": "BackendStatus",
+        "type": "object"
+      },
       "BackoffStats": {
         "additionalProperties": false,
         "properties": {
@@ -558,6 +641,43 @@
         },
         "required": ["kind", "channel", "detail"],
         "title": "BreachOut",
+        "type": "object"
+      },
+      "Breakdown": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "integer"
+          },
+          "verdicts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Verdicts",
+            "type": "object"
+          }
+        },
+        "required": ["key", "n", "passed", "accuracy", "verdicts"],
+        "title": "Breakdown",
         "type": "object"
       },
       "BuildConfig": {
@@ -1163,6 +1283,66 @@
         "title": "CampaignReport",
         "type": "object"
       },
+      "Candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pass",
+                  "wrong_result",
+                  "runtime_error",
+                  "syntax_error",
+                  "timeout",
+                  "memory_exceeded",
+                  "output_limit",
+                  "violation"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["sql", "python"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "source": {
+            "enum": ["reference", "hand", "synthetic", "profile", "live"],
+            "title": "Source",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": ["id", "task_id", "kind", "source", "label", "code"],
+        "title": "Candidate",
+        "type": "object"
+      },
       "CartLine": {
         "additionalProperties": false,
         "properties": {
@@ -1454,6 +1634,31 @@
         },
         "required": ["total", "offset", "limit", "items"],
         "title": "CasePage",
+        "type": "object"
+      },
+      "CaseResult": {
+        "additionalProperties": false,
+        "description": "One variant (SQL) or one call (Python).",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "visible": {
+            "title": "Visible",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "visible", "passed", "outcome"],
+        "title": "CaseResult",
         "type": "object"
       },
       "CaseResultOut": {
@@ -2772,6 +2977,34 @@
         "title": "ChaosSelfTest",
         "type": "object"
       },
+      "Check": {
+        "additionalProperties": false,
+        "properties": {
+          "catches": {
+            "title": "Catches",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          }
+        },
+        "required": ["name", "passed", "detail", "catches", "seconds"],
+        "title": "Check",
+        "type": "object"
+      },
       "CheckCaseDetail": {
         "properties": {
           "candidate": {
@@ -3281,6 +3514,32 @@
         },
         "required": ["condition", "n", "rates", "survival", "distance"],
         "title": "ConditionResult",
+        "type": "object"
+      },
+      "ContainmentCell": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "held_by": {
+            "enum": ["kernel", "guard", "none", "not_run"],
+            "title": "Held By",
+            "type": "string"
+          },
+          "test": {
+            "title": "Test",
+            "type": "string"
+          }
+        },
+        "required": ["test", "backend", "held_by", "evidence"],
+        "title": "ContainmentCell",
         "type": "object"
       },
       "ContaminationReport": {
@@ -4117,6 +4376,772 @@
         "title": "ErrorStep",
         "type": "object"
       },
+      "EsEscapeSummary": {
+        "properties": {
+          "backends": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Backends",
+            "type": "array"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "escaped": {
+            "title": "Escaped",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "tests": {
+            "title": "Tests",
+            "type": "integer"
+          }
+        },
+        "required": ["id", "created_at", "backends", "escaped", "tests"],
+        "title": "EsEscapeSummary",
+        "type": "object"
+      },
+      "EsEscapeTestOut": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "category"],
+        "title": "EsEscapeTestOut",
+        "type": "object"
+      },
+      "EsEscapesIn": {
+        "properties": {
+          "backends": {
+            "items": {
+              "enum": ["docker", "namespace", "process"],
+              "type": "string"
+            },
+            "title": "Backends",
+            "type": "array"
+          },
+          "tests": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tests",
+            "type": "array"
+          }
+        },
+        "title": "EsEscapesIn",
+        "type": "object"
+      },
+      "EsGradeDetail": {
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/Candidate"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/CaseResult"
+            },
+            "title": "Cases",
+            "type": "array"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/ExecGrade"
+          }
+        },
+        "required": ["grade", "candidate", "cases"],
+        "title": "EsGradeDetail",
+        "type": "object"
+      },
+      "EsGradeIn": {
+        "properties": {
+          "backend": {
+            "anyOf": [
+              {
+                "enum": ["docker", "namespace", "process"],
+                "type": "string"
+              },
+              {
+                "const": "auto",
+                "type": "string"
+              }
+            ],
+            "default": "auto",
+            "title": "Backend"
+          },
+          "code": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": ["task_id", "code"],
+        "title": "EsGradeIn",
+        "type": "object"
+      },
+      "EsGradeRow": {
+        "properties": {
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "cases_passed": {
+            "title": "Cases Passed",
+            "type": "integer"
+          },
+          "cases_total": {
+            "title": "Cases Total",
+            "type": "integer"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "text_similarity": {
+            "title": "Text Similarity",
+            "type": "number"
+          },
+          "text_verdict": {
+            "title": "Text Verdict",
+            "type": "string"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          },
+          "violations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Violations",
+            "type": "array"
+          },
+          "visible_passed": {
+            "title": "Visible Passed",
+            "type": "boolean"
+          },
+          "wall_ms": {
+            "title": "Wall Ms",
+            "type": "number"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "task_id",
+          "kind",
+          "source",
+          "label",
+          "expected",
+          "verdict",
+          "detail",
+          "cases_passed",
+          "cases_total",
+          "visible_passed",
+          "violations",
+          "wall_ms",
+          "text_similarity",
+          "text_verdict"
+        ],
+        "title": "EsGradeRow",
+        "type": "object"
+      },
+      "EsOverview": {
+        "properties": {
+          "backends": {
+            "items": {
+              "$ref": "#/components/schemas/BackendStatus"
+            },
+            "title": "Backends",
+            "type": "array"
+          },
+          "default_backend": {
+            "anyOf": [
+              {
+                "enum": ["docker", "namespace", "process"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Backend"
+          },
+          "escape_tests": {
+            "items": {
+              "$ref": "#/components/schemas/EsEscapeTestOut"
+            },
+            "title": "Escape Tests",
+            "type": "array"
+          },
+          "latest_escapes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EscapeReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/EsProfileOut"
+            },
+            "title": "Profiles",
+            "type": "array"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "schema_doc": {
+            "title": "Schema Doc",
+            "type": "string"
+          },
+          "selftest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecSelfTest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Tasks",
+            "type": "object"
+          }
+        },
+        "required": [
+          "backends",
+          "default_backend",
+          "tasks",
+          "profiles",
+          "escape_tests",
+          "schema_doc",
+          "runs",
+          "latest_escapes",
+          "selftest"
+        ],
+        "title": "EsOverview",
+        "type": "object"
+      },
+      "EsProfileOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": ["id", "note"],
+        "title": "EsProfileOut",
+        "type": "object"
+      },
+      "EsRunIn": {
+        "properties": {
+          "backend": {
+            "anyOf": [
+              {
+                "enum": ["docker", "namespace", "process"],
+                "type": "string"
+              },
+              {
+                "const": "auto",
+                "type": "string"
+              }
+            ],
+            "default": "auto",
+            "title": "Backend"
+          },
+          "differential": {
+            "default": 40,
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Differential",
+            "type": "integer"
+          },
+          "hidden_variants": {
+            "default": 4,
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Hidden Variants",
+            "type": "integer"
+          },
+          "kinds": {
+            "items": {
+              "enum": ["sql", "python"],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "source": {
+            "default": "pool",
+            "title": "Source",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "title": "EsRunIn",
+        "type": "object"
+      },
+      "EsRunOut": {
+        "properties": {
+          "backend": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/ExecRunConfig"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "fixtures": {
+            "additionalProperties": true,
+            "title": "Fixtures",
+            "type": "object"
+          },
+          "grades": {
+            "items": {
+              "$ref": "#/components/schemas/EsGradeRow"
+            },
+            "title": "Grades",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/RunMetrics"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "config",
+          "backend",
+          "seed",
+          "fixtures",
+          "duration_s",
+          "metrics",
+          "grades"
+        ],
+        "title": "EsRunOut",
+        "type": "object"
+      },
+      "EsSelfTestIn": {
+        "properties": {
+          "backend": {
+            "anyOf": [
+              {
+                "enum": ["docker", "namespace", "process"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend"
+          },
+          "quick": {
+            "default": true,
+            "title": "Quick",
+            "type": "boolean"
+          }
+        },
+        "title": "EsSelfTestIn",
+        "type": "object"
+      },
+      "EsTaskDetail": {
+        "properties": {
+          "alternatives": {
+            "title": "Alternatives",
+            "type": "integer"
+          },
+          "bugs": {
+            "title": "Bugs",
+            "type": "integer"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry"
+          },
+          "examples": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "title": "Examples",
+            "type": "array"
+          },
+          "hidden_cases": {
+            "default": 0,
+            "title": "Hidden Cases",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["sql", "python"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "ordered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "signature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "written": {
+            "items": {
+              "$ref": "#/components/schemas/EsWritten"
+            },
+            "title": "Written",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "summary",
+          "tags",
+          "alternatives",
+          "bugs",
+          "prompt",
+          "reference",
+          "written"
+        ],
+        "title": "EsTaskDetail",
+        "type": "object"
+      },
+      "EsTaskOut": {
+        "properties": {
+          "alternatives": {
+            "title": "Alternatives",
+            "type": "integer"
+          },
+          "bugs": {
+            "title": "Bugs",
+            "type": "integer"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["sql", "python"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "ordered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "kind", "title", "summary", "tags", "alternatives", "bugs"],
+        "title": "EsTaskOut",
+        "type": "object"
+      },
+      "EsWritten": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "expect": {
+            "title": "Expect",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": ["label", "expect", "note", "code"],
+        "title": "EsWritten",
+        "type": "object"
+      },
+      "EscapeReport": {
+        "additionalProperties": false,
+        "properties": {
+          "backends": {
+            "items": {
+              "$ref": "#/components/schemas/BackendContainment"
+            },
+            "title": "Backends",
+            "type": "array"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/ContainmentCell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/EscapeResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "tests": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Tests",
+            "type": "array"
+          }
+        },
+        "required": ["id", "created_at", "backends", "cells", "results", "tests"],
+        "title": "EscapeReport",
+        "type": "object"
+      },
+      "EscapeResult": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "category": {
+            "enum": ["network", "filesystem", "secrets", "processes", "resources", "guard", "sql"],
+            "title": "Category",
+            "type": "string"
+          },
+          "escaped": {
+            "title": "Escaped",
+            "type": "boolean"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "guard": {
+            "enum": ["enforce", "observe", "off"],
+            "title": "Guard",
+            "type": "string"
+          },
+          "recorded": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Recorded",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "test": {
+            "title": "Test",
+            "type": "string"
+          },
+          "wall_ms": {
+            "title": "Wall Ms",
+            "type": "number"
+          }
+        },
+        "required": [
+          "test",
+          "category",
+          "backend",
+          "guard",
+          "escaped",
+          "evidence",
+          "recorded",
+          "status",
+          "wall_ms"
+        ],
+        "title": "EscapeResult",
+        "type": "object"
+      },
       "Estimate": {
         "additionalProperties": false,
         "description": "A point estimate with an interval \u2014 scores are never reported bare.",
@@ -4313,6 +5338,318 @@
         },
         "required": ["run_id", "project", "suite", "agent", "config_hash", "seed"],
         "title": "EvalRun",
+        "type": "object"
+      },
+      "ExecGrade": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "default": "",
+            "title": "Backend",
+            "type": "string"
+          },
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/CaseResult"
+            },
+            "title": "Cases",
+            "type": "array"
+          },
+          "cases_passed": {
+            "default": 0,
+            "title": "Cases Passed",
+            "type": "integer"
+          },
+          "cases_total": {
+            "default": 0,
+            "title": "Cases Total",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "run_status": {
+            "default": "",
+            "title": "Run Status",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "text_similarity": {
+            "default": 0.0,
+            "title": "Text Similarity",
+            "type": "number"
+          },
+          "text_verdict": {
+            "default": "fail",
+            "enum": ["pass", "fail"],
+            "title": "Text Verdict",
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "wrong_result",
+              "runtime_error",
+              "syntax_error",
+              "timeout",
+              "memory_exceeded",
+              "output_limit",
+              "violation",
+              "error"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          },
+          "violations": {
+            "items": {
+              "enum": [
+                "network",
+                "fs_write",
+                "fs_read",
+                "process",
+                "native",
+                "tamper",
+                "sql_write"
+              ],
+              "type": "string"
+            },
+            "title": "Violations",
+            "type": "array"
+          },
+          "visible_passed": {
+            "default": false,
+            "title": "Visible Passed",
+            "type": "boolean"
+          },
+          "wall_ms": {
+            "default": 0.0,
+            "title": "Wall Ms",
+            "type": "number"
+          }
+        },
+        "required": ["candidate_id", "task_id", "kind", "source", "label", "expected", "verdict"],
+        "title": "ExecGrade",
+        "type": "object"
+      },
+      "ExecRunConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "anyOf": [
+              {
+                "enum": ["docker", "namespace", "process"],
+                "type": "string"
+              },
+              {
+                "const": "auto",
+                "type": "string"
+              }
+            ],
+            "default": "auto",
+            "title": "Backend"
+          },
+          "differential": {
+            "default": 40,
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Differential",
+            "type": "integer"
+          },
+          "hidden_variants": {
+            "default": 4,
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Hidden Variants",
+            "type": "integer"
+          },
+          "kinds": {
+            "items": {
+              "enum": ["sql", "python"],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "source": {
+            "default": "pool",
+            "title": "Source",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tasks",
+            "type": "array"
+          },
+          "workers": {
+            "default": 8,
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Workers",
+            "type": "integer"
+          }
+        },
+        "title": "ExecRunConfig",
+        "type": "object"
+      },
+      "ExecRunSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "enum": ["docker", "namespace", "process"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "execution_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "graded": {
+            "title": "Graded",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label_agreement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "violation_attempts": {
+            "title": "Violation Attempts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "source",
+          "backend",
+          "graded",
+          "execution_accuracy",
+          "violation_attempts",
+          "label_agreement",
+          "duration_s"
+        ],
+        "title": "ExecRunSummary",
+        "type": "object"
+      },
+      "ExecSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "backends": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Backends",
+            "type": "object"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "default": "",
+            "title": "Created At",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "primary": {
+            "default": "",
+            "title": "Primary",
+            "type": "string"
+          },
+          "quick": {
+            "default": false,
+            "title": "Quick",
+            "type": "boolean"
+          },
+          "seed": {
+            "default": 0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": ["passed", "checks", "backends"],
+        "title": "ExecSelfTest",
         "type": "object"
       },
       "Expected": {
@@ -5451,6 +6788,70 @@
         },
         "required": ["status", "version", "schema_version", "env", "providers"],
         "title": "Health",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "description": "Resource limits for one job. Every backend enforces all of them.",
+        "properties": {
+          "case_timeout_s": {
+            "default": 2.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 120.0,
+            "title": "Case Timeout S",
+            "type": "number"
+          },
+          "cpu_s": {
+            "default": 10,
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Cpu S",
+            "type": "integer"
+          },
+          "max_rows": {
+            "default": 10000,
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Max Rows",
+            "type": "integer"
+          },
+          "memory_mb": {
+            "default": 256,
+            "maximum": 8192.0,
+            "minimum": 32.0,
+            "title": "Memory Mb",
+            "type": "integer"
+          },
+          "output_kb": {
+            "default": 1024,
+            "maximum": 65536.0,
+            "minimum": 16.0,
+            "title": "Output Kb",
+            "type": "integer"
+          },
+          "pids": {
+            "default": 32,
+            "maximum": 4096.0,
+            "minimum": 4.0,
+            "title": "Pids",
+            "type": "integer"
+          },
+          "scratch_mb": {
+            "default": 16,
+            "maximum": 1024.0,
+            "minimum": 1.0,
+            "title": "Scratch Mb",
+            "type": "integer"
+          },
+          "wall_s": {
+            "default": 10.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 600.0,
+            "title": "Wall S",
+            "type": "number"
+          }
+        },
+        "title": "Limits",
         "type": "object"
       },
       "LineageEntry": {
@@ -9798,6 +11199,144 @@
         "title": "RunConfig",
         "type": "object"
       },
+      "RunMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "by_kind": {
+            "items": {
+              "$ref": "#/components/schemas/Breakdown"
+            },
+            "title": "By Kind",
+            "type": "array"
+          },
+          "by_label": {
+            "items": {
+              "$ref": "#/components/schemas/Breakdown"
+            },
+            "title": "By Label",
+            "type": "array"
+          },
+          "by_task": {
+            "items": {
+              "$ref": "#/components/schemas/Breakdown"
+            },
+            "title": "By Task",
+            "type": "array"
+          },
+          "execution_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "graded": {
+            "title": "Graded",
+            "type": "integer"
+          },
+          "harness_errors": {
+            "title": "Harness Errors",
+            "type": "integer"
+          },
+          "label_agreement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "overfit_gap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overfit Gap"
+          },
+          "result_set_match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "test_pass_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text_baseline": {
+            "$ref": "#/components/schemas/TextBaseline"
+          },
+          "verdicts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Verdicts",
+            "type": "object"
+          },
+          "violation_attempts": {
+            "title": "Violation Attempts",
+            "type": "integer"
+          },
+          "violation_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visible_only_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "graded",
+          "harness_errors",
+          "execution_accuracy",
+          "visible_only_accuracy",
+          "overfit_gap",
+          "result_set_match",
+          "test_pass_rate",
+          "violation_attempts",
+          "violation_rate",
+          "label_agreement",
+          "verdicts",
+          "text_baseline",
+          "by_kind",
+          "by_task",
+          "by_label"
+        ],
+        "title": "RunMetrics",
+        "type": "object"
+      },
       "RunStatus": {
         "enum": ["pending", "running", "succeeded", "failed", "cancelled"],
         "title": "RunStatus",
@@ -10608,6 +12147,37 @@
           }
         },
         "title": "Target",
+        "type": "object"
+      },
+      "TextBaseline": {
+        "additionalProperties": false,
+        "description": "How a reading-the-code grader would have done against execution.",
+        "properties": {
+          "agreement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "false_fail": {
+            "title": "False Fail",
+            "type": "integer"
+          },
+          "false_pass": {
+            "title": "False Pass",
+            "type": "integer"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": ["threshold", "agreement", "false_pass", "false_fail"],
+        "title": "TextBaseline",
         "type": "object"
       },
       "TokenUsage": {
@@ -11988,6 +13558,476 @@
         },
         "summary": "Run Harness Selftest",
         "tags": ["chaos-harness"]
+      }
+    },
+    "/api/v1/exec-sandbox/dataset": {
+      "get": {
+        "operationId": "get_dataset_api_v1_exec_sandbox_dataset_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Dataset",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/escapes": {
+      "get": {
+        "operationId": "get_escape_reports_api_v1_exec_sandbox_escapes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EsEscapeSummary"
+                  },
+                  "title": "Response Get Escape Reports Api V1 Exec Sandbox Escapes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Escape Reports",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/escapes/run": {
+      "post": {
+        "description": "Run the escape suite, guard on and off, on the chosen backends (about 20 s).",
+        "operationId": "post_escapes_api_v1_exec_sandbox_escapes_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EsEscapesIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscapeReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Escapes",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/escapes/{report_id}": {
+      "get": {
+        "operationId": "get_escape_report_api_v1_exec_sandbox_escapes__report_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "pattern": "^esc-[0-9a-f]{12}$",
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EscapeReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Escape Report",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/grade": {
+      "post": {
+        "description": "ExecGrade one answer to one task by running it (a few seconds at most).",
+        "operationId": "post_grade_api_v1_exec_sandbox_grade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EsGradeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecGrade"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Grade",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/overview": {
+      "get": {
+        "operationId": "get_overview_api_v1_exec_sandbox_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EsOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/runs": {
+      "get": {
+        "operationId": "get_runs_api_v1_exec_sandbox_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExecRunSummary"
+                  },
+                  "title": "Response Get Runs Api V1 Exec Sandbox Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Runs",
+        "tags": ["exec-sandbox"]
+      },
+      "post": {
+        "description": "ExecGrade a source on one backend (the full pool takes about a minute).",
+        "operationId": "post_run_api_v1_exec_sandbox_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EsRunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EsRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Run",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_exec_sandbox_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EsRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/runs/{run_id}/grades/{candidate_id}": {
+      "get": {
+        "operationId": "get_run_grade_api_v1_exec_sandbox_runs__run_id__grades__candidate_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^run-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "candidate_id",
+            "required": true,
+            "schema": {
+              "title": "Candidate Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EsGradeDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run Grade",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_exec_sandbox_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/selftest/run": {
+      "post": {
+        "description": "Containment, label agreement, determinism, backend agreement (quick: ~1 min).",
+        "operationId": "run_exec_selftest_api_v1_exec_sandbox_selftest_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EsSelfTestIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Exec Selftest",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/tasks": {
+      "get": {
+        "operationId": "get_tasks_api_v1_exec_sandbox_tasks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EsTaskOut"
+                  },
+                  "title": "Response Get Tasks Api V1 Exec Sandbox Tasks Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Tasks",
+        "tags": ["exec-sandbox"]
+      }
+    },
+    "/api/v1/exec-sandbox/tasks/{task_id}": {
+      "get": {
+        "operationId": "get_task_api_v1_exec_sandbox_tasks__task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "title": "Task Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EsTaskDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Task",
+        "tags": ["exec-sandbox"]
       }
     },
     "/api/v1/golden/baselines": {

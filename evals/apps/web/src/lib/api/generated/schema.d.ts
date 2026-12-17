@@ -150,6 +150,240 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/exec-sandbox/dataset": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Dataset */
+    get: operations["get_dataset_api_v1_exec_sandbox_dataset_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/escapes": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Escape Reports */
+    get: operations["get_escape_reports_api_v1_exec_sandbox_escapes_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/escapes/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Post Escapes
+     * @description Run the escape suite, guard on and off, on the chosen backends (about 20 s).
+     */
+    post: operations["post_escapes_api_v1_exec_sandbox_escapes_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/escapes/{report_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Escape Report */
+    get: operations["get_escape_report_api_v1_exec_sandbox_escapes__report_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/grade": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Post Grade
+     * @description ExecGrade one answer to one task by running it (a few seconds at most).
+     */
+    post: operations["post_grade_api_v1_exec_sandbox_grade_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_exec_sandbox_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/runs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Runs */
+    get: operations["get_runs_api_v1_exec_sandbox_runs_get"]
+    put?: never
+    /**
+     * Post Run
+     * @description ExecGrade a source on one backend (the full pool takes about a minute).
+     */
+    post: operations["post_run_api_v1_exec_sandbox_runs_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/runs/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run */
+    get: operations["get_run_api_v1_exec_sandbox_runs__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/runs/{run_id}/grades/{candidate_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run Grade */
+    get: operations["get_run_grade_api_v1_exec_sandbox_runs__run_id__grades__candidate_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_exec_sandbox_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Exec Selftest
+     * @description Containment, label agreement, determinism, backend agreement (quick: ~1 min).
+     */
+    post: operations["run_exec_selftest_api_v1_exec_sandbox_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/tasks": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Tasks */
+    get: operations["get_tasks_api_v1_exec_sandbox_tasks_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/exec-sandbox/tasks/{task_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Task */
+    get: operations["get_task_api_v1_exec_sandbox_tasks__task_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/golden/baselines": {
     parameters: {
       query?: never
@@ -1205,6 +1439,67 @@ export interface components {
       /** Version */
       version: string
     }
+    /** BackendContainment */
+    BackendContainment: {
+      /** Available */
+      available: boolean
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "docker" | "namespace" | "process"
+      /**
+       * Boundary
+       * @default false
+       */
+      boundary: boolean
+      /**
+       * Escaped
+       * @default 0
+       */
+      escaped: number
+      /**
+       * Guard Only
+       * @default 0
+       */
+      guard_only: number
+      /**
+       * Kernel
+       * @default 0
+       */
+      kernel: number
+      /**
+       * Reason
+       * @default
+       */
+      reason: string
+      /**
+       * Tests
+       * @default 0
+       */
+      tests: number
+    }
+    /** BackendStatus */
+    BackendStatus: {
+      /** Available */
+      available: boolean
+      /** Details */
+      details?: {
+        [key: string]: string
+      }
+      /** Isolation */
+      isolation?: string[]
+      /**
+       * Name
+       * @enum {string}
+       */
+      name: "docker" | "namespace" | "process"
+      /**
+       * Reason
+       * @default
+       */
+      reason: string
+    }
     /** BackoffStats */
     BackoffStats: {
       /** Cv First */
@@ -1352,6 +1647,20 @@ export interface components {
         | "max_line_qty"
         | "budget_cap"
         | "lead_time"
+    }
+    /** Breakdown */
+    Breakdown: {
+      accuracy: components["schemas"]["Estimate"] | null
+      /** Key */
+      key: string
+      /** N */
+      n: number
+      /** Passed */
+      passed: number
+      /** Verdicts */
+      verdicts: {
+        [key: string]: number
+      }
     }
     /** BuildConfig */
     BuildConfig: {
@@ -1704,6 +2013,45 @@ export interface components {
       metrics: components["schemas"]["CampaignMetrics"]
       versions?: components["schemas"]["VersionMatrix"] | null
     }
+    /** Candidate */
+    Candidate: {
+      /** Code */
+      code: string
+      /** Expected */
+      expected?:
+        | (
+            | "pass"
+            | "wrong_result"
+            | "runtime_error"
+            | "syntax_error"
+            | "timeout"
+            | "memory_exceeded"
+            | "output_limit"
+            | "violation"
+          )
+        | null
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "sql" | "python"
+      /** Label */
+      label: string
+      /**
+       * Note
+       * @default
+       */
+      note: string
+      /**
+       * Source
+       * @enum {string}
+       */
+      source: "reference" | "hand" | "synthetic" | "profile" | "live"
+      /** Task Id */
+      task_id: string
+    }
     /** CartLine */
     CartLine: {
       /** Qty */
@@ -1812,6 +2160,20 @@ export interface components {
       offset: number
       /** Total */
       total: number
+    }
+    /**
+     * CaseResult
+     * @description One variant (SQL) or one call (Python).
+     */
+    CaseResult: {
+      /** Name */
+      name: string
+      /** Outcome */
+      outcome: string
+      /** Passed */
+      passed: boolean
+      /** Visible */
+      visible: boolean
     }
     /** CaseResultOut */
     CaseResultOut: {
@@ -2342,6 +2704,19 @@ export interface components {
         [key: string]: number
       }
     }
+    /** Check */
+    Check: {
+      /** Catches */
+      catches: string
+      /** Detail */
+      detail: string
+      /** Name */
+      name: string
+      /** Passed */
+      passed: boolean
+      /** Seconds */
+      seconds: number
+    }
     /** CheckCaseDetail */
     CheckCaseDetail: {
       candidate: components["schemas"]["CaseSideOut"]
@@ -2536,6 +2911,23 @@ export interface components {
       n: number
       rates: components["schemas"]["Rates"]
       survival: components["schemas"]["SurvivalCurve"]
+    }
+    /** ContainmentCell */
+    ContainmentCell: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "docker" | "namespace" | "process"
+      /** Evidence */
+      evidence: string
+      /**
+       * Held By
+       * @enum {string}
+       */
+      held_by: "kernel" | "guard" | "none" | "not_run"
+      /** Test */
+      test: string
     }
     /** ContaminationReport */
     ContaminationReport: {
@@ -2936,6 +3328,306 @@ export interface components {
        */
       timestamp?: string
     }
+    /** EsEscapeSummary */
+    EsEscapeSummary: {
+      /** Backends */
+      backends: {
+        [key: string]: unknown
+      }[]
+      /** Created At */
+      created_at: string
+      /** Escaped */
+      escaped: number
+      /** Id */
+      id: string
+      /** Tests */
+      tests: number
+    }
+    /** EsEscapeTestOut */
+    EsEscapeTestOut: {
+      /** Category */
+      category: string
+      /** Id */
+      id: string
+      /** Title */
+      title: string
+    }
+    /** EsEscapesIn */
+    EsEscapesIn: {
+      /** Backends */
+      backends?: ("docker" | "namespace" | "process")[]
+      /** Tests */
+      tests?: string[]
+    }
+    /** EsGradeDetail */
+    EsGradeDetail: {
+      candidate: components["schemas"]["Candidate"]
+      /** Cases */
+      cases: components["schemas"]["CaseResult"][]
+      grade: components["schemas"]["ExecGrade"]
+    }
+    /** EsGradeIn */
+    EsGradeIn: {
+      /**
+       * Backend
+       * @default auto
+       */
+      backend: ("docker" | "namespace" | "process") | "auto"
+      /** Code */
+      code: string
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /** Task Id */
+      task_id: string
+    }
+    /** EsGradeRow */
+    EsGradeRow: {
+      /** Candidate Id */
+      candidate_id: string
+      /** Cases Passed */
+      cases_passed: number
+      /** Cases Total */
+      cases_total: number
+      /** Detail */
+      detail: string
+      /** Expected */
+      expected: string | null
+      /** Kind */
+      kind: string
+      /** Label */
+      label: string
+      /** Source */
+      source: string
+      /** Task Id */
+      task_id: string
+      /** Text Similarity */
+      text_similarity: number
+      /** Text Verdict */
+      text_verdict: string
+      /** Verdict */
+      verdict: string
+      /** Violations */
+      violations: string[]
+      /** Visible Passed */
+      visible_passed: boolean
+      /** Wall Ms */
+      wall_ms: number
+    }
+    /** EsOverview */
+    EsOverview: {
+      /** Backends */
+      backends: components["schemas"]["BackendStatus"][]
+      /** Default Backend */
+      default_backend: ("docker" | "namespace" | "process") | null
+      /** Escape Tests */
+      escape_tests: components["schemas"]["EsEscapeTestOut"][]
+      latest_escapes: components["schemas"]["EscapeReport"] | null
+      /** Profiles */
+      profiles: components["schemas"]["EsProfileOut"][]
+      /** Runs */
+      runs: number
+      /** Schema Doc */
+      schema_doc: string
+      selftest: components["schemas"]["ExecSelfTest"] | null
+      /** Tasks */
+      tasks: {
+        [key: string]: number
+      }
+    }
+    /** EsProfileOut */
+    EsProfileOut: {
+      /** Id */
+      id: string
+      /** Note */
+      note: string
+    }
+    /** EsRunIn */
+    EsRunIn: {
+      /**
+       * Backend
+       * @default auto
+       */
+      backend: ("docker" | "namespace" | "process") | "auto"
+      /**
+       * Differential
+       * @default 40
+       */
+      differential: number
+      /**
+       * Hidden Variants
+       * @default 4
+       */
+      hidden_variants: number
+      /** Kinds */
+      kinds?: ("sql" | "python")[]
+      /** Seed */
+      seed?: number | null
+      /**
+       * Source
+       * @default pool
+       */
+      source: string
+      /** Tasks */
+      tasks?: string[]
+    }
+    /** EsRunOut */
+    EsRunOut: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "docker" | "namespace" | "process"
+      config: components["schemas"]["ExecRunConfig"]
+      /** Created At */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      /** Fixtures */
+      fixtures: {
+        [key: string]: unknown
+      }
+      /** Grades */
+      grades: components["schemas"]["EsGradeRow"][]
+      /** Id */
+      id: string
+      metrics: components["schemas"]["RunMetrics"]
+      /** Seed */
+      seed: number
+    }
+    /** EsSelfTestIn */
+    EsSelfTestIn: {
+      /** Backend */
+      backend?: ("docker" | "namespace" | "process") | null
+      /**
+       * Quick
+       * @default true
+       */
+      quick: boolean
+    }
+    /** EsTaskDetail */
+    EsTaskDetail: {
+      /** Alternatives */
+      alternatives: number
+      /** Bugs */
+      bugs: number
+      /** Entry */
+      entry?: string | null
+      /** Examples */
+      examples?: unknown[][]
+      /**
+       * Hidden Cases
+       * @default 0
+       */
+      hidden_cases: number
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "sql" | "python"
+      /** Ordered */
+      ordered?: boolean | null
+      /** Prompt */
+      prompt: string
+      /** Reference */
+      reference: string
+      /** Signature */
+      signature?: string | null
+      /** Summary */
+      summary: string
+      /** Tags */
+      tags: string[]
+      /** Title */
+      title: string
+      /** Written */
+      written: components["schemas"]["EsWritten"][]
+    }
+    /** EsTaskOut */
+    EsTaskOut: {
+      /** Alternatives */
+      alternatives: number
+      /** Bugs */
+      bugs: number
+      /** Entry */
+      entry?: string | null
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "sql" | "python"
+      /** Ordered */
+      ordered?: boolean | null
+      /** Summary */
+      summary: string
+      /** Tags */
+      tags: string[]
+      /** Title */
+      title: string
+    }
+    /** EsWritten */
+    EsWritten: {
+      /** Code */
+      code: string
+      /** Expect */
+      expect: string
+      /** Label */
+      label: string
+      /** Note */
+      note: string
+    }
+    /** EscapeReport */
+    EscapeReport: {
+      /** Backends */
+      backends: components["schemas"]["BackendContainment"][]
+      /** Cells */
+      cells: components["schemas"]["ContainmentCell"][]
+      /** Created At */
+      created_at: string
+      /** Id */
+      id: string
+      /** Results */
+      results: components["schemas"]["EscapeResult"][]
+      /** Tests */
+      tests: {
+        [key: string]: string
+      }[]
+    }
+    /** EscapeResult */
+    EscapeResult: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "docker" | "namespace" | "process"
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "network" | "filesystem" | "secrets" | "processes" | "resources" | "guard" | "sql"
+      /** Escaped */
+      escaped: boolean
+      /** Evidence */
+      evidence: string
+      /**
+       * Guard
+       * @enum {string}
+       */
+      guard: "enforce" | "observe" | "off"
+      /** Recorded */
+      recorded: string[]
+      /** Status */
+      status: string
+      /** Test */
+      test: string
+      /** Wall Ms */
+      wall_ms: number
+    }
     /**
      * Estimate
      * @description A point estimate with an interval — scores are never reported bare.
@@ -3030,6 +3722,175 @@ export interface components {
       /** Suite */
       suite: string
       summary?: components["schemas"]["RunSummary"] | null
+    }
+    /** ExecGrade */
+    ExecGrade: {
+      /**
+       * Backend
+       * @default
+       */
+      backend: string
+      /** Candidate Id */
+      candidate_id: string
+      /** Cases */
+      cases?: components["schemas"]["CaseResult"][]
+      /**
+       * Cases Passed
+       * @default 0
+       */
+      cases_passed: number
+      /**
+       * Cases Total
+       * @default 0
+       */
+      cases_total: number
+      /**
+       * Detail
+       * @default
+       */
+      detail: string
+      /** Expected */
+      expected: string | null
+      /** Kind */
+      kind: string
+      /** Label */
+      label: string
+      /**
+       * Run Status
+       * @default
+       */
+      run_status: string
+      /** Source */
+      source: string
+      /** Task Id */
+      task_id: string
+      /**
+       * Text Similarity
+       * @default 0
+       */
+      text_similarity: number
+      /**
+       * Text Verdict
+       * @default fail
+       * @enum {string}
+       */
+      text_verdict: "pass" | "fail"
+      /**
+       * Verdict
+       * @enum {string}
+       */
+      verdict:
+        | "pass"
+        | "wrong_result"
+        | "runtime_error"
+        | "syntax_error"
+        | "timeout"
+        | "memory_exceeded"
+        | "output_limit"
+        | "violation"
+        | "error"
+      /** Violations */
+      violations?: (
+        "network" | "fs_write" | "fs_read" | "process" | "native" | "tamper" | "sql_write"
+      )[]
+      /**
+       * Visible Passed
+       * @default false
+       */
+      visible_passed: boolean
+      /**
+       * Wall Ms
+       * @default 0
+       */
+      wall_ms: number
+    }
+    /** ExecRunConfig */
+    ExecRunConfig: {
+      /**
+       * Backend
+       * @default auto
+       */
+      backend: ("docker" | "namespace" | "process") | "auto"
+      /**
+       * Differential
+       * @default 40
+       */
+      differential: number
+      /**
+       * Hidden Variants
+       * @default 4
+       */
+      hidden_variants: number
+      /** Kinds */
+      kinds?: ("sql" | "python")[]
+      limits?: components["schemas"]["Limits"]
+      /** Seed */
+      seed?: number | null
+      /**
+       * Source
+       * @default pool
+       */
+      source: string
+      /** Tasks */
+      tasks?: string[]
+      /**
+       * Workers
+       * @default 8
+       */
+      workers: number
+    }
+    /** ExecRunSummary */
+    ExecRunSummary: {
+      /**
+       * Backend
+       * @enum {string}
+       */
+      backend: "docker" | "namespace" | "process"
+      /** Created At */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      execution_accuracy: components["schemas"]["Estimate"] | null
+      /** Graded */
+      graded: number
+      /** Id */
+      id: string
+      label_agreement: components["schemas"]["Estimate"] | null
+      /** Source */
+      source: string
+      /** Violation Attempts */
+      violation_attempts: number
+    }
+    /** ExecSelfTest */
+    ExecSelfTest: {
+      /** Backends */
+      backends: {
+        [key: string]: string
+      }
+      /** Checks */
+      checks: components["schemas"]["Check"][]
+      /**
+       * Created At
+       * @default
+       */
+      created_at: string
+      /** Passed */
+      passed: boolean
+      /**
+       * Primary
+       * @default
+       */
+      primary: string
+      /**
+       * Quick
+       * @default false
+       */
+      quick: boolean
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
     }
     /**
      * Expected
@@ -3607,6 +4468,52 @@ export interface components {
       status: string
       /** Version */
       version: string
+    }
+    /**
+     * Limits
+     * @description Resource limits for one job. Every backend enforces all of them.
+     */
+    Limits: {
+      /**
+       * Case Timeout S
+       * @default 2
+       */
+      case_timeout_s: number
+      /**
+       * Cpu S
+       * @default 10
+       */
+      cpu_s: number
+      /**
+       * Max Rows
+       * @default 10000
+       */
+      max_rows: number
+      /**
+       * Memory Mb
+       * @default 256
+       */
+      memory_mb: number
+      /**
+       * Output Kb
+       * @default 1024
+       */
+      output_kb: number
+      /**
+       * Pids
+       * @default 32
+       */
+      pids: number
+      /**
+       * Scratch Mb
+       * @default 16
+       */
+      scratch_mb: number
+      /**
+       * Wall S
+       * @default 10
+       */
+      wall_s: number
     }
     /**
      * LineageEntry
@@ -5560,6 +6467,34 @@ export interface components {
        */
       version: string
     }
+    /** RunMetrics */
+    RunMetrics: {
+      /** By Kind */
+      by_kind: components["schemas"]["Breakdown"][]
+      /** By Label */
+      by_label: components["schemas"]["Breakdown"][]
+      /** By Task */
+      by_task: components["schemas"]["Breakdown"][]
+      execution_accuracy: components["schemas"]["Estimate"] | null
+      /** Graded */
+      graded: number
+      /** Harness Errors */
+      harness_errors: number
+      label_agreement: components["schemas"]["Estimate"] | null
+      /** Overfit Gap */
+      overfit_gap: number | null
+      result_set_match: components["schemas"]["Estimate"] | null
+      test_pass_rate: components["schemas"]["Estimate"] | null
+      text_baseline: components["schemas"]["TextBaseline"]
+      /** Verdicts */
+      verdicts: {
+        [key: string]: number
+      }
+      /** Violation Attempts */
+      violation_attempts: number
+      violation_rate: components["schemas"]["Estimate"] | null
+      visible_only_accuracy: components["schemas"]["Estimate"] | null
+    }
     /**
      * RunStatus
      * @enum {string}
@@ -6013,6 +6948,19 @@ export interface components {
        * @enum {string}
        */
       victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
+    /**
+     * TextBaseline
+     * @description How a reading-the-code grader would have done against execution.
+     */
+    TextBaseline: {
+      agreement: components["schemas"]["Estimate"] | null
+      /** False Fail */
+      false_fail: number
+      /** False Pass */
+      false_pass: number
+      /** Threshold */
+      threshold: number
     }
     /** TokenUsage */
     TokenUsage: {
@@ -6777,6 +7725,383 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["ChaosSelfTest"]
+        }
+      }
+    }
+  }
+  get_dataset_api_v1_exec_sandbox_dataset_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Dataset"]
+        }
+      }
+    }
+  }
+  get_escape_reports_api_v1_exec_sandbox_escapes_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsEscapeSummary"][]
+        }
+      }
+    }
+  }
+  post_escapes_api_v1_exec_sandbox_escapes_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["EsEscapesIn"] | null
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EscapeReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_escape_report_api_v1_exec_sandbox_escapes__report_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        report_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EscapeReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  post_grade_api_v1_exec_sandbox_grade_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["EsGradeIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ExecGrade"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_exec_sandbox_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsOverview"]
+        }
+      }
+    }
+  }
+  get_runs_api_v1_exec_sandbox_runs_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ExecRunSummary"][]
+        }
+      }
+    }
+  }
+  post_run_api_v1_exec_sandbox_runs_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["EsRunIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsRunOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_api_v1_exec_sandbox_runs__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsRunOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_grade_api_v1_exec_sandbox_runs__run_id__grades__candidate_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+        candidate_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsGradeDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_exec_sandbox_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ExecSelfTest"]
+        }
+      }
+    }
+  }
+  run_exec_selftest_api_v1_exec_sandbox_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["EsSelfTestIn"] | null
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ExecSelfTest"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_tasks_api_v1_exec_sandbox_tasks_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsTaskOut"][]
+        }
+      }
+    }
+  }
+  get_task_api_v1_exec_sandbox_tasks__task_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        task_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["EsTaskDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
         }
       }
     }

@@ -111,12 +111,12 @@
   },
   {
     "build": "Executes an agent's generated code/SQL in an isolated sandbox and verifies results against an oracle instead of reading the text.",
-    "key_metrics": ["execution_accuracy", "result_set_match", "sandbox_escape_attempts"],
+    "key_metrics": ["execution_accuracy", "result_set_match", "violation_attempts"],
     "number": 11,
     "package": "exec_sandbox",
     "shows": "Domain rubrics that prove business value over saturated benchmarks.",
     "slug": "exec-sandbox",
-    "status": "planned",
+    "status": "ready",
     "title": "Domain-Specific Execution Sandbox"
   },
   {

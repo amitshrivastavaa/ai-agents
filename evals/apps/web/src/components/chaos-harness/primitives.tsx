@@ -121,16 +121,23 @@ export function RateTile({
   estimate,
   help,
   goodWhenHigh = true,
+  threshold = 0.95,
+  neutral = false,
 }: {
   label: string
   estimate: Estimate | null | undefined
   help: string
   goodWhenHigh?: boolean
+  /** With goodWhenHigh: flag values below this. */
+  threshold?: number
+  /** A measurement, not a pass/fail: never flagged. */
+  neutral?: boolean
 }) {
   const bad =
+    !neutral &&
     estimate != null &&
     estimate.n > 0 &&
-    (goodWhenHigh ? estimate.value < 0.95 : estimate.value > 0)
+    (goodWhenHigh ? estimate.value < threshold : estimate.value > 0)
   return (
     <Tooltip>
       <TooltipTrigger asChild>

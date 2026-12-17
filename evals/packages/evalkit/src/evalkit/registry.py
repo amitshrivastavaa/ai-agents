@@ -156,7 +156,8 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         build="Executes an agent's generated code/SQL in an isolated sandbox and verifies "
         "results against an oracle instead of reading the text.",
         shows="Domain rubrics that prove business value over saturated benchmarks.",
-        key_metrics=("execution_accuracy", "result_set_match", "sandbox_escape_attempts"),
+        key_metrics=("execution_accuracy", "result_set_match", "violation_attempts"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=12,

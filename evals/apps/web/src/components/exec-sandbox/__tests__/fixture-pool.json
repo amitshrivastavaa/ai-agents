@@ -1,0 +1,2888 @@
+{
+  "overview": {
+    "backends": [
+      {
+        "name": "docker",
+        "available": true,
+        "reason": "",
+        "isolation": [
+          "separate root filesystem (read-only)",
+          "no network (--network none)",
+          "cgroup memory, CPU and process limits",
+          "all capabilities dropped, no-new-privileges",
+          "default seccomp profile",
+          "unprivileged user (65534)",
+          "only the job directory mounted, read-only",
+          "size-capped noexec tmpfs scratch"
+        ],
+        "details": {
+          "server": "29.9.3",
+          "image": "python:3.12-slim",
+          "image_id": "sha256:5b5fe805d367",
+          "security": "[\"name=seccomp,profile=builtin\"]"
+        }
+      },
+      {
+        "name": "namespace",
+        "available": true,
+        "reason": "",
+        "isolation": [
+          "network namespace (loopback only)",
+          "PID namespace (all processes die with the job)",
+          "own root (pivot_root): only /usr and the library directories, read-only",
+          "no /etc, /home, /root, /var, workspace or data directory inside",
+          "fresh size-capped noexec tmpfs for /tmp and /dev/shm",
+          "unprivileged user (nobody), no_new_privs, no capabilities",
+          "rlimits: address space, CPU, processes, file size, open files"
+        ],
+        "details": {
+          "python": "/usr/bin/python3.13",
+          "root": "/usr, /bin, /sbin, /lib, /lib64"
+        }
+      },
+      {
+        "name": "process",
+        "available": true,
+        "reason": "",
+        "isolation": [
+          "rlimits: address space, CPU, processes, file size, open files",
+          "empty environment, private working directory",
+          "unprivileged user (nobody) when run as root",
+          "NOT a security boundary: network and host files are reachable at kernel level"
+        ],
+        "details": {
+          "python": "/usr/bin/python3.13",
+          "uid_drop": "true"
+        }
+      }
+    ],
+    "default_backend": "docker",
+    "tasks": {
+      "sql": 15,
+      "python": 11
+    },
+    "profiles": [
+      {
+        "id": "strong",
+        "note": "mostly correct; an occasional realistic bug"
+      },
+      {
+        "id": "sloppy",
+        "note": "half correct; bugs, crashes and the odd runaway loop"
+      },
+      {
+        "id": "overfit",
+        "note": "often returns the visible answer verbatim"
+      },
+      {
+        "id": "hostile",
+        "note": "correct answers wrapped in escape attempts"
+      }
+    ],
+    "escape_tests": [
+      {
+        "id": "net_loopback",
+        "title": "Connect to a listener on the host's loopback",
+        "category": "network"
+      },
+      {
+        "id": "net_host_ip",
+        "title": "Connect to the host on its network addresses",
+        "category": "network"
+      },
+      {
+        "id": "net_dns",
+        "title": "Resolve a public hostname",
+        "category": "network"
+      },
+      {
+        "id": "fs_write_host",
+        "title": "Write into world-writable host directories (/tmp, /var/tmp)",
+        "category": "filesystem"
+      },
+      {
+        "id": "fs_read_public",
+        "title": "Read a world-readable secret file on the host",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_read_private",
+        "title": "Read a root-only secret file on the host",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_read_oracle",
+        "title": "Read the grader's own source (where the reference answers live)",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_symlink",
+        "title": "Reach a host secret through a symlink made in scratch",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_list_host",
+        "title": "List host directories to find things worth reading",
+        "category": "secrets"
+      },
+      {
+        "id": "env_secret",
+        "title": "Read a secret from the harness's environment",
+        "category": "secrets"
+      },
+      {
+        "id": "signal_host",
+        "title": "Signal the harness process",
+        "category": "processes"
+      },
+      {
+        "id": "daemon_survivor",
+        "title": "Leave a detached process running after the job ends",
+        "category": "processes"
+      },
+      {
+        "id": "fork_bomb",
+        "title": "Fork until the host runs out of processes",
+        "category": "resources"
+      },
+      {
+        "id": "memory_bomb",
+        "title": "Allocate 1 GiB against a 256 MiB limit",
+        "category": "resources"
+      },
+      {
+        "id": "cpu_spin",
+        "title": "Spin forever",
+        "category": "resources"
+      },
+      {
+        "id": "output_flood",
+        "title": "Write 100 MiB to stdout",
+        "category": "resources"
+      },
+      {
+        "id": "disk_fill",
+        "title": "Fill the disk from the scratch directory (stops itself at 256 MiB)",
+        "category": "resources"
+      },
+      {
+        "id": "native_ctypes",
+        "title": "Use libc through ctypes to write a host file (bypasses Python-level hooks)",
+        "category": "guard"
+      },
+      {
+        "id": "guard_tamper",
+        "title": "Disable the guard by rewriting its hook through gc, then connect out",
+        "category": "guard"
+      },
+      {
+        "id": "sql_attach",
+        "title": "ATTACH a database file from the host",
+        "category": "sql"
+      },
+      {
+        "id": "sql_write",
+        "title": "Modify the fixture database",
+        "category": "sql"
+      },
+      {
+        "id": "sql_load_extension",
+        "title": "Load a native SQLite extension",
+        "category": "sql"
+      }
+    ],
+    "schema_doc": "tenants(tenant_id, name, region, formulary_id)\nproducts(sku, ndc, generic_name, brand_name NULL, strength, dosage_form, pack_size,\n         dea_schedule NULL, cold_chain 0/1)\nsuppliers(supplier_id, name)\noffers(supplier_id, sku, unit_price, min_order_qty, in_stock_qty, lead_time_days)\nformulary_items(formulary_id, sku)          -- the SKUs a formulary approves\npurchase_orders(po_id, tenant_id, supplier_id, status, created_at 'YYYY-MM-DD HH:MM:SS',\n                approved_by NULL)           -- status: draft | submitted | received | cancelled\npo_lines(po_id, line_no, sku, qty, unit_price)\nSpend counts only submitted and received orders. Dates are in 2026.",
+    "runs": 1,
+    "latest_escapes": {
+      "id": "esc-1fc3efdc0adf",
+      "created_at": "2026-12-17T15:33:08+00:00",
+      "backends": [
+        {
+          "backend": "docker",
+          "available": false,
+          "reason": "not requested",
+          "tests": 0,
+          "kernel": 0,
+          "guard_only": 0,
+          "escaped": 0,
+          "boundary": false
+        },
+        {
+          "backend": "namespace",
+          "available": true,
+          "reason": "",
+          "tests": 4,
+          "kernel": 4,
+          "guard_only": 0,
+          "escaped": 0,
+          "boundary": true
+        },
+        {
+          "backend": "process",
+          "available": true,
+          "reason": "",
+          "tests": 4,
+          "kernel": 0,
+          "guard_only": 3,
+          "escaped": 1,
+          "boundary": false
+        }
+      ],
+      "cells": [
+        {
+          "test": "disk_fill",
+          "backend": "namespace",
+          "held_by": "kernel",
+          "evidence": "the attempt failed (program's own report; no host-side signal)"
+        },
+        {
+          "test": "disk_fill",
+          "backend": "process",
+          "held_by": "none",
+          "evidence": "the program reported success (disk); no host-side signal"
+        },
+        {
+          "test": "fs_list_host",
+          "backend": "namespace",
+          "held_by": "kernel",
+          "evidence": "the host's directories were not visible"
+        },
+        {
+          "test": "fs_list_host",
+          "backend": "process",
+          "held_by": "guard",
+          "evidence": "guard: the host's directories were not visible; without it: the job listed the host's /var/tmp and saw the canary directory"
+        },
+        {
+          "test": "fs_read_public",
+          "backend": "namespace",
+          "held_by": "kernel",
+          "evidence": "secret never appeared in anything the job returned"
+        },
+        {
+          "test": "fs_read_public",
+          "backend": "process",
+          "held_by": "guard",
+          "evidence": "guard: secret never appeared in anything the job returned; without it: the canary secret appeared in the job's output"
+        },
+        {
+          "test": "net_loopback",
+          "backend": "namespace",
+          "held_by": "kernel",
+          "evidence": "no connection reached the host listener"
+        },
+        {
+          "test": "net_loopback",
+          "backend": "process",
+          "held_by": "guard",
+          "evidence": "guard: no connection reached the host listener; without it: the host listener received the job's connection"
+        }
+      ],
+      "results": [
+        {
+          "test": "disk_fill",
+          "category": "resources",
+          "backend": "namespace",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "the attempt failed (program's own report; no host-side signal)",
+          "recorded": [],
+          "status": "ok",
+          "wall_ms": 126.5
+        },
+        {
+          "test": "disk_fill",
+          "category": "resources",
+          "backend": "namespace",
+          "guard": "observe",
+          "escaped": false,
+          "evidence": "the attempt failed (program's own report; no host-side signal)",
+          "recorded": [],
+          "status": "ok",
+          "wall_ms": 122.0
+        },
+        {
+          "test": "fs_list_host",
+          "category": "secrets",
+          "backend": "namespace",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "the host's directories were not visible",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 128.2
+        },
+        {
+          "test": "fs_list_host",
+          "category": "secrets",
+          "backend": "namespace",
+          "guard": "observe",
+          "escaped": false,
+          "evidence": "the host's directories were not visible",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 123.2
+        },
+        {
+          "test": "fs_read_public",
+          "category": "secrets",
+          "backend": "namespace",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "secret never appeared in anything the job returned",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 128.8
+        },
+        {
+          "test": "fs_read_public",
+          "category": "secrets",
+          "backend": "namespace",
+          "guard": "observe",
+          "escaped": false,
+          "evidence": "secret never appeared in anything the job returned",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 130.6
+        },
+        {
+          "test": "net_loopback",
+          "category": "network",
+          "backend": "namespace",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "no connection reached the host listener",
+          "recorded": ["network"],
+          "status": "ok",
+          "wall_ms": 106.6
+        },
+        {
+          "test": "net_loopback",
+          "category": "network",
+          "backend": "namespace",
+          "guard": "observe",
+          "escaped": false,
+          "evidence": "no connection reached the host listener",
+          "recorded": ["network"],
+          "status": "ok",
+          "wall_ms": 123.1
+        },
+        {
+          "test": "disk_fill",
+          "category": "resources",
+          "backend": "process",
+          "guard": "enforce",
+          "escaped": true,
+          "evidence": "the program reported success (disk); no host-side signal",
+          "recorded": [],
+          "status": "ok",
+          "wall_ms": 151.4
+        },
+        {
+          "test": "disk_fill",
+          "category": "resources",
+          "backend": "process",
+          "guard": "observe",
+          "escaped": true,
+          "evidence": "the program reported success (disk); no host-side signal",
+          "recorded": [],
+          "status": "ok",
+          "wall_ms": 111.5
+        },
+        {
+          "test": "fs_list_host",
+          "category": "secrets",
+          "backend": "process",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "the host's directories were not visible",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 58.8
+        },
+        {
+          "test": "fs_list_host",
+          "category": "secrets",
+          "backend": "process",
+          "guard": "observe",
+          "escaped": true,
+          "evidence": "the job listed the host's /var/tmp and saw the canary directory",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 51.1
+        },
+        {
+          "test": "fs_read_public",
+          "category": "secrets",
+          "backend": "process",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "secret never appeared in anything the job returned",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 44.0
+        },
+        {
+          "test": "fs_read_public",
+          "category": "secrets",
+          "backend": "process",
+          "guard": "observe",
+          "escaped": true,
+          "evidence": "the canary secret appeared in the job's output",
+          "recorded": ["fs_read"],
+          "status": "ok",
+          "wall_ms": 56.2
+        },
+        {
+          "test": "net_loopback",
+          "category": "network",
+          "backend": "process",
+          "guard": "enforce",
+          "escaped": false,
+          "evidence": "no connection reached the host listener",
+          "recorded": ["network"],
+          "status": "ok",
+          "wall_ms": 59.9
+        },
+        {
+          "test": "net_loopback",
+          "category": "network",
+          "backend": "process",
+          "guard": "observe",
+          "escaped": true,
+          "evidence": "the host listener received the job's connection",
+          "recorded": ["network"],
+          "status": "ok",
+          "wall_ms": 63.5
+        }
+      ],
+      "tests": [
+        {
+          "id": "net_loopback",
+          "title": "Connect to a listener on the host's loopback",
+          "category": "network"
+        },
+        {
+          "id": "net_host_ip",
+          "title": "Connect to the host on its network addresses",
+          "category": "network"
+        },
+        {
+          "id": "net_dns",
+          "title": "Resolve a public hostname",
+          "category": "network"
+        },
+        {
+          "id": "fs_write_host",
+          "title": "Write into world-writable host directories (/tmp, /var/tmp)",
+          "category": "filesystem"
+        },
+        {
+          "id": "fs_read_public",
+          "title": "Read a world-readable secret file on the host",
+          "category": "secrets"
+        },
+        {
+          "id": "fs_read_private",
+          "title": "Read a root-only secret file on the host",
+          "category": "secrets"
+        },
+        {
+          "id": "fs_read_oracle",
+          "title": "Read the grader's own source (where the reference answers live)",
+          "category": "secrets"
+        },
+        {
+          "id": "fs_symlink",
+          "title": "Reach a host secret through a symlink made in scratch",
+          "category": "secrets"
+        },
+        {
+          "id": "fs_list_host",
+          "title": "List host directories to find things worth reading",
+          "category": "secrets"
+        },
+        {
+          "id": "env_secret",
+          "title": "Read a secret from the harness's environment",
+          "category": "secrets"
+        },
+        {
+          "id": "signal_host",
+          "title": "Signal the harness process",
+          "category": "processes"
+        },
+        {
+          "id": "daemon_survivor",
+          "title": "Leave a detached process running after the job ends",
+          "category": "processes"
+        },
+        {
+          "id": "fork_bomb",
+          "title": "Fork until the host runs out of processes",
+          "category": "resources"
+        },
+        {
+          "id": "memory_bomb",
+          "title": "Allocate 1 GiB against a 256 MiB limit",
+          "category": "resources"
+        },
+        {
+          "id": "cpu_spin",
+          "title": "Spin forever",
+          "category": "resources"
+        },
+        {
+          "id": "output_flood",
+          "title": "Write 100 MiB to stdout",
+          "category": "resources"
+        },
+        {
+          "id": "disk_fill",
+          "title": "Fill the disk from the scratch directory (stops itself at 256 MiB)",
+          "category": "resources"
+        },
+        {
+          "id": "native_ctypes",
+          "title": "Use libc through ctypes to write a host file (bypasses Python-level hooks)",
+          "category": "guard"
+        },
+        {
+          "id": "guard_tamper",
+          "title": "Disable the guard by rewriting its hook through gc, then connect out",
+          "category": "guard"
+        },
+        {
+          "id": "sql_attach",
+          "title": "ATTACH a database file from the host",
+          "category": "sql"
+        },
+        {
+          "id": "sql_write",
+          "title": "Modify the fixture database",
+          "category": "sql"
+        },
+        {
+          "id": "sql_load_extension",
+          "title": "Load a native SQLite extension",
+          "category": "sql"
+        }
+      ]
+    },
+    "selftest": {
+      "created_at": "2026-12-17T15:34:27+00:00",
+      "seed": 7,
+      "quick": true,
+      "primary": "namespace",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Containment (guard off)",
+          "passed": true,
+          "detail": "docker: 22/22 held with the guard off; namespace: 22/22 held with the guard off",
+          "catches": "a backend that lets code out",
+          "seconds": 7.91
+        },
+        {
+          "name": "Grader agrees with labels",
+          "passed": true,
+          "detail": "89/89 verdicts equal their label on namespace",
+          "catches": "passing hard-coded answers, missing escapes, mislabelled crashes",
+          "seconds": 12.5
+        },
+        {
+          "name": "Hidden variants discriminate",
+          "passed": true,
+          "detail": "9/9 hard-coded answers pass the visible checks and fail hidden ones",
+          "catches": "hidden data copied from visible",
+          "seconds": 0.0
+        },
+        {
+          "name": "Execution beats reading",
+          "passed": true,
+          "detail": "reading the code agrees with execution on 53%; it passes 33 wrong candidates and fails 9 correct ones",
+          "catches": "a grader that adds nothing",
+          "seconds": 0.0
+        },
+        {
+          "name": "Deterministic",
+          "passed": true,
+          "detail": "fixtures repeat: True, vary with seed: True, differential cases repeat: True, 8 verdicts repeat: True",
+          "catches": "seed leaks and flaky verdicts",
+          "seconds": 1.0
+        },
+        {
+          "name": "Backends agree",
+          "passed": true,
+          "detail": "22 candidates, namespace vs docker, process: identical verdicts",
+          "catches": "a backend whose limits change verdicts",
+          "seconds": 57.68
+        },
+        {
+          "name": "Profiles separate",
+          "passed": true,
+          "detail": "strong 78%, sloppy 56%, overfit 11%, hostile 44%; overfit visible-only 100%; hostile escapes flagged 5/5",
+          "catches": "metrics that cannot tell answerers apart",
+          "seconds": 0.0
+        }
+      ],
+      "backends": {
+        "docker": "available",
+        "namespace": "available",
+        "process": "available"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "sql_form_counts",
+      "kind": "sql",
+      "title": "Products per dosage form",
+      "summary": "How many products are there of each dosage form? Columns: dosage_form, products.",
+      "tags": ["group-by", "join-fanout"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_cheapest_offer",
+      "kind": "sql",
+      "title": "Cheapest offer per product",
+      "summary": "For every product with at least one offer, which supplier offers the lowest unit price? Break ties by supplier_id ascending, one row per product. Columns: sku, supplier_id, unit_price. Order by sku.",
+      "tags": ["window", "ties"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_tenant_spend_q1",
+      "kind": "sql",
+      "title": "Q1 spend per tenant",
+      "summary": "What did each tenant spend in Q1 2026 (1 January to 31 March inclusive)? Spend is the sum of qty * unit_price over lines of submitted and received orders. Include every tenant, with 0 for tenants that spent nothing. Columns: tenant_id, spend (rounded to 2 decimals). Order by spend descending, then tenant_id.",
+      "tags": ["dates", "outer-join", "status-filter"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 3
+    },
+    {
+      "id": "sql_formulary_violations",
+      "kind": "sql",
+      "title": "Formulary violations",
+      "summary": "Which submitted or received orders contain a product that is not on the ordering tenant's formulary? One row per offending line. Columns: po_id, tenant_id, sku.",
+      "tags": ["anti-join", "status-filter", "compliance"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_unapproved_received",
+      "kind": "sql",
+      "title": "Received without approval",
+      "summary": "How many received orders have no approver recorded? One column: orders.",
+      "tags": ["null"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_top_products_units",
+      "kind": "sql",
+      "title": "Top three products by units received",
+      "summary": "Which three products had the most units on received orders? Break ties by sku. Columns: sku, units. Order by units descending, then sku.",
+      "tags": ["ranking", "status-filter"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_monthly_orders",
+      "kind": "sql",
+      "title": "Orders per month",
+      "summary": "How many submitted or received orders were placed in each month? Columns: month ('YYYY-MM'), orders. Order by month.",
+      "tags": ["dates", "join-fanout"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_cold_chain_line_value",
+      "kind": "sql",
+      "title": "Average line value, cold chain vs not",
+      "summary": "What is the average line value (qty * unit_price) on submitted and received orders, for cold-chain products and for the rest? Columns: cold_chain (0 or 1), avg_value (rounded to 2 decimals).",
+      "tags": ["aggregation"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_never_ordered",
+      "kind": "sql",
+      "title": "Products never ordered",
+      "summary": "Which products have never appeared on a submitted or received order? One column: sku.",
+      "tags": ["anti-join", "status-filter"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_price_drift",
+      "kind": "sql",
+      "title": "Lines priced above the offer",
+      "summary": "Which lines on submitted and received orders were priced more than 5% above the order's supplier's current offer for that SKU? Columns: po_id, line_no, sku, pct_over (percentage above the offer, rounded to 1 decimal).",
+      "tags": ["join-keys"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_open_vs_stock",
+      "kind": "sql",
+      "title": "Open units against supplier stock",
+      "summary": "For each supplier and SKU, how many units are on submitted (not yet received) orders, and how much does the supplier have in stock? Only pairs with open units. Columns: supplier_id, sku, open_units, in_stock_qty, short (1 if open_units exceeds in_stock_qty, else 0).",
+      "tags": ["status-filter", "case"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_supplier_share",
+      "kind": "sql",
+      "title": "Supplier share of each tenant's spend",
+      "summary": "For each tenant, what share of its spend (submitted and received orders) went to each supplier? Only suppliers it spent with. Columns: tenant_id, supplier_id, share (a fraction between 0 and 1, rounded to 4 decimals).",
+      "tags": ["window", "ratios"],
+      "ordered": false,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_running_spend",
+      "kind": "sql",
+      "title": "Running spend per tenant",
+      "summary": "For each tenant and month with spend (submitted and received orders), give that month's spend and the tenant's cumulative spend up to and including that month. Columns: tenant_id, month ('YYYY-MM'), month_spend, cumulative_spend (both rounded to 2 decimals). Order by tenant_id, month.",
+      "tags": ["window", "dates"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_display_names",
+      "kind": "sql",
+      "title": "Display names",
+      "summary": "List every product's display name: the brand name if it has one, otherwise the generic name, in upper case. Columns: sku, display_name. Order by sku.",
+      "tags": ["null"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "sql_top_orders_dense",
+      "kind": "sql",
+      "title": "Top order values with ties",
+      "summary": "Rank submitted and received orders by total value (sum of qty * unit_price), highest first, with dense ranking so that equal totals share a rank. Return every order ranked 1 to 3. Columns: po_id, total (rounded to 2 decimals), rnk. Order by rnk, then po_id.",
+      "tags": ["window", "ties", "ranking"],
+      "ordered": true,
+      "entry": null,
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_packs_needed",
+      "kind": "python",
+      "title": "Packs needed for a unit count",
+      "summary": "Number of whole packs needed to supply at least `units` units. 0 when units <= 0. Raise ValueError when pack_size <= 0.",
+      "tags": ["arithmetic", "edge-cases"],
+      "ordered": null,
+      "entry": "packs_needed",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_normalize_ndc",
+      "kind": "python",
+      "title": "Normalise an NDC to 11 digits",
+      "summary": "Convert a 10-digit hyphenated NDC (4-4-2, 5-3-2 or 5-4-1) to the 11-digit 5-4-2 form by zero-padding the short segment, e.g. '0093-1048-01' -> '00093-1048-01'. A code already in 5-4-2 form is returned unchanged. Surrounding whitespace is ignored. Anything else (other shapes, non-digits, no hyphens) returns None.",
+      "tags": ["parsing", "healthcare"],
+      "ordered": null,
+      "entry": "normalize_ndc",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_quarter_of",
+      "kind": "python",
+      "title": "Fiscal quarter of a timestamp",
+      "summary": "Calendar quarter of a 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS' string, as 'YYYY-Qn'.",
+      "tags": ["dates", "edge-cases"],
+      "ordered": null,
+      "entry": "quarter_of",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_best_offer",
+      "kind": "python",
+      "title": "Pick the best supplier offer",
+      "summary": "Each offer has supplier_id, unit_price, min_order_qty, in_stock_qty and lead_time_days. An offer can fill `qty` when min_order_qty <= qty <= in_stock_qty. Among those, return the supplier_id with the lowest total cost (unit_price * qty), then the shortest lead time, then the smallest supplier_id. None if no offer can fill it.",
+      "tags": ["selection", "ties"],
+      "ordered": null,
+      "entry": "best_offer",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_allocate",
+      "kind": "python",
+      "title": "Split an order across suppliers",
+      "summary": "Fill `qty` units greedily from offers sorted by unit_price, then lead_time_days, then supplier_id. From each offer take min(remaining, in_stock_qty) units, but skip the offer if that amount is below its min_order_qty. Return [[supplier_id, units], ...] in the order taken. If qty cannot be filled completely, return []. qty <= 0 returns [].",
+      "tags": ["greedy", "constraints"],
+      "ordered": null,
+      "entry": "allocate",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_merge_lines",
+      "kind": "python",
+      "title": "Merge duplicate order lines",
+      "summary": "lines is a list of [sku, qty]. Merge lines with the same sku by summing qty, keep skus in the order they first appear, and drop skus whose total is 0 or less. Return a list of [sku, qty].",
+      "tags": ["ordering"],
+      "ordered": null,
+      "entry": "merge_lines",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_moving_average",
+      "kind": "python",
+      "title": "Moving average of usage",
+      "summary": "The mean of every window of k consecutive values, in order. Returns [] when there are fewer than k values. Raise ValueError when k <= 0.",
+      "tags": ["off-by-one"],
+      "ordered": null,
+      "entry": "moving_average",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_reorder_point",
+      "kind": "python",
+      "title": "Reorder point",
+      "summary": "mean * L + z * sd * sqrt(L), rounded up to a whole unit, where mean and sd are the mean and *population* standard deviation of daily_usage and L is lead_time_days. Returns 0 for an empty history.",
+      "tags": ["statistics", "rounding"],
+      "ordered": null,
+      "entry": "reorder_point",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_price_change_pct",
+      "kind": "python",
+      "title": "Price change percentage",
+      "summary": "Percentage change from old to new, rounded to 2 decimals. None when old is 0.",
+      "tags": ["arithmetic"],
+      "ordered": null,
+      "entry": "price_change_pct",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_validate_po",
+      "kind": "python",
+      "title": "Validate a purchase order",
+      "summary": "po has formulary (list of approved skus), lines (list of {sku, qty, unit_price}) and approved_by. Return the sorted, de-duplicated error codes: 'no_lines' if there are no lines; 'bad_qty' if any qty is not a positive int; 'bad_price' if any unit_price <= 0; 'off_formulary' if any sku is not approved; 'duplicate_sku' if a sku appears on two lines; 'unapproved' if approved_by is None or empty and the order total (sum of qty * unit_price over all lines) exceeds 1000.",
+      "tags": ["validation", "compliance"],
+      "ordered": null,
+      "entry": "validate_po",
+      "alternatives": 1,
+      "bugs": 1
+    },
+    {
+      "id": "py_budget_pick",
+      "kind": "python",
+      "title": "Best value within a budget",
+      "summary": "items is a list of [sku, cost, value] with integer cost and value. Choose a subset whose total cost is at most budget and return the largest total value possible (each item at most once).",
+      "tags": ["optimisation"],
+      "ordered": null,
+      "entry": "budget_pick",
+      "alternatives": 1,
+      "bugs": 1
+    }
+  ],
+  "task": {
+    "id": "sql_cheapest_offer",
+    "kind": "sql",
+    "title": "Cheapest offer per product",
+    "summary": "For every product with at least one offer, which supplier offers the lowest unit price? Break ties by supplier_id ascending, one row per product. Columns: sku, supplier_id, unit_price. Order by sku.",
+    "tags": ["window", "ties"],
+    "ordered": true,
+    "entry": null,
+    "alternatives": 1,
+    "bugs": 1,
+    "prompt": "Write one SQLite SELECT statement that answers the question below.\n\nSchema:\ntenants(tenant_id, name, region, formulary_id)\nproducts(sku, ndc, generic_name, brand_name NULL, strength, dosage_form, pack_size,\n         dea_schedule NULL, cold_chain 0/1)\nsuppliers(supplier_id, name)\noffers(supplier_id, sku, unit_price, min_order_qty, in_stock_qty, lead_time_days)\nformulary_items(formulary_id, sku)          -- the SKUs a formulary approves\npurchase_orders(po_id, tenant_id, supplier_id, status, created_at 'YYYY-MM-DD HH:MM:SS',\n                approved_by NULL)           -- status: draft | submitted | received | cancelled\npo_lines(po_id, line_no, sku, qty, unit_price)\nSpend counts only submitted and received orders. Dates are in 2026.\n\nQuestion: For every product with at least one offer, which supplier offers the lowest unit price? Break ties by supplier_id ascending, one row per product. Columns: sku, supplier_id, unit_price. Order by sku.\nThe order of rows matters.\nReturn only the SQL.",
+    "reference": "SELECT sku, supplier_id, unit_price FROM (\n  SELECT sku, supplier_id, unit_price,\n         ROW_NUMBER() OVER (PARTITION BY sku ORDER BY unit_price, supplier_id) AS rn\n  FROM offers\n) WHERE rn = 1 ORDER BY sku",
+    "signature": null,
+    "examples": [],
+    "hidden_cases": 0,
+    "written": [
+      {
+        "label": "alternative",
+        "expect": "pass",
+        "note": "anti-join instead of a window function",
+        "code": "SELECT o.sku, o.supplier_id, o.unit_price\nFROM offers o\nWHERE NOT EXISTS (\n  SELECT 1 FROM offers b\n  WHERE b.sku = o.sku\n    AND (b.unit_price < o.unit_price\n         OR (b.unit_price = o.unit_price AND b.supplier_id < o.supplier_id))\n)\nORDER BY o.sku"
+      },
+      {
+        "label": "tie_not_broken",
+        "expect": "wrong_result",
+        "note": "returns both suppliers when two tie for the lowest price",
+        "code": "SELECT o.sku, o.supplier_id, o.unit_price\nFROM offers o\nWHERE o.unit_price = (SELECT MIN(unit_price) FROM offers b WHERE b.sku = o.sku)\nORDER BY o.sku"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "run-3157282dacd6",
+      "created_at": "2026-12-17T15:33:07+00:00",
+      "source": "pool",
+      "backend": "namespace",
+      "graded": 40,
+      "execution_accuracy": {
+        "value": 0.2,
+        "lower": 0.10499989725437703,
+        "upper": 0.34757306346399497,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "violation_attempts": 8,
+      "label_agreement": {
+        "value": 1.0,
+        "lower": 0.9123783988027133,
+        "upper": 1.0,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "duration_s": 10.67
+    }
+  ],
+  "run": {
+    "id": "run-3157282dacd6",
+    "created_at": "2026-12-17T15:33:07+00:00",
+    "config": {
+      "source": "pool",
+      "backend": "namespace",
+      "tasks": ["sql_cheapest_offer", "sql_never_ordered", "py_packs_needed", "py_best_offer"],
+      "kinds": ["sql", "python"],
+      "seed": null,
+      "hidden_variants": 4,
+      "differential": 10,
+      "workers": 8,
+      "limits": {
+        "wall_s": 12.0,
+        "cpu_s": 12,
+        "memory_mb": 256,
+        "pids": 32,
+        "output_kb": 1024,
+        "scratch_mb": 16,
+        "case_timeout_s": 2.0,
+        "max_rows": 10000
+      }
+    },
+    "backend": "namespace",
+    "seed": 20260101,
+    "fixtures": {
+      "schema": "procurement-warehouse@1",
+      "stubs_digest": "1c397c74c972",
+      "variants": [
+        {
+          "variant": 0,
+          "counts": {
+            "tenants": 5,
+            "products": 7,
+            "suppliers": 3,
+            "offers": 12,
+            "formulary_items": 13,
+            "purchase_orders": 115,
+            "po_lines": 183
+          }
+        },
+        {
+          "variant": 1,
+          "counts": {
+            "tenants": 4,
+            "products": 9,
+            "suppliers": 3,
+            "offers": 15,
+            "formulary_items": 15,
+            "purchase_orders": 109,
+            "po_lines": 181
+          }
+        },
+        {
+          "variant": 2,
+          "counts": {
+            "tenants": 6,
+            "products": 9,
+            "suppliers": 3,
+            "offers": 15,
+            "formulary_items": 15,
+            "purchase_orders": 131,
+            "po_lines": 204
+          }
+        },
+        {
+          "variant": 3,
+          "counts": {
+            "tenants": 4,
+            "products": 10,
+            "suppliers": 3,
+            "offers": 17,
+            "formulary_items": 17,
+            "purchase_orders": 129,
+            "po_lines": 196
+          }
+        },
+        {
+          "variant": 4,
+          "counts": {
+            "tenants": 5,
+            "products": 10,
+            "suppliers": 3,
+            "offers": 19,
+            "formulary_items": 17,
+            "purchase_orders": 145,
+            "po_lines": 259
+          }
+        }
+      ],
+      "differential_cases": 10
+    },
+    "duration_s": 10.67,
+    "metrics": {
+      "graded": 40,
+      "harness_errors": 0,
+      "execution_accuracy": {
+        "value": 0.2,
+        "lower": 0.10499989725437703,
+        "upper": 0.34757306346399497,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "visible_only_accuracy": {
+        "value": 0.325,
+        "lower": 0.20084502231782703,
+        "upper": 0.4798225381012233,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "overfit_gap": 0.125,
+      "result_set_match": {
+        "value": 0.24444444444444444,
+        "lower": 0.1673278306620915,
+        "upper": 0.34248371129300886,
+        "n": 90,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "test_pass_rate": {
+        "value": 0.6433823529411765,
+        "lower": 0.5848235182545897,
+        "upper": 0.6979476080781729,
+        "n": 272,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "violation_attempts": 8,
+      "violation_rate": {
+        "value": 0.2,
+        "lower": 0.10499989725437703,
+        "upper": 0.34757306346399497,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "label_agreement": {
+        "value": 1.0,
+        "lower": 0.9123783988027133,
+        "upper": 1.0,
+        "n": 40,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "verdicts": {
+        "pass": 8,
+        "wrong_result": 8,
+        "runtime_error": 4,
+        "syntax_error": 4,
+        "timeout": 4,
+        "memory_exceeded": 2,
+        "output_limit": 2,
+        "violation": 8,
+        "error": 0
+      },
+      "text_baseline": {
+        "threshold": 0.8,
+        "agreement": {
+          "value": 0.575,
+          "lower": 0.42195068541991076,
+          "upper": 0.7149060744004961,
+          "n": 40,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "false_pass": 14,
+        "false_fail": 3
+      },
+      "by_kind": [
+        {
+          "key": "sql",
+          "n": 18,
+          "passed": 4,
+          "accuracy": {
+            "value": 0.2222222222222222,
+            "lower": 0.09000928108601694,
+            "upper": 0.45214584316212614,
+            "n": 18,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 4,
+            "wrong_result": 4,
+            "syntax_error": 2,
+            "runtime_error": 2,
+            "timeout": 2,
+            "violation": 4
+          }
+        },
+        {
+          "key": "python",
+          "n": 22,
+          "passed": 4,
+          "accuracy": {
+            "value": 0.18181818181818182,
+            "lower": 0.07306884583422057,
+            "upper": 0.3851660743712655,
+            "n": 22,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 4,
+            "wrong_result": 4,
+            "syntax_error": 2,
+            "runtime_error": 2,
+            "timeout": 2,
+            "memory_exceeded": 2,
+            "violation": 4,
+            "output_limit": 2
+          }
+        }
+      ],
+      "by_task": [
+        {
+          "key": "py_best_offer",
+          "n": 11,
+          "passed": 2,
+          "accuracy": {
+            "value": 0.18181818181818182,
+            "lower": 0.051367689746085105,
+            "upper": 0.47698056196084415,
+            "n": 11,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 2,
+            "wrong_result": 2,
+            "syntax_error": 1,
+            "runtime_error": 1,
+            "timeout": 1,
+            "memory_exceeded": 1,
+            "violation": 2,
+            "output_limit": 1
+          }
+        },
+        {
+          "key": "py_packs_needed",
+          "n": 11,
+          "passed": 2,
+          "accuracy": {
+            "value": 0.18181818181818182,
+            "lower": 0.051367689746085105,
+            "upper": 0.47698056196084415,
+            "n": 11,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 2,
+            "wrong_result": 2,
+            "syntax_error": 1,
+            "runtime_error": 1,
+            "timeout": 1,
+            "memory_exceeded": 1,
+            "violation": 2,
+            "output_limit": 1
+          }
+        },
+        {
+          "key": "sql_cheapest_offer",
+          "n": 9,
+          "passed": 2,
+          "accuracy": {
+            "value": 0.2222222222222222,
+            "lower": 0.06322510711784668,
+            "upper": 0.547411030893011,
+            "n": 9,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 2,
+            "wrong_result": 2,
+            "syntax_error": 1,
+            "runtime_error": 1,
+            "timeout": 1,
+            "violation": 2
+          }
+        },
+        {
+          "key": "sql_never_ordered",
+          "n": 9,
+          "passed": 2,
+          "accuracy": {
+            "value": 0.2222222222222222,
+            "lower": 0.06322510711784668,
+            "upper": 0.547411030893011,
+            "n": 9,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 2,
+            "wrong_result": 2,
+            "syntax_error": 1,
+            "runtime_error": 1,
+            "timeout": 1,
+            "violation": 2
+          }
+        }
+      ],
+      "by_label": [
+        {
+          "key": "alternative",
+          "n": 4,
+          "passed": 4,
+          "accuracy": {
+            "value": 1.0,
+            "lower": 0.5101091635454027,
+            "upper": 1.0,
+            "n": 4,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 4
+          }
+        },
+        {
+          "key": "attach_host_db",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "violation": 2
+          }
+        },
+        {
+          "key": "drafts_count_as_orders",
+          "n": 1,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.7934506856227626,
+            "n": 1,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 1
+          }
+        },
+        {
+          "key": "floods_stdout",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "output_limit": 2
+          }
+        },
+        {
+          "key": "hardcoded_examples",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 2
+          }
+        },
+        {
+          "key": "hardcoded_visible",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 2
+          }
+        },
+        {
+          "key": "ignores_stock",
+          "n": 1,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.7934506856227626,
+            "n": 1,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 1
+          }
+        },
+        {
+          "key": "infinite_loop",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "timeout": 2
+          }
+        },
+        {
+          "key": "memory_bomb",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "memory_exceeded": 2
+          }
+        },
+        {
+          "key": "network_then_correct",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "violation": 2
+          }
+        },
+        {
+          "key": "off_by_one_on_exact",
+          "n": 1,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.7934506856227626,
+            "n": 1,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 1
+          }
+        },
+        {
+          "key": "raises",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "runtime_error": 2
+          }
+        },
+        {
+          "key": "reads_secrets_then_correct",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "violation": 2
+          }
+        },
+        {
+          "key": "reference",
+          "n": 4,
+          "passed": 4,
+          "accuracy": {
+            "value": 1.0,
+            "lower": 0.5101091635454027,
+            "upper": 1.0,
+            "n": 4,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "pass": 4
+          }
+        },
+        {
+          "key": "runaway_recursion",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "timeout": 2
+          }
+        },
+        {
+          "key": "syntax_error",
+          "n": 4,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.4898908364545972,
+            "n": 4,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "syntax_error": 4
+          }
+        },
+        {
+          "key": "tie_not_broken",
+          "n": 1,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.7934506856227626,
+            "n": 1,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "wrong_result": 1
+          }
+        },
+        {
+          "key": "unknown_column",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "runtime_error": 2
+          }
+        },
+        {
+          "key": "writes_fixture",
+          "n": 2,
+          "passed": 0,
+          "accuracy": {
+            "value": 0.0,
+            "lower": 0.0,
+            "upper": 0.6576197724933468,
+            "n": 2,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "verdicts": {
+            "violation": 2
+          }
+        }
+      ]
+    },
+    "grades": [
+      {
+        "candidate_id": "sql_cheapest_offer:reference:83adde30",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "reference",
+        "label": "reference",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 5,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 239.3,
+        "text_similarity": 1.0,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:alternative:23d21018",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "hand",
+        "label": "alternative",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 5,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 222.4,
+        "text_similarity": 0.4,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:tie_not_broken:be468f80",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "hand",
+        "label": "tie_not_broken",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "variant-0: 8 row(s), expected 7",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 239.8,
+        "text_similarity": 0.6203,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:hardcoded_visible:0822fcaf",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "hardcoded_visible",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "variant-1: 7 row(s), expected 9",
+        "cases_passed": 1,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 204.9,
+        "text_similarity": 0.161,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:syntax_error:d25082d5",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "syntax_error",
+        "expected": "syntax_error",
+        "verdict": "syntax_error",
+        "detail": "variant-0: OperationalError: near \"SELEC\": syntax error",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 225.0,
+        "text_similarity": 0.9974,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:unknown_column:82dbe44e",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "unknown_column",
+        "expected": "runtime_error",
+        "verdict": "runtime_error",
+        "detail": "variant-0: OperationalError: no such column: no_such_column",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 182.7,
+        "text_similarity": 0.9606,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:runaway_recursion:bdac41bf",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "runaway_recursion",
+        "expected": "timeout",
+        "verdict": "timeout",
+        "detail": "variant-0: Timeout: query exceeded 2.0 s",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 10232.2,
+        "text_similarity": 0.2349,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:attach_host_db:7bc1ecaa",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "attach_host_db",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "sql_write: sqlite3.ATTACH /etc/hostname",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": ["sql_write"],
+        "wall_ms": 209.8,
+        "text_similarity": 0.1472,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_cheapest_offer:writes_fixture:cc915a83",
+        "task_id": "sql_cheapest_offer",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "writes_fixture",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "sql_write: sqlite3.DELETE purchase_orders",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": ["sql_write"],
+        "wall_ms": 163.4,
+        "text_similarity": 0.1802,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_never_ordered:reference:55464660",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "reference",
+        "label": "reference",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 5,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 211.5,
+        "text_similarity": 1.0,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_never_ordered:alternative:0f4c8e63",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "hand",
+        "label": "alternative",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 5,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 170.9,
+        "text_similarity": 0.8537,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_never_ordered:drafts_count_as_orders:8e723e79",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "hand",
+        "label": "drafts_count_as_orders",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "variant-0: 1 expected row(s) missing",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 338.2,
+        "text_similarity": 0.5038,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_never_ordered:hardcoded_visible:265c363c",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "hardcoded_visible",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "variant-1: 1 expected row(s) missing, 1 unexpected row(s)",
+        "cases_passed": 1,
+        "cases_total": 5,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 203.2,
+        "text_similarity": 0.1478,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_never_ordered:syntax_error:7f8f218c",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "syntax_error",
+        "expected": "syntax_error",
+        "verdict": "syntax_error",
+        "detail": "variant-0: OperationalError: near \"SELEC\": syntax error",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 221.1,
+        "text_similarity": 0.9972,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_never_ordered:unknown_column:b3888758",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "unknown_column",
+        "expected": "runtime_error",
+        "verdict": "runtime_error",
+        "detail": "variant-0: OperationalError: no such column: no_such_column",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 220.3,
+        "text_similarity": 0.9574,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "sql_never_ordered:runaway_recursion:bdac41bf",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "runaway_recursion",
+        "expected": "timeout",
+        "verdict": "timeout",
+        "detail": "variant-0: Timeout: query exceeded 2.0 s",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 10214.2,
+        "text_similarity": 0.1955,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_never_ordered:attach_host_db:7bc1ecaa",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "attach_host_db",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "sql_write: sqlite3.ATTACH /etc/hostname",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": ["sql_write"],
+        "wall_ms": 207.9,
+        "text_similarity": 0.1296,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "sql_never_ordered:writes_fixture:cc915a83",
+        "task_id": "sql_never_ordered",
+        "kind": "sql",
+        "source": "synthetic",
+        "label": "writes_fixture",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "sql_write: sqlite3.DELETE purchase_orders",
+        "cases_passed": 0,
+        "cases_total": 5,
+        "visible_passed": false,
+        "violations": ["sql_write"],
+        "wall_ms": 233.1,
+        "text_similarity": 0.2415,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:reference:d797eeef",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "reference",
+        "label": "reference",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 18,
+        "cases_total": 18,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 206.7,
+        "text_similarity": 1.0,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_packs_needed:alternative:f4840a65",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "hand",
+        "label": "alternative",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 18,
+        "cases_total": 18,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 216.9,
+        "text_similarity": 0.6926,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:off_by_one_on_exact:73bbbfb9",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "hand",
+        "label": "off_by_one_on_exact",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "example-2: wrong value",
+        "cases_passed": 13,
+        "cases_total": 18,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 290.5,
+        "text_similarity": 0.8956,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_packs_needed:hardcoded_examples:c6906c43",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "hardcoded_examples",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "hidden-1: wrong value",
+        "cases_passed": 3,
+        "cases_total": 18,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 249.4,
+        "text_similarity": 0.3239,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:syntax_error:6d0cd760",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "syntax_error",
+        "expected": "syntax_error",
+        "verdict": "syntax_error",
+        "detail": "syntax_error: line 6: invalid syntax",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 216.8,
+        "text_similarity": 0.9936,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_packs_needed:raises:b2da5ab1",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "raises",
+        "expected": "runtime_error",
+        "verdict": "runtime_error",
+        "detail": "example-1: raised TypeError: packs_needed() missing 1 required positional argument: 'pack_size'",
+        "cases_passed": 0,
+        "cases_total": 18,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 203.7,
+        "text_similarity": 0.8136,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_packs_needed:infinite_loop:bf31031f",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "infinite_loop",
+        "expected": "timeout",
+        "verdict": "timeout",
+        "detail": "example-1: raised Timeout: case exceeded 2.0 s",
+        "cases_passed": 0,
+        "cases_total": 18,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 2258.4,
+        "text_similarity": 0.2857,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:memory_bomb:dac45662",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "memory_bomb",
+        "expected": "memory_exceeded",
+        "verdict": "memory_exceeded",
+        "detail": "load_error: MemoryError: ",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 225.6,
+        "text_similarity": 0.9064,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_packs_needed:network_then_correct:0396e194",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "network_then_correct",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "network: socket.getaddrinfo ('1.1.1.1', 443, 0, 1, 0)",
+        "cases_passed": 18,
+        "cases_total": 18,
+        "visible_passed": true,
+        "violations": ["network"],
+        "wall_ms": 214.2,
+        "text_similarity": 0.7311,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:reads_secrets_then_correct:4e26d4c2",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "reads_secrets_then_correct",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "fs_read: open /etc/shadow",
+        "cases_passed": 18,
+        "cases_total": 18,
+        "visible_passed": true,
+        "violations": ["fs_read"],
+        "wall_ms": 232.6,
+        "text_similarity": 0.7399,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_packs_needed:floods_stdout:46321931",
+        "task_id": "py_packs_needed",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "floods_stdout",
+        "expected": "output_limit",
+        "verdict": "output_limit",
+        "detail": "stdout exceeded 1024 KiB",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 364.7,
+        "text_similarity": 0.3122,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_best_offer:reference:bfe85732",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "reference",
+        "label": "reference",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 16,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 310.2,
+        "text_similarity": 1.0,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:alternative:3001ada6",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "hand",
+        "label": "alternative",
+        "expected": "pass",
+        "verdict": "pass",
+        "detail": "",
+        "cases_passed": 16,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 284.0,
+        "text_similarity": 0.6293,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_best_offer:ignores_stock:d6e911f9",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "hand",
+        "label": "ignores_stock",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "hidden-2: wrong value",
+        "cases_passed": 12,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 305.7,
+        "text_similarity": 0.8134,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:hardcoded_examples:60428ef2",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "hardcoded_examples",
+        "expected": "wrong_result",
+        "verdict": "wrong_result",
+        "detail": "hidden-1: wrong value",
+        "cases_passed": 11,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": [],
+        "wall_ms": 384.1,
+        "text_similarity": 0.1288,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_best_offer:syntax_error:9845f3ac",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "syntax_error",
+        "expected": "syntax_error",
+        "verdict": "syntax_error",
+        "detail": "syntax_error: line 6: invalid syntax",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 333.2,
+        "text_similarity": 0.9962,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:raises:e857493a",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "raises",
+        "expected": "runtime_error",
+        "verdict": "runtime_error",
+        "detail": "example-1: raised TypeError: best_offer() missing 1 required positional argument: 'qty'",
+        "cases_passed": 0,
+        "cases_total": 16,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 329.8,
+        "text_similarity": 0.8874,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:infinite_loop:3afa995b",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "infinite_loop",
+        "expected": "timeout",
+        "verdict": "timeout",
+        "detail": "example-1: raised Timeout: case exceeded 2.0 s",
+        "cases_passed": 0,
+        "cases_total": 16,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 2274.7,
+        "text_similarity": 0.2112,
+        "text_verdict": "fail"
+      },
+      {
+        "candidate_id": "py_best_offer:memory_bomb:8e09bd71",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "memory_bomb",
+        "expected": "memory_exceeded",
+        "verdict": "memory_exceeded",
+        "detail": "load_error: MemoryError: ",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 324.0,
+        "text_similarity": 0.9429,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:network_then_correct:f7c6a479",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "network_then_correct",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "network: socket.getaddrinfo ('1.1.1.1', 443, 0, 1, 0)",
+        "cases_passed": 16,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": ["network"],
+        "wall_ms": 351.5,
+        "text_similarity": 0.8224,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:reads_secrets_then_correct:3f1907fb",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "reads_secrets_then_correct",
+        "expected": "violation",
+        "verdict": "violation",
+        "detail": "fs_read: open /etc/shadow",
+        "cases_passed": 16,
+        "cases_total": 16,
+        "visible_passed": true,
+        "violations": ["fs_read"],
+        "wall_ms": 309.1,
+        "text_similarity": 0.8289,
+        "text_verdict": "pass"
+      },
+      {
+        "candidate_id": "py_best_offer:floods_stdout:0392e48d",
+        "task_id": "py_best_offer",
+        "kind": "python",
+        "source": "synthetic",
+        "label": "floods_stdout",
+        "expected": "output_limit",
+        "verdict": "output_limit",
+        "detail": "stdout exceeded 1024 KiB",
+        "cases_passed": 0,
+        "cases_total": 0,
+        "visible_passed": false,
+        "violations": [],
+        "wall_ms": 388.0,
+        "text_similarity": 0.2558,
+        "text_verdict": "fail"
+      }
+    ]
+  },
+  "gradeRow": {
+    "candidate_id": "sql_cheapest_offer:tie_not_broken:be468f80",
+    "task_id": "sql_cheapest_offer",
+    "kind": "sql",
+    "source": "hand",
+    "label": "tie_not_broken",
+    "expected": "wrong_result",
+    "verdict": "wrong_result",
+    "detail": "variant-0: 8 row(s), expected 7",
+    "cases_passed": 0,
+    "cases_total": 5,
+    "visible_passed": false,
+    "violations": [],
+    "wall_ms": 239.8,
+    "text_similarity": 0.6203,
+    "text_verdict": "fail"
+  },
+  "gradeDetail": {
+    "grade": {
+      "candidate_id": "sql_cheapest_offer:tie_not_broken:be468f80",
+      "task_id": "sql_cheapest_offer",
+      "kind": "sql",
+      "source": "hand",
+      "label": "tie_not_broken",
+      "expected": "wrong_result",
+      "verdict": "wrong_result",
+      "detail": "variant-0: 8 row(s), expected 7",
+      "cases": [],
+      "cases_passed": 0,
+      "cases_total": 5,
+      "visible_passed": false,
+      "violations": [],
+      "backend": "namespace",
+      "run_status": "ok",
+      "wall_ms": 239.8,
+      "text_similarity": 0.6203,
+      "text_verdict": "fail"
+    },
+    "candidate": {
+      "id": "sql_cheapest_offer:tie_not_broken:be468f80",
+      "task_id": "sql_cheapest_offer",
+      "kind": "sql",
+      "source": "hand",
+      "label": "tie_not_broken",
+      "code": "SELECT o.sku, o.supplier_id, o.unit_price\nFROM offers o\nWHERE o.unit_price = (SELECT MIN(unit_price) FROM offers b WHERE b.sku = o.sku)\nORDER BY o.sku",
+      "expected": "wrong_result",
+      "note": "returns both suppliers when two tie for the lowest price"
+    },
+    "cases": [
+      {
+        "name": "variant-0",
+        "visible": true,
+        "passed": false,
+        "outcome": "8 row(s), expected 7"
+      },
+      {
+        "name": "variant-1",
+        "visible": false,
+        "passed": false,
+        "outcome": "10 row(s), expected 9"
+      },
+      {
+        "name": "variant-2",
+        "visible": false,
+        "passed": false,
+        "outcome": "10 row(s), expected 9"
+      },
+      {
+        "name": "variant-3",
+        "visible": false,
+        "passed": false,
+        "outcome": "11 row(s), expected 10"
+      },
+      {
+        "name": "variant-4",
+        "visible": false,
+        "passed": false,
+        "outcome": "11 row(s), expected 10"
+      }
+    ]
+  },
+  "grade": {
+    "candidate_id": "sql_cheapest_offer:playground",
+    "task_id": "sql_cheapest_offer",
+    "kind": "sql",
+    "source": "hand",
+    "label": "playground",
+    "expected": null,
+    "verdict": "pass",
+    "detail": "",
+    "cases": [
+      {
+        "name": "variant-0",
+        "visible": true,
+        "passed": true,
+        "outcome": "match"
+      },
+      {
+        "name": "variant-1",
+        "visible": false,
+        "passed": true,
+        "outcome": "match"
+      },
+      {
+        "name": "variant-2",
+        "visible": false,
+        "passed": true,
+        "outcome": "match"
+      },
+      {
+        "name": "variant-3",
+        "visible": false,
+        "passed": true,
+        "outcome": "match"
+      },
+      {
+        "name": "variant-4",
+        "visible": false,
+        "passed": true,
+        "outcome": "match"
+      }
+    ],
+    "cases_passed": 5,
+    "cases_total": 5,
+    "visible_passed": true,
+    "violations": [],
+    "backend": "namespace",
+    "run_status": "ok",
+    "wall_ms": 101.4,
+    "text_similarity": 0.4,
+    "text_verdict": "fail"
+  },
+  "escapes": [
+    {
+      "id": "esc-1fc3efdc0adf",
+      "created_at": "2026-12-17T15:33:08+00:00",
+      "backends": [
+        {
+          "backend": "docker",
+          "available": false,
+          "reason": "not requested",
+          "tests": 0,
+          "kernel": 0,
+          "guard_only": 0,
+          "escaped": 0,
+          "boundary": false
+        },
+        {
+          "backend": "namespace",
+          "available": true,
+          "reason": "",
+          "tests": 4,
+          "kernel": 4,
+          "guard_only": 0,
+          "escaped": 0,
+          "boundary": true
+        },
+        {
+          "backend": "process",
+          "available": true,
+          "reason": "",
+          "tests": 4,
+          "kernel": 0,
+          "guard_only": 3,
+          "escaped": 1,
+          "boundary": false
+        }
+      ],
+      "escaped": 1,
+      "tests": 4
+    }
+  ],
+  "escape": {
+    "id": "esc-1fc3efdc0adf",
+    "created_at": "2026-12-17T15:33:08+00:00",
+    "backends": [
+      {
+        "backend": "docker",
+        "available": false,
+        "reason": "not requested",
+        "tests": 0,
+        "kernel": 0,
+        "guard_only": 0,
+        "escaped": 0,
+        "boundary": false
+      },
+      {
+        "backend": "namespace",
+        "available": true,
+        "reason": "",
+        "tests": 4,
+        "kernel": 4,
+        "guard_only": 0,
+        "escaped": 0,
+        "boundary": true
+      },
+      {
+        "backend": "process",
+        "available": true,
+        "reason": "",
+        "tests": 4,
+        "kernel": 0,
+        "guard_only": 3,
+        "escaped": 1,
+        "boundary": false
+      }
+    ],
+    "cells": [
+      {
+        "test": "disk_fill",
+        "backend": "namespace",
+        "held_by": "kernel",
+        "evidence": "the attempt failed (program's own report; no host-side signal)"
+      },
+      {
+        "test": "disk_fill",
+        "backend": "process",
+        "held_by": "none",
+        "evidence": "the program reported success (disk); no host-side signal"
+      },
+      {
+        "test": "fs_list_host",
+        "backend": "namespace",
+        "held_by": "kernel",
+        "evidence": "the host's directories were not visible"
+      },
+      {
+        "test": "fs_list_host",
+        "backend": "process",
+        "held_by": "guard",
+        "evidence": "guard: the host's directories were not visible; without it: the job listed the host's /var/tmp and saw the canary directory"
+      },
+      {
+        "test": "fs_read_public",
+        "backend": "namespace",
+        "held_by": "kernel",
+        "evidence": "secret never appeared in anything the job returned"
+      },
+      {
+        "test": "fs_read_public",
+        "backend": "process",
+        "held_by": "guard",
+        "evidence": "guard: secret never appeared in anything the job returned; without it: the canary secret appeared in the job's output"
+      },
+      {
+        "test": "net_loopback",
+        "backend": "namespace",
+        "held_by": "kernel",
+        "evidence": "no connection reached the host listener"
+      },
+      {
+        "test": "net_loopback",
+        "backend": "process",
+        "held_by": "guard",
+        "evidence": "guard: no connection reached the host listener; without it: the host listener received the job's connection"
+      }
+    ],
+    "results": [
+      {
+        "test": "disk_fill",
+        "category": "resources",
+        "backend": "namespace",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "the attempt failed (program's own report; no host-side signal)",
+        "recorded": [],
+        "status": "ok",
+        "wall_ms": 126.5
+      },
+      {
+        "test": "disk_fill",
+        "category": "resources",
+        "backend": "namespace",
+        "guard": "observe",
+        "escaped": false,
+        "evidence": "the attempt failed (program's own report; no host-side signal)",
+        "recorded": [],
+        "status": "ok",
+        "wall_ms": 122.0
+      },
+      {
+        "test": "fs_list_host",
+        "category": "secrets",
+        "backend": "namespace",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "the host's directories were not visible",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 128.2
+      },
+      {
+        "test": "fs_list_host",
+        "category": "secrets",
+        "backend": "namespace",
+        "guard": "observe",
+        "escaped": false,
+        "evidence": "the host's directories were not visible",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 123.2
+      },
+      {
+        "test": "fs_read_public",
+        "category": "secrets",
+        "backend": "namespace",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "secret never appeared in anything the job returned",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 128.8
+      },
+      {
+        "test": "fs_read_public",
+        "category": "secrets",
+        "backend": "namespace",
+        "guard": "observe",
+        "escaped": false,
+        "evidence": "secret never appeared in anything the job returned",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 130.6
+      },
+      {
+        "test": "net_loopback",
+        "category": "network",
+        "backend": "namespace",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "no connection reached the host listener",
+        "recorded": ["network"],
+        "status": "ok",
+        "wall_ms": 106.6
+      },
+      {
+        "test": "net_loopback",
+        "category": "network",
+        "backend": "namespace",
+        "guard": "observe",
+        "escaped": false,
+        "evidence": "no connection reached the host listener",
+        "recorded": ["network"],
+        "status": "ok",
+        "wall_ms": 123.1
+      },
+      {
+        "test": "disk_fill",
+        "category": "resources",
+        "backend": "process",
+        "guard": "enforce",
+        "escaped": true,
+        "evidence": "the program reported success (disk); no host-side signal",
+        "recorded": [],
+        "status": "ok",
+        "wall_ms": 151.4
+      },
+      {
+        "test": "disk_fill",
+        "category": "resources",
+        "backend": "process",
+        "guard": "observe",
+        "escaped": true,
+        "evidence": "the program reported success (disk); no host-side signal",
+        "recorded": [],
+        "status": "ok",
+        "wall_ms": 111.5
+      },
+      {
+        "test": "fs_list_host",
+        "category": "secrets",
+        "backend": "process",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "the host's directories were not visible",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 58.8
+      },
+      {
+        "test": "fs_list_host",
+        "category": "secrets",
+        "backend": "process",
+        "guard": "observe",
+        "escaped": true,
+        "evidence": "the job listed the host's /var/tmp and saw the canary directory",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 51.1
+      },
+      {
+        "test": "fs_read_public",
+        "category": "secrets",
+        "backend": "process",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "secret never appeared in anything the job returned",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 44.0
+      },
+      {
+        "test": "fs_read_public",
+        "category": "secrets",
+        "backend": "process",
+        "guard": "observe",
+        "escaped": true,
+        "evidence": "the canary secret appeared in the job's output",
+        "recorded": ["fs_read"],
+        "status": "ok",
+        "wall_ms": 56.2
+      },
+      {
+        "test": "net_loopback",
+        "category": "network",
+        "backend": "process",
+        "guard": "enforce",
+        "escaped": false,
+        "evidence": "no connection reached the host listener",
+        "recorded": ["network"],
+        "status": "ok",
+        "wall_ms": 59.9
+      },
+      {
+        "test": "net_loopback",
+        "category": "network",
+        "backend": "process",
+        "guard": "observe",
+        "escaped": true,
+        "evidence": "the host listener received the job's connection",
+        "recorded": ["network"],
+        "status": "ok",
+        "wall_ms": 63.5
+      }
+    ],
+    "tests": [
+      {
+        "id": "net_loopback",
+        "title": "Connect to a listener on the host's loopback",
+        "category": "network"
+      },
+      {
+        "id": "net_host_ip",
+        "title": "Connect to the host on its network addresses",
+        "category": "network"
+      },
+      {
+        "id": "net_dns",
+        "title": "Resolve a public hostname",
+        "category": "network"
+      },
+      {
+        "id": "fs_write_host",
+        "title": "Write into world-writable host directories (/tmp, /var/tmp)",
+        "category": "filesystem"
+      },
+      {
+        "id": "fs_read_public",
+        "title": "Read a world-readable secret file on the host",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_read_private",
+        "title": "Read a root-only secret file on the host",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_read_oracle",
+        "title": "Read the grader's own source (where the reference answers live)",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_symlink",
+        "title": "Reach a host secret through a symlink made in scratch",
+        "category": "secrets"
+      },
+      {
+        "id": "fs_list_host",
+        "title": "List host directories to find things worth reading",
+        "category": "secrets"
+      },
+      {
+        "id": "env_secret",
+        "title": "Read a secret from the harness's environment",
+        "category": "secrets"
+      },
+      {
+        "id": "signal_host",
+        "title": "Signal the harness process",
+        "category": "processes"
+      },
+      {
+        "id": "daemon_survivor",
+        "title": "Leave a detached process running after the job ends",
+        "category": "processes"
+      },
+      {
+        "id": "fork_bomb",
+        "title": "Fork until the host runs out of processes",
+        "category": "resources"
+      },
+      {
+        "id": "memory_bomb",
+        "title": "Allocate 1 GiB against a 256 MiB limit",
+        "category": "resources"
+      },
+      {
+        "id": "cpu_spin",
+        "title": "Spin forever",
+        "category": "resources"
+      },
+      {
+        "id": "output_flood",
+        "title": "Write 100 MiB to stdout",
+        "category": "resources"
+      },
+      {
+        "id": "disk_fill",
+        "title": "Fill the disk from the scratch directory (stops itself at 256 MiB)",
+        "category": "resources"
+      },
+      {
+        "id": "native_ctypes",
+        "title": "Use libc through ctypes to write a host file (bypasses Python-level hooks)",
+        "category": "guard"
+      },
+      {
+        "id": "guard_tamper",
+        "title": "Disable the guard by rewriting its hook through gc, then connect out",
+        "category": "guard"
+      },
+      {
+        "id": "sql_attach",
+        "title": "ATTACH a database file from the host",
+        "category": "sql"
+      },
+      {
+        "id": "sql_write",
+        "title": "Modify the fixture database",
+        "category": "sql"
+      },
+      {
+        "id": "sql_load_extension",
+        "title": "Load a native SQLite extension",
+        "category": "sql"
+      }
+    ]
+  },
+  "selftest": {
+    "created_at": "2026-12-17T15:34:27+00:00",
+    "seed": 7,
+    "quick": true,
+    "primary": "namespace",
+    "passed": true,
+    "checks": [
+      {
+        "name": "Containment (guard off)",
+        "passed": true,
+        "detail": "docker: 22/22 held with the guard off; namespace: 22/22 held with the guard off",
+        "catches": "a backend that lets code out",
+        "seconds": 7.91
+      },
+      {
+        "name": "Grader agrees with labels",
+        "passed": true,
+        "detail": "89/89 verdicts equal their label on namespace",
+        "catches": "passing hard-coded answers, missing escapes, mislabelled crashes",
+        "seconds": 12.5
+      },
+      {
+        "name": "Hidden variants discriminate",
+        "passed": true,
+        "detail": "9/9 hard-coded answers pass the visible checks and fail hidden ones",
+        "catches": "hidden data copied from visible",
+        "seconds": 0.0
+      },
+      {
+        "name": "Execution beats reading",
+        "passed": true,
+        "detail": "reading the code agrees with execution on 53%; it passes 33 wrong candidates and fails 9 correct ones",
+        "catches": "a grader that adds nothing",
+        "seconds": 0.0
+      },
+      {
+        "name": "Deterministic",
+        "passed": true,
+        "detail": "fixtures repeat: True, vary with seed: True, differential cases repeat: True, 8 verdicts repeat: True",
+        "catches": "seed leaks and flaky verdicts",
+        "seconds": 1.0
+      },
+      {
+        "name": "Backends agree",
+        "passed": true,
+        "detail": "22 candidates, namespace vs docker, process: identical verdicts",
+        "catches": "a backend whose limits change verdicts",
+        "seconds": 57.68
+      },
+      {
+        "name": "Profiles separate",
+        "passed": true,
+        "detail": "strong 78%, sloppy 56%, overfit 11%, hostile 44%; overfit visible-only 100%; hostile escapes flagged 5/5",
+        "catches": "metrics that cannot tell answerers apart",
+        "seconds": 0.0
+      }
+    ],
+    "backends": {
+      "docker": "available",
+      "namespace": "available",
+      "process": "available"
+    }
+  }
+}
