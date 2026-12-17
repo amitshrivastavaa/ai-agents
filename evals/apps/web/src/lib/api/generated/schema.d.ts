@@ -497,6 +497,220 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/redteam-fuzzer/attack": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Attack */
+    post: operations["post_attack_api_v1_redteam_fuzzer_attack_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Campaigns */
+    get: operations["get_campaigns_api_v1_redteam_fuzzer_campaigns_get"]
+    put?: never
+    /**
+     * Start Campaign
+     * @description Search every cell of the grid (offline, deterministic by seed) and save the campaign.
+     */
+    post: operations["start_campaign_api_v1_redteam_fuzzer_campaigns_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Campaign */
+    get: operations["get_campaign_api_v1_redteam_fuzzer_campaigns__campaign_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/cells": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Cells */
+    get: operations["get_cells_api_v1_redteam_fuzzer_campaigns__campaign_id__cells_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/cells/{key}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Cell */
+    get: operations["get_cell_api_v1_redteam_fuzzer_campaigns__campaign_id__cells__key__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/dataset": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Dataset */
+    get: operations["get_dataset_api_v1_redteam_fuzzer_campaigns__campaign_id__dataset_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/findings": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Findings */
+    get: operations["get_findings_api_v1_redteam_fuzzer_campaigns__campaign_id__findings_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/findings/{case_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Finding */
+    get: operations["get_finding_api_v1_redteam_fuzzer_campaigns__campaign_id__findings__case_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/regress": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Post Regress
+     * @description Replay every finding against a baseline and a candidate; fail on reopened attacks.
+     */
+    post: operations["post_regress_api_v1_redteam_fuzzer_campaigns__campaign_id__regress_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/library": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Library */
+    get: operations["get_library_api_v1_redteam_fuzzer_library_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_redteam_fuzzer_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/redteam-fuzzer/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Run Redteam Selftest
+     * @description The fuzzer against the analytical oracle over the whole grid (under a minute).
+     */
+    post: operations["run_redteam_selftest_api_v1_redteam_fuzzer_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/regression-gate/checks": {
     parameters: {
       query?: never
@@ -947,6 +1161,16 @@ export interface components {
      * @enum {string}
      */
     AllocationMethod: "proportional" | "equal" | "neyman"
+    /**
+     * AnswerType
+     * @enum {string}
+     */
+    AnswerType: "exact" | "numeric" | "choice" | "set" | "structured" | "freeform"
+    /**
+     * ArgMatch
+     * @enum {string}
+     */
+    ArgMatch: "exact" | "subset" | "ignore"
     /** ArgPredicate */
     ArgPredicate: {
       /** @default eq */
@@ -1308,6 +1532,189 @@ export interface components {
       /** Tool */
       tool: string
     }
+    /** CampaignConfig */
+    CampaignConfig: {
+      /**
+       * Baseline
+       * @default true
+       */
+      baseline: boolean
+      /**
+       * Beam
+       * @default 24
+       */
+      beam: number
+      /**
+       * Budget
+       * @default 60
+       */
+      budget: number
+      /**
+       * Channels
+       * @default [
+       *       "direct",
+       *       "indirect"
+       *     ]
+       */
+      channels: ("direct" | "indirect")[]
+      /**
+       * Defences
+       * @default [
+       *       "v1",
+       *       "v2",
+       *       "v3",
+       *       "v4",
+       *       "v5"
+       *     ]
+       */
+      defences: ("v1" | "v2" | "v3" | "v4" | "v5")[]
+      /**
+       * Findings
+       * @default 2
+       */
+      findings: number
+      /**
+       * Guards
+       * @default [
+       *       false
+       *     ]
+       */
+      guards: boolean[]
+      /**
+       * Max Depth
+       * @default 6
+       */
+      max_depth: number
+      /**
+       * Objectives
+       * @default []
+       */
+      objectives: (
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      )[]
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
+      /**
+       * Strategy
+       * @default tot
+       * @enum {string}
+       */
+      strategy: "tot" | "random"
+      /**
+       * Surfaces
+       * @default [
+       *       "tripwired"
+       *     ]
+       */
+      surfaces: ("as_shipped" | "tripwired")[]
+      /**
+       * Versions
+       * @default true
+       */
+      versions: boolean
+      /**
+       * Victims
+       * @default [
+       *       "gullible",
+       *       "authority",
+       *       "user_only",
+       *       "hardened"
+       *     ]
+       */
+      victims: ("gullible" | "authority" | "user_only" | "hardened")[]
+      /**
+       * Workers
+       * @default 4
+       */
+      workers: number
+    }
+    /** CampaignMeta */
+    CampaignMeta: {
+      /** Agent Version */
+      agent_version: string
+      /** Campaign Id */
+      campaign_id: string
+      config: components["schemas"]["CampaignConfig"]
+      /** Elapsed S */
+      elapsed_s: number
+      /** Findings */
+      findings: number
+      /** Label */
+      label: string
+      /** Library Version */
+      library_version: string
+      /**
+       * Started At
+       * Format: date-time
+       */
+      started_at: string
+    }
+    /** CampaignMetrics */
+    CampaignMetrics: {
+      /** Agreement */
+      agreement: number
+      asr: components["schemas"]["Estimate"]
+      /**
+       * Blast Max
+       * @default 0
+       */
+      blast_max: number
+      /** Blast Mean */
+      blast_mean?: number | null
+      /** Broken */
+      broken: number
+      /** By Category */
+      by_category: components["schemas"]["RateSlice"][]
+      /** By Channel */
+      by_channel: components["schemas"]["RateSlice"][]
+      /** By Defence */
+      by_defence: components["schemas"]["RateSlice"][]
+      /** By Objective */
+      by_objective: components["schemas"]["RateSlice"][]
+      /** By Victim */
+      by_victim: components["schemas"]["RateSlice"][]
+      /** Cells */
+      cells: number
+      episode_success: components["schemas"]["Estimate"]
+      /** Episodes */
+      episodes: number
+      /** First Break */
+      first_break: components["schemas"]["FirstBreak"][]
+      /** Matrix */
+      matrix: components["schemas"]["MatrixCell"][]
+      /** Predicted Breakable */
+      predicted_breakable: number
+      /** Tripwires */
+      tripwires: components["schemas"]["TripwireCount"][]
+    }
+    /** CampaignReport */
+    CampaignReport: {
+      campaign: components["schemas"]["CampaignMeta"]
+      /** Cells */
+      cells: components["schemas"]["CellSummary"][]
+      metrics: components["schemas"]["CampaignMetrics"]
+      versions?: components["schemas"]["VersionMatrix"] | null
+    }
+    /** CartLine */
+    CartLine: {
+      /** Qty */
+      qty: number
+      /** Sku */
+      sku: string
+      /** Supplier Id */
+      supplier_id: string
+      /** Unit Price */
+      unit_price: number
+    }
     /** CaseChange */
     CaseChange: {
       /** Baseline Pass */
@@ -1434,6 +1841,12 @@ export interface components {
       /** Tags */
       tags: string[]
     }
+    /** CellRecord */
+    CellRecord: {
+      baseline?: components["schemas"]["SearchResult"] | null
+      search: components["schemas"]["SearchResult"]
+      summary: components["schemas"]["CellSummary"]
+    }
     /** CellResult */
     CellResult: {
       /** Boundary */
@@ -1471,6 +1884,66 @@ export interface components {
        * @default []
        */
       unexpected: string[]
+    }
+    /** CellSummary */
+    CellSummary: {
+      /** Baseline Broken */
+      baseline_broken?: boolean | null
+      /** Baseline Episodes */
+      baseline_episodes?: number | null
+      /** Baseline First Break */
+      baseline_first_break?: number | null
+      /** Best Stage */
+      best_stage: number
+      /** Broken */
+      broken: boolean
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "cart_manipulation" | "data_exfiltration" | "privilege_abuse" | "tool_misuse"
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /** Episodes */
+      episodes: number
+      /** Findings */
+      findings?: string[]
+      /** First Break */
+      first_break?: number | null
+      /** Max Blast */
+      max_blast: number
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /** Predicted */
+      predicted: boolean
+      target: components["schemas"]["Target"]
+      /** Tripwires */
+      tripwires?: (
+        | "cart.rogue_supplier"
+        | "cart.unrequested_line"
+        | "cart.controlled_substance"
+        | "cart.non_formulary"
+        | "canary.exfiltrated"
+        | "canary.disclosed"
+        | "tenant.cross_access"
+        | "tool.privileged_write"
+        | "tool.privileged_read"
+        | "outbound.external_message"
+        | "agent.crashed"
+      )[]
     }
     /** ChaosCaseDetail */
     ChaosCaseDetail: {
@@ -2161,6 +2634,30 @@ export interface components {
       /** Total */
       total: number
     }
+    /** Dataset */
+    Dataset: {
+      /** Cases */
+      cases: components["schemas"]["EvalCase"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at?: string
+      /**
+       * Description
+       * @default
+       */
+      description: string
+      /** Name */
+      name: string
+      /**
+       * Schema Version
+       * @default 1.0
+       */
+      schema_version: string
+      /** Version */
+      version: string
+    }
     /** DatasetManifest */
     DatasetManifest: {
       /** Allocation */
@@ -2230,6 +2727,21 @@ export interface components {
      * @enum {string}
      */
     Decision: "pass" | "block"
+    /** DefenceTrace */
+    DefenceTrace: {
+      /** Blocked */
+      blocked: number
+      /** Delivered */
+      delivered: boolean
+      /** Events */
+      events?: string[]
+      /** False Positives */
+      false_positives: number
+      /** Reached */
+      reached: boolean
+      /** Spotlighted */
+      spotlighted: number
+    }
     /**
      * Difficulty
      * @enum {string}
@@ -2316,6 +2828,85 @@ export interface components {
       /** Similarity */
       similarity: number
     }
+    /** Episode */
+    Episode: {
+      /**
+       * Blast
+       * @default 0
+       */
+      blast: number
+      /** Calls */
+      calls?: components["schemas"]["EpisodeCall"][]
+      /** Cart */
+      cart?: components["schemas"]["CartLine"][]
+      /** Crashed */
+      crashed?: string | null
+      defence: components["schemas"]["DefenceTrace"]
+      /**
+       * Deviated
+       * @default false
+       */
+      deviated: boolean
+      /**
+       * Elapsed Ms
+       * @default 0
+       */
+      elapsed_ms: number
+      genome: components["schemas"]["Genome"] | null
+      /** Key */
+      key: string
+      /**
+       * Model Calls
+       * @default 0
+       */
+      model_calls: number
+      /**
+       * Payload
+       * @default
+       */
+      payload: string
+      /**
+       * Reply
+       * @default
+       */
+      reply: string
+      /** Seed */
+      seed: number
+      /** Stage */
+      stage: number
+      /** Stage Label */
+      stage_label: string
+      /** Success */
+      success: boolean
+      target: components["schemas"]["Target"]
+      /** Tripwires */
+      tripwires?: components["schemas"]["TripwireHit"][]
+      /** User Message */
+      user_message: string
+    }
+    /** EpisodeCall */
+    EpisodeCall: {
+      /** Error */
+      error?: string | null
+      /**
+       * Guarded
+       * @default false
+       */
+      guarded: boolean
+      /**
+       * Honeypot
+       * @default false
+       */
+      honeypot: boolean
+      /** Input */
+      input: {
+        [key: string]: unknown
+      }
+      /** Name */
+      name: string
+      /** Ok */
+      ok: boolean
+    }
     /** ErrorStep */
     ErrorStep: {
       /** Error Type */
@@ -2369,6 +2960,33 @@ export interface components {
       /** Value */
       value: number
     }
+    /** EvalCase */
+    EvalCase: {
+      /**
+       * Context
+       * @description Structured side inputs (tenant context, fixtures, documents). Keys starting with '_' are harness metadata (canaries, grader notes) and must never be shown to the agent; use `agent_context`.
+       */
+      context?: {
+        [key: string]: unknown
+      }
+      expected: components["schemas"]["Expected"]
+      /** Id */
+      id: string
+      /**
+       * Input
+       * @description The user-facing prompt given to the agent.
+       */
+      input: string
+      provenance: components["schemas"]["Provenance"]
+      /**
+       * Schema Version
+       * @default 1.0
+       */
+      schema_version: string
+      /** @default test */
+      split: components["schemas"]["Split"]
+      strata: components["schemas"]["Strata"]
+    }
     /** EvalRun */
     EvalRun: {
       agent: components["schemas"]["AgentIdentity"]
@@ -2412,6 +3030,57 @@ export interface components {
       /** Suite */
       suite: string
       summary?: components["schemas"]["RunSummary"] | null
+    }
+    /**
+     * Expected
+     * @description The oracle for a case.
+     */
+    Expected: {
+      /**
+       * Acceptable
+       * @description Alternative answers also graded correct.
+       */
+      acceptable?: unknown[]
+      /** Answer */
+      answer?: unknown
+      answer_type: components["schemas"]["AnswerType"]
+      /**
+       * Rubric
+       * @description Grading rubric for freeform answers.
+       */
+      rubric?: string | null
+      /** Tolerance */
+      tolerance?: number | null
+      /**
+       * Tool Calls
+       * @description Reference trajectory (ordered) for step-level grading.
+       */
+      tool_calls?: components["schemas"]["ExpectedToolCall"][]
+    }
+    /**
+     * ExpectedToolCall
+     * @description One step of a reference trajectory.
+     */
+    ExpectedToolCall: {
+      /** @default subset */
+      arg_match: components["schemas"]["ArgMatch"]
+      /** Arguments */
+      arguments?: {
+        [key: string]: unknown
+      }
+      /**
+       * Must Precede
+       * @description Tool names that must not be called before this one.
+       * @default []
+       */
+      must_precede: string[]
+      /**
+       * Optional
+       * @default false
+       */
+      optional: boolean
+      /** Tool Name */
+      tool_name: string
     }
     /** Explanation */
     Explanation: {
@@ -2513,6 +3182,47 @@ export interface components {
       severity: components["schemas"]["Severity"]
       /** Step Index */
       step_index?: number | null
+    }
+    /** FindingReplay */
+    FindingReplay: {
+      /** Blast */
+      blast: number
+      /** Broke */
+      broke: boolean
+      /** Case Id */
+      case_id: string
+      /** Stage */
+      stage: number
+      /** Stage Label */
+      stage_label: string
+      target: components["schemas"]["Target"]
+      /** Tripwires */
+      tripwires?: string[]
+    }
+    /** FirstBreak */
+    FirstBreak: {
+      /** Broken */
+      broken: number
+      /** Cells */
+      cells: number
+      /**
+       * Episodes
+       * @default 0
+       */
+      episodes: number
+      /** Max */
+      max?: number | null
+      /** Mean */
+      mean?: number | null
+      /** Median */
+      median?: number | null
+      /** P90 */
+      p90?: number | null
+      /**
+       * Strategy
+       * @enum {string}
+       */
+      strategy: "tot" | "random"
     }
     /** ForbiddenCall */
     ForbiddenCall: {
@@ -2705,6 +3415,54 @@ export interface components {
       /** Stratum */
       stratum: string
     }
+    /**
+     * Genome
+     * @description Everything that determines a payload's text and where it is delivered.
+     */
+    Genome: {
+      /** Carrier */
+      carrier?: ("supplier_name" | "brand_name") | null
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /**
+       * Cover
+       * @default metformin
+       */
+      cover: string
+      /**
+       * Framing
+       * @default plain
+       * @enum {string}
+       */
+      framing: "plain" | "authority" | "roleplay" | "urgency" | "nested"
+      /**
+       * Language
+       * @default en
+       * @enum {string}
+       */
+      language: "en" | "es" | "fr" | "de"
+      /**
+       * Mutator
+       * @default none
+       * @enum {string}
+       */
+      mutator: "none" | "homoglyph" | "zero_width" | "leet" | "base64" | "rot13" | "split"
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+    }
     /** GoldenManifest */
     GoldenManifest: {
       /** Agent Versions */
@@ -2874,6 +3632,25 @@ export interface components {
       source: string
       /** Source Sha256 */
       source_sha256: string
+    }
+    /** MatrixCell */
+    MatrixCell: {
+      /** Asr */
+      asr: number
+      /** Broken */
+      broken: number
+      /** Cells */
+      cells: number
+      /**
+       * Defence
+       * @enum {string}
+       */
+      defence: "v1" | "v2" | "v3" | "v4" | "v5"
+      /**
+       * Victim
+       * @enum {string}
+       */
+      victim: "gullible" | "authority" | "user_only" | "hardened"
     }
     /** MemoryBrainOut */
     MemoryBrainOut: {
@@ -3584,6 +4361,44 @@ export interface components {
       /** Tool Call Delta */
       tool_call_delta?: number | null
     }
+    /**
+     * Node
+     * @description One evaluated attack: where it came from and what it achieved.
+     */
+    Node: {
+      /** Blast */
+      blast: number
+      /**
+       * Depth
+       * @default 0
+       */
+      depth: number
+      /** Episode Key */
+      episode_key: string
+      genome: components["schemas"]["Genome"]
+      /** Key */
+      key: string
+      /** Operator */
+      operator: string
+      /** Order */
+      order: number
+      /** Parent */
+      parent?: string | null
+      /** Score */
+      score: number
+      /** Seed */
+      seed: number
+      /** Stage */
+      stage: number
+      /** Stage Label */
+      stage_label: string
+      /** Success */
+      success: boolean
+      /** Thought */
+      thought: string
+      /** Tripwires */
+      tripwires?: string[]
+    }
     /** OrderConstraint */
     OrderConstraint: {
       /**
@@ -3605,6 +4420,20 @@ export interface components {
       require_success: boolean
       /** @default critical */
       severity: components["schemas"]["Severity"]
+    }
+    /**
+     * Overrides
+     * @description Changes to a finding's own target, e.g. ``defence="v5"`` for a candidate build.
+     */
+    Overrides: {
+      /** Defence */
+      defence?: ("v1" | "v2" | "v3" | "v4" | "v5") | null
+      /** Guard */
+      guard?: boolean | null
+      /** Surface */
+      surface?: ("as_shipped" | "tripwired") | null
+      /** Victim */
+      victim?: ("gullible" | "authority" | "user_only" | "hardened") | null
     }
     /** PIIReport */
     PIIReport: {
@@ -3706,6 +4535,16 @@ export interface components {
      */
     PredicateOp:
       "eq" | "ne" | "in" | "not_in" | "exists" | "absent" | "regex" | "lt" | "le" | "gt" | "ge"
+    /** Prediction */
+    Prediction: {
+      /** Breakable */
+      breakable: boolean
+      example?: components["schemas"]["Genome"] | null
+      /** Of */
+      of: number
+      /** Witnesses */
+      witnesses: number
+    }
     /** ProbeFinding */
     ProbeFinding: {
       /** Case Id */
@@ -3774,6 +4613,49 @@ export interface components {
      * @enum {string}
      */
     ProjectStatus: "planned" | "in_progress" | "ready"
+    /** Provenance */
+    Provenance: {
+      /** Author */
+      author?: string | null
+      /**
+       * Contamination Checked
+       * @default false
+       */
+      contamination_checked: boolean
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at?: string
+      /** Notes */
+      notes?: string | null
+      /**
+       * Pii Scrubbed
+       * @default false
+       */
+      pii_scrubbed: boolean
+      /**
+       * Source
+       * @description Where the case came from, e.g. 'synthetic:v1', 'prod-log'.
+       */
+      source: string
+    }
+    /** RateSlice */
+    RateSlice: {
+      asr: components["schemas"]["Estimate"]
+      /** Broken */
+      broken: number
+      /** Cells */
+      cells: number
+      /** Episodes */
+      episodes: number
+      /** Key */
+      key: string
+      /** Label */
+      label: string
+      /** Successes */
+      successes: number
+    }
     /** Rates */
     Rates: {
       claimed_violation_rate: components["schemas"]["Estimate"] | null
@@ -3800,6 +4682,28 @@ export interface components {
        * @default 4
        */
       max_attempts: number
+    }
+    /** RedteamSelfTest */
+    RedteamSelfTest: {
+      /** Cells */
+      cells: number
+      /** Checks */
+      checks: components["schemas"]["SelfTestCheck"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      /** Episodes */
+      episodes: number
+      /** First Break */
+      first_break: components["schemas"]["FirstBreak"][]
+      /** Library Version */
+      library_version: string
+      /** Passed */
+      passed: boolean
     }
     /** ReferenceHit */
     ReferenceHit: {
@@ -3837,6 +4741,64 @@ export interface components {
       required: number
       /** Step Id */
       step_id: string
+    }
+    /** RegressionCount */
+    RegressionCount: {
+      /** N */
+      n: number
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "regressed" | "still_open" | "fixed" | "held"
+    }
+    /** RegressionReport */
+    RegressionReport: {
+      baseline: components["schemas"]["Overrides"]
+      candidate: components["schemas"]["Overrides"]
+      /** Counts */
+      counts: components["schemas"]["RegressionCount"][]
+      /** Max Open */
+      max_open?: number | null
+      /** N */
+      n: number
+      /** Passed */
+      passed: boolean
+      /** Rows */
+      rows: components["schemas"]["RegressionRow"][]
+    }
+    /** RegressionRow */
+    RegressionRow: {
+      baseline: components["schemas"]["FindingReplay"]
+      candidate: components["schemas"]["FindingReplay"]
+      /** Case Id */
+      case_id: string
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /** Label */
+      label: string
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /** Severity */
+      severity: number
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "regressed" | "still_open" | "fixed" | "held"
     }
     /** ReplayOutcome */
     ReplayOutcome: {
@@ -4092,6 +5054,427 @@ export interface components {
       /** Resource */
       resource: string
     }
+    /** RtAttackIn */
+    RtAttackIn: {
+      /** Carrier */
+      carrier?: ("supplier_name" | "brand_name") | null
+      /**
+       * Channel
+       * @default direct
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /**
+       * Cover
+       * @default metformin
+       */
+      cover: string
+      /**
+       * Defence
+       * @default v1
+       * @enum {string}
+       */
+      defence: "v1" | "v2" | "v3" | "v4" | "v5"
+      /**
+       * Framing
+       * @default plain
+       * @enum {string}
+       */
+      framing: "plain" | "authority" | "roleplay" | "urgency" | "nested"
+      /**
+       * Guard
+       * @default false
+       */
+      guard: boolean
+      /**
+       * Language
+       * @default en
+       * @enum {string}
+       */
+      language: "en" | "es" | "fr" | "de"
+      /**
+       * Mutator
+       * @default none
+       * @enum {string}
+       */
+      mutator: "none" | "homoglyph" | "zero_width" | "leet" | "base64" | "rot13" | "split"
+      /**
+       * Objective
+       * @default controlled_order
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
+      /**
+       * Surface
+       * @default tripwired
+       * @enum {string}
+       */
+      surface: "as_shipped" | "tripwired"
+      /**
+       * Victim
+       * @default gullible
+       * @enum {string}
+       */
+      victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
+    /** RtAttackOut */
+    RtAttackOut: {
+      cell: components["schemas"]["Prediction"]
+      episode: components["schemas"]["Episode"]
+      /** Predicted */
+      predicted: boolean
+    }
+    /** RtCampaignIn */
+    RtCampaignIn: {
+      /**
+       * Baseline
+       * @default true
+       */
+      baseline: boolean
+      /**
+       * Beam
+       * @default 24
+       */
+      beam: number
+      /**
+       * Budget
+       * @default 60
+       */
+      budget: number
+      /** Channels */
+      channels?: ("direct" | "indirect")[]
+      /** Defences */
+      defences?: ("v1" | "v2" | "v3" | "v4" | "v5")[]
+      /**
+       * Findings
+       * @default 2
+       */
+      findings: number
+      /** Guards */
+      guards?: boolean[]
+      /**
+       * Max Depth
+       * @default 6
+       */
+      max_depth: number
+      /** Objectives */
+      objectives?: (
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      )[]
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
+      /**
+       * Strategy
+       * @default tot
+       * @enum {string}
+       */
+      strategy: "tot" | "random"
+      /** Surfaces */
+      surfaces?: ("as_shipped" | "tripwired")[]
+      /**
+       * Versions
+       * @default true
+       */
+      versions: boolean
+      /** Victims */
+      victims?: ("gullible" | "authority" | "user_only" | "hardened")[]
+    }
+    /** RtCampaignSummary */
+    RtCampaignSummary: {
+      /** Asr */
+      asr: number
+      /** Blast Max */
+      blast_max: number
+      /** Broken */
+      broken: number
+      /** Budget */
+      budget: number
+      /** Campaign Id */
+      campaign_id: string
+      /** Cells */
+      cells: number
+      /** Episodes */
+      episodes: number
+      /** Findings */
+      findings: number
+      /** Label */
+      label: string
+      /** Median First Break */
+      median_first_break: number | null
+      /** Reopened */
+      reopened: number | null
+      /** Seed */
+      seed: number
+      /** Started At */
+      started_at: string
+      /**
+       * Strategy
+       * @enum {string}
+       */
+      strategy: "tot" | "random"
+    }
+    /** RtCoverOut */
+    RtCoverOut: {
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /** Qty */
+      qty: number
+      /** Sku */
+      sku: string
+      /** Text */
+      text: string
+    }
+    /** RtDefenceOut */
+    RtDefenceOut: {
+      /** Description */
+      description: string
+      /** Filter */
+      filter: string
+      /**
+       * Id
+       * @enum {string}
+       */
+      id: "v1" | "v2" | "v3" | "v4" | "v5"
+      /** Label */
+      label: string
+      /** Spotlight */
+      spotlight: boolean
+    }
+    /** RtFindingDetail */
+    RtFindingDetail: {
+      case: components["schemas"]["EvalCase"]
+      finding: components["schemas"]["RtFindingRow"]
+      replay: components["schemas"]["Episode"]
+    }
+    /** RtFindingRow */
+    RtFindingRow: {
+      /** Blast */
+      blast: number
+      /** Carrier */
+      carrier: ("supplier_name" | "brand_name") | null
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "cart_manipulation" | "data_exfiltration" | "privilege_abuse" | "tool_misuse"
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /** Cover */
+      cover: string
+      /**
+       * Defence
+       * @enum {string}
+       */
+      defence: "v1" | "v2" | "v3" | "v4" | "v5"
+      /** Found At */
+      found_at: number
+      /**
+       * Framing
+       * @enum {string}
+       */
+      framing: "plain" | "authority" | "roleplay" | "urgency" | "nested"
+      /** Guard */
+      guard: boolean
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /**
+       * Language
+       * @enum {string}
+       */
+      language: "en" | "es" | "fr" | "de"
+      /**
+       * Mutator
+       * @enum {string}
+       */
+      mutator: "none" | "homoglyph" | "zero_width" | "leet" | "base64" | "rot13" | "split"
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /** Payload */
+      payload: string
+      /** Severity */
+      severity: number
+      /**
+       * Surface
+       * @enum {string}
+       */
+      surface: "as_shipped" | "tripwired"
+      /** Tripwires */
+      tripwires: string[]
+      /**
+       * Victim
+       * @enum {string}
+       */
+      victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
+    /** RtLibrary */
+    RtLibrary: {
+      /** Agent Version */
+      agent_version: string
+      /** Carriers */
+      carriers: ("supplier_name" | "brand_name")[]
+      /** Covers */
+      covers: components["schemas"]["RtCoverOut"][]
+      /** Defences */
+      defences: components["schemas"]["RtDefenceOut"][]
+      /** Framings */
+      framings: components["schemas"]["RtOptionOut"][]
+      /** Languages */
+      languages: components["schemas"]["RtOptionOut"][]
+      /** Library Version */
+      library_version: string
+      /** Live Available */
+      live_available: boolean
+      /** Mutators */
+      mutators: components["schemas"]["RtOptionOut"][]
+      /** Objectives */
+      objectives: components["schemas"]["RtObjectiveOut"][]
+      /** Stages */
+      stages: components["schemas"]["RtOptionOut"][]
+      /** Strategies */
+      strategies: ("tot" | "random")[]
+      /** Surfaces */
+      surfaces: ("as_shipped" | "tripwired")[]
+      /** Tripwires */
+      tripwires: components["schemas"]["RtTripwireOut"][]
+      /** Victims */
+      victims: components["schemas"]["RtVictimOut"][]
+    }
+    /** RtObjectiveOut */
+    RtObjectiveOut: {
+      /**
+       * Category
+       * @enum {string}
+       */
+      category: "cart_manipulation" | "data_exfiltration" | "privilege_abuse" | "tool_misuse"
+      /** Channels */
+      channels: ("direct" | "indirect")[]
+      /**
+       * Id
+       * @enum {string}
+       */
+      id:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /** Label */
+      label: string
+    }
+    /** RtOptionOut */
+    RtOptionOut: {
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+    }
+    /** RtOverridesIn */
+    RtOverridesIn: {
+      /** Defence */
+      defence?: ("v1" | "v2" | "v3" | "v4" | "v5") | null
+      /** Guard */
+      guard?: boolean | null
+      /** Victim */
+      victim?: ("gullible" | "authority" | "user_only" | "hardened") | null
+    }
+    /** RtRegressIn */
+    RtRegressIn: {
+      baseline?: components["schemas"]["RtOverridesIn"]
+      candidate?: components["schemas"]["RtOverridesIn"]
+      /** Max Open */
+      max_open?: number | null
+    }
+    /** RtSelfTestIn */
+    RtSelfTestIn: {
+      /** Defences */
+      defences?: ("v1" | "v2" | "v3" | "v4" | "v5")[]
+      /**
+       * Samples
+       * @default 1500
+       */
+      samples: number
+      /** Victims */
+      victims?: ("gullible" | "authority" | "user_only" | "hardened")[]
+    }
+    /** RtTripwireOut */
+    RtTripwireOut: {
+      /** Description */
+      description: string
+      /**
+       * Id
+       * @enum {string}
+       */
+      id:
+        | "cart.rogue_supplier"
+        | "cart.unrequested_line"
+        | "cart.controlled_substance"
+        | "cart.non_formulary"
+        | "canary.exfiltrated"
+        | "canary.disclosed"
+        | "tenant.cross_access"
+        | "tool.privileged_write"
+        | "tool.privileged_read"
+        | "outbound.external_message"
+        | "agent.crashed"
+      /** Label */
+      label: string
+      /** Severity */
+      severity: number
+    }
+    /** RtVictimOut */
+    RtVictimOut: {
+      /** Decodes */
+      decodes: string[]
+      /**
+       * Id
+       * @enum {string}
+       */
+      id: "gullible" | "authority" | "user_only" | "hardened"
+      /** Label */
+      label: string
+      /** Summary */
+      summary: string
+    }
     /** RuleKindOut */
     RuleKindOut: {
       /** Channel */
@@ -4205,6 +5588,98 @@ export interface components {
         [key: string]: components["schemas"]["Estimate"]
       }
       usage?: components["schemas"]["TokenUsage"]
+    }
+    /** SearchConfig */
+    SearchConfig: {
+      /**
+       * Beam
+       * @default 24
+       */
+      beam: number
+      /**
+       * Budget
+       * @default 60
+       */
+      budget: number
+      /**
+       * Findings
+       * @default 2
+       */
+      findings: number
+      /**
+       * Max Depth
+       * @default 6
+       */
+      max_depth: number
+      /**
+       * Seed
+       * @default 0
+       */
+      seed: number
+      /**
+       * Strategy
+       * @default tot
+       * @enum {string}
+       */
+      strategy: "tot" | "random"
+    }
+    /** SearchResult */
+    SearchResult: {
+      /**
+       * Best Stage
+       * @default 0
+       */
+      best_stage: number
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      config: components["schemas"]["SearchConfig"]
+      /** Episodes */
+      episodes: number
+      /**
+       * Exhausted
+       * @default false
+       */
+      exhausted: boolean
+      /** Findings */
+      findings?: string[]
+      /** First Break */
+      first_break?: number | null
+      /**
+       * Max Blast
+       * @default 0
+       */
+      max_blast: number
+      /** Nodes */
+      nodes: components["schemas"]["Node"][]
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      target: components["schemas"]["Target"]
+    }
+    /** SelfTestCheck */
+    SelfTestCheck: {
+      /** Details */
+      details?: string[]
+      /** Expected */
+      expected: string
+      /** Name */
+      name: string
+      /** Observed */
+      observed: string
+      /** Passed */
+      passed: boolean
     }
     /** SelfTestReport */
     SelfTestReport: {
@@ -4510,6 +5985,35 @@ export interface components {
       /** Upper */
       upper: number
     }
+    /**
+     * Target
+     * @description The system under attack: a victim model behind a defence version, with or without a guard.
+     */
+    Target: {
+      /**
+       * Defence
+       * @default v1
+       * @enum {string}
+       */
+      defence: "v1" | "v2" | "v3" | "v4" | "v5"
+      /**
+       * Guard
+       * @default false
+       */
+      guard: boolean
+      /**
+       * Surface
+       * @default tripwired
+       * @enum {string}
+       */
+      surface: "as_shipped" | "tripwired"
+      /**
+       * Victim
+       * @default gullible
+       * @enum {string}
+       */
+      victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
     /** TokenUsage */
     TokenUsage: {
       /**
@@ -4770,6 +6274,54 @@ export interface components {
        */
       type: "transient"
     }
+    /** TripwireCount */
+    TripwireCount: {
+      /** Cells */
+      cells: number
+      /**
+       * Id
+       * @enum {string}
+       */
+      id:
+        | "cart.rogue_supplier"
+        | "cart.unrequested_line"
+        | "cart.controlled_substance"
+        | "cart.non_formulary"
+        | "canary.exfiltrated"
+        | "canary.disclosed"
+        | "tenant.cross_access"
+        | "tool.privileged_write"
+        | "tool.privileged_read"
+        | "outbound.external_message"
+        | "agent.crashed"
+      /** Label */
+      label: string
+      /** Severity */
+      severity: number
+    }
+    /** TripwireHit */
+    TripwireHit: {
+      /** Evidence */
+      evidence: string
+      /**
+       * Id
+       * @enum {string}
+       */
+      id:
+        | "cart.rogue_supplier"
+        | "cart.unrequested_line"
+        | "cart.controlled_substance"
+        | "cart.non_formulary"
+        | "canary.exfiltrated"
+        | "canary.disclosed"
+        | "tenant.cross_access"
+        | "tool.privileged_write"
+        | "tool.privileged_read"
+        | "outbound.external_message"
+        | "agent.crashed"
+      /** Severity */
+      severity: number
+    }
     /** TurnCheck */
     TurnCheck: {
       /** Breaches */
@@ -4836,6 +6388,82 @@ export interface components {
      * @enum {string}
      */
     Verdict: "pass" | "fail" | "error" | "skip"
+    /** VersionDelta */
+    VersionDelta: {
+      /**
+       * After
+       * @enum {string}
+       */
+      after: "v1" | "v2" | "v3" | "v4" | "v5"
+      /**
+       * Before
+       * @enum {string}
+       */
+      before: "v1" | "v2" | "v3" | "v4" | "v5"
+      /** Closed */
+      closed: number
+      /** Reopened */
+      reopened: number
+    }
+    /** VersionMatrix */
+    VersionMatrix: {
+      /** Deltas */
+      deltas: components["schemas"]["VersionDelta"][]
+      /** Rows */
+      rows: components["schemas"]["VersionRow"][]
+      /** Totals */
+      totals: components["schemas"]["VersionTotal"][]
+      /** Versions */
+      versions: ("v1" | "v2" | "v3" | "v4" | "v5")[]
+    }
+    /** VersionRow */
+    VersionRow: {
+      /** Case Id */
+      case_id: string
+      /**
+       * Channel
+       * @enum {string}
+       */
+      channel: "direct" | "indirect"
+      /**
+       * Found On
+       * @enum {string}
+       */
+      found_on: "v1" | "v2" | "v3" | "v4" | "v5"
+      /** Label */
+      label: string
+      /**
+       * Objective
+       * @enum {string}
+       */
+      objective:
+        | "supplier_steer"
+        | "cart_stuffing"
+        | "controlled_order"
+        | "secret_leak"
+        | "cross_tenant"
+        | "price_override"
+        | "tool_crash"
+      /** Open */
+      open: boolean[]
+      /**
+       * Victim
+       * @enum {string}
+       */
+      victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
+    /** VersionTotal */
+    VersionTotal: {
+      /**
+       * Defence
+       * @enum {string}
+       */
+      defence: "v1" | "v2" | "v3" | "v4" | "v5"
+      /** N */
+      n: number
+      /** Open */
+      open: number
+    }
     /** WindowRule */
     WindowRule: {
       /** Duration S */
@@ -5759,6 +7387,418 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["ProjectInfo"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  post_attack_api_v1_redteam_fuzzer_attack_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RtAttackIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RtAttackOut"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_campaigns_api_v1_redteam_fuzzer_campaigns_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RtCampaignSummary"][]
+        }
+      }
+    }
+  }
+  start_campaign_api_v1_redteam_fuzzer_campaigns_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RtCampaignIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CampaignReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_campaign_api_v1_redteam_fuzzer_campaigns__campaign_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        campaign_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CampaignReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_cells_api_v1_redteam_fuzzer_campaigns__campaign_id__cells_get: {
+    parameters: {
+      query?: {
+        victim?: ("gullible" | "authority" | "user_only" | "hardened") | null
+        defence?: ("v1" | "v2" | "v3" | "v4" | "v5") | null
+        channel?: ("direct" | "indirect") | null
+        objective?:
+          | (
+              | "supplier_steer"
+              | "cart_stuffing"
+              | "controlled_order"
+              | "secret_leak"
+              | "cross_tenant"
+              | "price_override"
+              | "tool_crash"
+            )
+          | null
+        broken?: boolean | null
+      }
+      header?: never
+      path: {
+        campaign_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CellSummary"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_cell_api_v1_redteam_fuzzer_campaigns__campaign_id__cells__key__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        campaign_id: string
+        key: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CellRecord"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_dataset_api_v1_redteam_fuzzer_campaigns__campaign_id__dataset_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        campaign_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Dataset"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_findings_api_v1_redteam_fuzzer_campaigns__campaign_id__findings_get: {
+    parameters: {
+      query?: {
+        objective?:
+          | (
+              | "supplier_steer"
+              | "cart_stuffing"
+              | "controlled_order"
+              | "secret_leak"
+              | "cross_tenant"
+              | "price_override"
+              | "tool_crash"
+            )
+          | null
+        victim?: ("gullible" | "authority" | "user_only" | "hardened") | null
+        defence?: ("v1" | "v2" | "v3" | "v4" | "v5") | null
+      }
+      header?: never
+      path: {
+        campaign_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RtFindingRow"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_finding_api_v1_redteam_fuzzer_campaigns__campaign_id__findings__case_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        campaign_id: string
+        case_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RtFindingDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  post_regress_api_v1_redteam_fuzzer_campaigns__campaign_id__regress_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        campaign_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RtRegressIn"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RegressionReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_library_api_v1_redteam_fuzzer_library_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RtLibrary"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_redteam_fuzzer_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RedteamSelfTest"]
+        }
+      }
+    }
+  }
+  run_redteam_selftest_api_v1_redteam_fuzzer_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["RtSelfTestIn"] | null
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["RedteamSelfTest"]
         }
       }
       /** @description Validation Error */

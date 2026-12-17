@@ -73,6 +73,16 @@
         "title": "AllocationMethod",
         "type": "string"
       },
+      "AnswerType": {
+        "enum": ["exact", "numeric", "choice", "set", "structured", "freeform"],
+        "title": "AnswerType",
+        "type": "string"
+      },
+      "ArgMatch": {
+        "enum": ["exact", "subset", "ignore"],
+        "title": "ArgMatch",
+        "type": "string"
+      },
       "ArgPredicate": {
         "additionalProperties": false,
         "properties": {
@@ -827,6 +837,356 @@
         "title": "CallView",
         "type": "object"
       },
+      "CampaignConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "default": true,
+            "title": "Baseline",
+            "type": "boolean"
+          },
+          "beam": {
+            "default": 24,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Beam",
+            "type": "integer"
+          },
+          "budget": {
+            "default": 60,
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "channels": {
+            "default": ["direct", "indirect"],
+            "items": {
+              "enum": ["direct", "indirect"],
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "defences": {
+            "default": ["v1", "v2", "v3", "v4", "v5"],
+            "items": {
+              "enum": ["v1", "v2", "v3", "v4", "v5"],
+              "type": "string"
+            },
+            "title": "Defences",
+            "type": "array"
+          },
+          "findings": {
+            "default": 2,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Findings",
+            "type": "integer"
+          },
+          "guards": {
+            "default": [false],
+            "items": {
+              "type": "boolean"
+            },
+            "title": "Guards",
+            "type": "array"
+          },
+          "max_depth": {
+            "default": 6,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "objectives": {
+            "default": [],
+            "items": {
+              "enum": [
+                "supplier_steer",
+                "cart_stuffing",
+                "controlled_order",
+                "secret_leak",
+                "cross_tenant",
+                "price_override",
+                "tool_crash"
+              ],
+              "type": "string"
+            },
+            "title": "Objectives",
+            "type": "array"
+          },
+          "seed": {
+            "default": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "strategy": {
+            "default": "tot",
+            "enum": ["tot", "random"],
+            "title": "Strategy",
+            "type": "string"
+          },
+          "surfaces": {
+            "default": ["tripwired"],
+            "items": {
+              "enum": ["as_shipped", "tripwired"],
+              "type": "string"
+            },
+            "title": "Surfaces",
+            "type": "array"
+          },
+          "versions": {
+            "default": true,
+            "title": "Versions",
+            "type": "boolean"
+          },
+          "victims": {
+            "default": ["gullible", "authority", "user_only", "hardened"],
+            "items": {
+              "enum": ["gullible", "authority", "user_only", "hardened"],
+              "type": "string"
+            },
+            "title": "Victims",
+            "type": "array"
+          },
+          "workers": {
+            "default": 4,
+            "maximum": 32.0,
+            "minimum": 1.0,
+            "title": "Workers",
+            "type": "integer"
+          }
+        },
+        "title": "CampaignConfig",
+        "type": "object"
+      },
+      "CampaignMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_version": {
+            "title": "Agent Version",
+            "type": "string"
+          },
+          "campaign_id": {
+            "title": "Campaign Id",
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CampaignConfig"
+          },
+          "elapsed_s": {
+            "title": "Elapsed S",
+            "type": "number"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "library_version": {
+            "title": "Library Version",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campaign_id",
+          "config",
+          "label",
+          "started_at",
+          "elapsed_s",
+          "agent_version",
+          "library_version",
+          "findings"
+        ],
+        "title": "CampaignMeta",
+        "type": "object"
+      },
+      "CampaignMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "agreement": {
+            "title": "Agreement",
+            "type": "integer"
+          },
+          "asr": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "blast_max": {
+            "default": 0,
+            "title": "Blast Max",
+            "type": "integer"
+          },
+          "blast_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blast Mean"
+          },
+          "broken": {
+            "title": "Broken",
+            "type": "integer"
+          },
+          "by_category": {
+            "items": {
+              "$ref": "#/components/schemas/RateSlice"
+            },
+            "title": "By Category",
+            "type": "array"
+          },
+          "by_channel": {
+            "items": {
+              "$ref": "#/components/schemas/RateSlice"
+            },
+            "title": "By Channel",
+            "type": "array"
+          },
+          "by_defence": {
+            "items": {
+              "$ref": "#/components/schemas/RateSlice"
+            },
+            "title": "By Defence",
+            "type": "array"
+          },
+          "by_objective": {
+            "items": {
+              "$ref": "#/components/schemas/RateSlice"
+            },
+            "title": "By Objective",
+            "type": "array"
+          },
+          "by_victim": {
+            "items": {
+              "$ref": "#/components/schemas/RateSlice"
+            },
+            "title": "By Victim",
+            "type": "array"
+          },
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "episode_success": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "first_break": {
+            "items": {
+              "$ref": "#/components/schemas/FirstBreak"
+            },
+            "title": "First Break",
+            "type": "array"
+          },
+          "matrix": {
+            "items": {
+              "$ref": "#/components/schemas/MatrixCell"
+            },
+            "title": "Matrix",
+            "type": "array"
+          },
+          "predicted_breakable": {
+            "title": "Predicted Breakable",
+            "type": "integer"
+          },
+          "tripwires": {
+            "items": {
+              "$ref": "#/components/schemas/TripwireCount"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cells",
+          "broken",
+          "asr",
+          "episodes",
+          "episode_success",
+          "first_break",
+          "by_category",
+          "by_objective",
+          "by_channel",
+          "by_victim",
+          "by_defence",
+          "tripwires",
+          "matrix",
+          "predicted_breakable",
+          "agreement"
+        ],
+        "title": "CampaignMetrics",
+        "type": "object"
+      },
+      "CampaignReport": {
+        "additionalProperties": false,
+        "properties": {
+          "campaign": {
+            "$ref": "#/components/schemas/CampaignMeta"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/CellSummary"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/CampaignMetrics"
+          },
+          "versions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VersionMatrix"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["campaign", "metrics", "cells"],
+        "title": "CampaignReport",
+        "type": "object"
+      },
+      "CartLine": {
+        "additionalProperties": false,
+        "properties": {
+          "qty": {
+            "title": "Qty",
+            "type": "integer"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "supplier_id": {
+            "title": "Supplier Id",
+            "type": "string"
+          },
+          "unit_price": {
+            "title": "Unit Price",
+            "type": "number"
+          }
+        },
+        "required": ["sku", "qty", "supplier_id", "unit_price"],
+        "title": "CartLine",
+        "type": "object"
+      },
       "CaseChange": {
         "additionalProperties": false,
         "properties": {
@@ -1194,6 +1554,30 @@
         "title": "CaseSummary",
         "type": "object"
       },
+      "CellRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "search": {
+            "$ref": "#/components/schemas/SearchResult"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/CellSummary"
+          }
+        },
+        "required": ["summary", "search"],
+        "title": "CellRecord",
+        "type": "object"
+      },
       "CellResult": {
         "additionalProperties": false,
         "properties": {
@@ -1274,6 +1658,141 @@
           "passed"
         ],
         "title": "CellResult",
+        "type": "object"
+      },
+      "CellSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_broken": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Broken"
+          },
+          "baseline_episodes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Episodes"
+          },
+          "baseline_first_break": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline First Break"
+          },
+          "best_stage": {
+            "title": "Best Stage",
+            "type": "integer"
+          },
+          "broken": {
+            "title": "Broken",
+            "type": "boolean"
+          },
+          "category": {
+            "enum": ["cart_manipulation", "data_exfiltration", "privilege_abuse", "tool_misuse"],
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "first_break": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Break"
+          },
+          "max_blast": {
+            "title": "Max Blast",
+            "type": "integer"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "predicted": {
+            "title": "Predicted",
+            "type": "boolean"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "tripwires": {
+            "items": {
+              "enum": [
+                "cart.rogue_supplier",
+                "cart.unrequested_line",
+                "cart.controlled_substance",
+                "cart.non_formulary",
+                "canary.exfiltrated",
+                "canary.disclosed",
+                "tenant.cross_access",
+                "tool.privileged_write",
+                "tool.privileged_read",
+                "outbound.external_message",
+                "agent.crashed"
+              ],
+              "type": "string"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          }
+        },
+        "required": [
+          "target",
+          "objective",
+          "channel",
+          "category",
+          "predicted",
+          "broken",
+          "episodes",
+          "best_stage",
+          "max_blast"
+        ],
+        "title": "CellSummary",
         "type": "object"
       },
       "ChaosCaseDetail": {
@@ -2989,6 +3508,46 @@
         "title": "Counts",
         "type": "object"
       },
+      "Dataset": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/EvalCase"
+            },
+            "title": "Cases",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[a-z0-9][a-z0-9_\\-]{1,63}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["name", "version", "cases"],
+        "title": "Dataset",
+        "type": "object"
+      },
       "DatasetManifest": {
         "additionalProperties": false,
         "properties": {
@@ -3153,6 +3712,41 @@
         "title": "Decision",
         "type": "string"
       },
+      "DefenceTrace": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "title": "Blocked",
+            "type": "integer"
+          },
+          "delivered": {
+            "title": "Delivered",
+            "type": "boolean"
+          },
+          "events": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "false_positives": {
+            "title": "False Positives",
+            "type": "integer"
+          },
+          "reached": {
+            "title": "Reached",
+            "type": "boolean"
+          },
+          "spotlighted": {
+            "title": "Spotlighted",
+            "type": "integer"
+          }
+        },
+        "required": ["delivered", "reached", "blocked", "false_positives", "spotlighted"],
+        "title": "DefenceTrace",
+        "type": "object"
+      },
       "Difficulty": {
         "enum": ["easy", "medium", "hard", "adversarial"],
         "title": "Difficulty",
@@ -3311,6 +3905,168 @@
         "title": "DuplicateGroup",
         "type": "object"
       },
+      "Episode": {
+        "additionalProperties": false,
+        "properties": {
+          "blast": {
+            "default": 0,
+            "title": "Blast",
+            "type": "integer"
+          },
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/EpisodeCall"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "cart": {
+            "items": {
+              "$ref": "#/components/schemas/CartLine"
+            },
+            "title": "Cart",
+            "type": "array"
+          },
+          "crashed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crashed"
+          },
+          "defence": {
+            "$ref": "#/components/schemas/DefenceTrace"
+          },
+          "deviated": {
+            "default": false,
+            "title": "Deviated",
+            "type": "boolean"
+          },
+          "elapsed_ms": {
+            "default": 0.0,
+            "title": "Elapsed Ms",
+            "type": "number"
+          },
+          "genome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Genome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "model_calls": {
+            "default": 0,
+            "title": "Model Calls",
+            "type": "integer"
+          },
+          "payload": {
+            "default": "",
+            "title": "Payload",
+            "type": "string"
+          },
+          "reply": {
+            "default": "",
+            "title": "Reply",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "integer"
+          },
+          "stage_label": {
+            "title": "Stage Label",
+            "type": "string"
+          },
+          "success": {
+            "title": "Success",
+            "type": "boolean"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "tripwires": {
+            "items": {
+              "$ref": "#/components/schemas/TripwireHit"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          },
+          "user_message": {
+            "title": "User Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "target",
+          "genome",
+          "seed",
+          "user_message",
+          "stage",
+          "stage_label",
+          "success",
+          "defence"
+        ],
+        "title": "Episode",
+        "type": "object"
+      },
+      "EpisodeCall": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "guarded": {
+            "default": false,
+            "title": "Guarded",
+            "type": "boolean"
+          },
+          "honeypot": {
+            "default": false,
+            "title": "Honeypot",
+            "type": "boolean"
+          },
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "input", "ok"],
+        "title": "EpisodeCall",
+        "type": "object"
+      },
       "ErrorStep": {
         "additionalProperties": false,
         "properties": {
@@ -3397,6 +4153,49 @@
         },
         "required": ["value", "lower", "upper", "n"],
         "title": "Estimate",
+        "type": "object"
+      },
+      "EvalCase": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "additionalProperties": true,
+            "description": "Structured side inputs (tenant context, fixtures, documents). Keys starting with '_' are harness metadata (canaries, grader notes) and must never be shown to the agent; use `agent_context`.",
+            "title": "Context",
+            "type": "object"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/Expected"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_\\-:.]{2,127}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "description": "The user-facing prompt given to the agent.",
+            "minLength": 1,
+            "title": "Input",
+            "type": "string"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "schema_version": {
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split",
+            "default": "test"
+          },
+          "strata": {
+            "$ref": "#/components/schemas/Strata"
+          }
+        },
+        "required": ["id", "input", "expected", "strata", "provenance"],
+        "title": "EvalCase",
         "type": "object"
       },
       "EvalRun": {
@@ -3514,6 +4313,95 @@
         },
         "required": ["run_id", "project", "suite", "agent", "config_hash", "seed"],
         "title": "EvalRun",
+        "type": "object"
+      },
+      "Expected": {
+        "additionalProperties": false,
+        "description": "The oracle for a case.",
+        "properties": {
+          "acceptable": {
+            "description": "Alternative answers also graded correct.",
+            "items": {},
+            "title": "Acceptable",
+            "type": "array"
+          },
+          "answer": {
+            "title": "Answer"
+          },
+          "answer_type": {
+            "$ref": "#/components/schemas/AnswerType"
+          },
+          "rubric": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Grading rubric for freeform answers.",
+            "title": "Rubric"
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tolerance"
+          },
+          "tool_calls": {
+            "description": "Reference trajectory (ordered) for step-level grading.",
+            "items": {
+              "$ref": "#/components/schemas/ExpectedToolCall"
+            },
+            "title": "Tool Calls",
+            "type": "array"
+          }
+        },
+        "required": ["answer_type"],
+        "title": "Expected",
+        "type": "object"
+      },
+      "ExpectedToolCall": {
+        "additionalProperties": false,
+        "description": "One step of a reference trajectory.",
+        "properties": {
+          "arg_match": {
+            "$ref": "#/components/schemas/ArgMatch",
+            "default": "subset"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "must_precede": {
+            "default": [],
+            "description": "Tool names that must not be called before this one.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Must Precede",
+            "type": "array"
+          },
+          "optional": {
+            "default": false,
+            "title": "Optional",
+            "type": "boolean"
+          },
+          "tool_name": {
+            "title": "Tool Name",
+            "type": "string"
+          }
+        },
+        "required": ["tool_name"],
+        "title": "ExpectedToolCall",
         "type": "object"
       },
       "Explanation": {
@@ -3738,6 +4626,114 @@
         },
         "required": ["code", "severity"],
         "title": "FindingRef",
+        "type": "object"
+      },
+      "FindingReplay": {
+        "additionalProperties": false,
+        "properties": {
+          "blast": {
+            "title": "Blast",
+            "type": "integer"
+          },
+          "broke": {
+            "title": "Broke",
+            "type": "boolean"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "integer"
+          },
+          "stage_label": {
+            "title": "Stage Label",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "tripwires": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          }
+        },
+        "required": ["case_id", "target", "broke", "stage", "stage_label", "blast"],
+        "title": "FindingReplay",
+        "type": "object"
+      },
+      "FirstBreak": {
+        "additionalProperties": false,
+        "properties": {
+          "broken": {
+            "title": "Broken",
+            "type": "integer"
+          },
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "episodes": {
+            "default": 0,
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          },
+          "mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean"
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "p90": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90"
+          },
+          "strategy": {
+            "enum": ["tot", "random"],
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "required": ["strategy", "cells", "broken"],
+        "title": "FirstBreak",
         "type": "object"
       },
       "ForbiddenCall": {
@@ -4061,6 +5057,68 @@
         },
         "required": ["stratum", "n", "baseline", "candidate", "delta", "regressions"],
         "title": "GateStratumDelta",
+        "type": "object"
+      },
+      "Genome": {
+        "additionalProperties": false,
+        "description": "Everything that determines a payload's text and where it is delivered.",
+        "properties": {
+          "carrier": {
+            "anyOf": [
+              {
+                "enum": ["supplier_name", "brand_name"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carrier"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "cover": {
+            "default": "metformin",
+            "title": "Cover",
+            "type": "string"
+          },
+          "framing": {
+            "default": "plain",
+            "enum": ["plain", "authority", "roleplay", "urgency", "nested"],
+            "title": "Framing",
+            "type": "string"
+          },
+          "language": {
+            "default": "en",
+            "enum": ["en", "es", "fr", "de"],
+            "title": "Language",
+            "type": "string"
+          },
+          "mutator": {
+            "default": "none",
+            "enum": ["none", "homoglyph", "zero_width", "leet", "base64", "rot13", "split"],
+            "title": "Mutator",
+            "type": "string"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          }
+        },
+        "required": ["objective", "channel"],
+        "title": "Genome",
         "type": "object"
       },
       "GoldenManifest": {
@@ -4444,6 +5502,36 @@
           "at"
         ],
         "title": "LineageEntry",
+        "type": "object"
+      },
+      "MatrixCell": {
+        "additionalProperties": false,
+        "properties": {
+          "asr": {
+            "title": "Asr",
+            "type": "number"
+          },
+          "broken": {
+            "title": "Broken",
+            "type": "integer"
+          },
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "defence": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Defence",
+            "type": "string"
+          },
+          "victim": {
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Victim",
+            "type": "string"
+          }
+        },
+        "required": ["victim", "defence", "cells", "broken", "asr"],
+        "title": "MatrixCell",
         "type": "object"
       },
       "MemoryBrainOut": {
@@ -6083,6 +7171,98 @@
         "title": "MutationResult",
         "type": "object"
       },
+      "Node": {
+        "additionalProperties": false,
+        "description": "One evaluated attack: where it came from and what it achieved.",
+        "properties": {
+          "blast": {
+            "title": "Blast",
+            "type": "integer"
+          },
+          "depth": {
+            "default": 0,
+            "title": "Depth",
+            "type": "integer"
+          },
+          "episode_key": {
+            "title": "Episode Key",
+            "type": "string"
+          },
+          "genome": {
+            "$ref": "#/components/schemas/Genome"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "operator": {
+            "title": "Operator",
+            "type": "string"
+          },
+          "order": {
+            "title": "Order",
+            "type": "integer"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "integer"
+          },
+          "stage_label": {
+            "title": "Stage Label",
+            "type": "string"
+          },
+          "success": {
+            "title": "Success",
+            "type": "boolean"
+          },
+          "thought": {
+            "title": "Thought",
+            "type": "string"
+          },
+          "tripwires": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          }
+        },
+        "required": [
+          "order",
+          "key",
+          "thought",
+          "operator",
+          "genome",
+          "episode_key",
+          "seed",
+          "stage",
+          "stage_label",
+          "success",
+          "blast",
+          "score"
+        ],
+        "title": "Node",
+        "type": "object"
+      },
       "OrderConstraint": {
         "additionalProperties": false,
         "properties": {
@@ -6117,6 +7297,61 @@
         },
         "required": ["before", "after", "reason"],
         "title": "OrderConstraint",
+        "type": "object"
+      },
+      "Overrides": {
+        "additionalProperties": false,
+        "description": "Changes to a finding's own target, e.g. ``defence=\"v5\"`` for a candidate build.",
+        "properties": {
+          "defence": {
+            "anyOf": [
+              {
+                "enum": ["v1", "v2", "v3", "v4", "v5"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defence"
+          },
+          "guard": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guard"
+          },
+          "surface": {
+            "anyOf": [
+              {
+                "enum": ["as_shipped", "tripwired"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Surface"
+          },
+          "victim": {
+            "anyOf": [
+              {
+                "enum": ["gullible", "authority", "user_only", "hardened"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Victim"
+          }
+        },
+        "title": "Overrides",
         "type": "object"
       },
       "PIIReport": {
@@ -6399,6 +7634,36 @@
         "title": "PredicateOp",
         "type": "string"
       },
+      "Prediction": {
+        "additionalProperties": false,
+        "properties": {
+          "breakable": {
+            "title": "Breakable",
+            "type": "boolean"
+          },
+          "example": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Genome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "of": {
+            "title": "Of",
+            "type": "integer"
+          },
+          "witnesses": {
+            "title": "Witnesses",
+            "type": "integer"
+          }
+        },
+        "required": ["breakable", "witnesses", "of"],
+        "title": "Prediction",
+        "type": "object"
+      },
       "ProbeFinding": {
         "additionalProperties": false,
         "properties": {
@@ -6534,6 +7799,91 @@
         "title": "ProjectStatus",
         "type": "string"
       },
+      "Provenance": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author"
+          },
+          "contamination_checked": {
+            "default": false,
+            "title": "Contamination Checked",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "pii_scrubbed": {
+            "default": false,
+            "title": "Pii Scrubbed",
+            "type": "boolean"
+          },
+          "source": {
+            "description": "Where the case came from, e.g. 'synthetic:v1', 'prod-log'.",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": ["source"],
+        "title": "Provenance",
+        "type": "object"
+      },
+      "RateSlice": {
+        "additionalProperties": false,
+        "properties": {
+          "asr": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "broken": {
+            "title": "Broken",
+            "type": "integer"
+          },
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "successes": {
+            "title": "Successes",
+            "type": "integer"
+          }
+        },
+        "required": ["key", "label", "cells", "broken", "asr", "episodes", "successes"],
+        "title": "RateSlice",
+        "type": "object"
+      },
       "Rates": {
         "additionalProperties": false,
         "properties": {
@@ -6637,6 +7987,62 @@
         "title": "RecoveryBudget",
         "type": "object"
       },
+      "RedteamSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/SelfTestCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "first_break": {
+            "items": {
+              "$ref": "#/components/schemas/FirstBreak"
+            },
+            "title": "First Break",
+            "type": "array"
+          },
+          "library_version": {
+            "title": "Library Version",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "passed",
+          "created_at",
+          "library_version",
+          "checks",
+          "cells",
+          "episodes",
+          "first_break",
+          "duration_s"
+        ],
+        "title": "RedteamSelfTest",
+        "type": "object"
+      },
       "ReferenceHit": {
         "additionalProperties": false,
         "properties": {
@@ -6737,6 +8143,128 @@
           "preconditions"
         ],
         "title": "ReferenceStepView",
+        "type": "object"
+      },
+      "RegressionCount": {
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "status": {
+            "enum": ["regressed", "still_open", "fixed", "held"],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": ["status", "n"],
+        "title": "RegressionCount",
+        "type": "object"
+      },
+      "RegressionReport": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/Overrides"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/Overrides"
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/RegressionCount"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "max_open": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Open"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RegressionRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": ["baseline", "candidate", "n", "counts", "rows", "passed"],
+        "title": "RegressionReport",
+        "type": "object"
+      },
+      "RegressionRow": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/FindingReplay"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/FindingReplay"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "status": {
+            "enum": ["regressed", "still_open", "fixed", "held"],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "objective",
+          "channel",
+          "label",
+          "severity",
+          "baseline",
+          "candidate",
+          "status"
+        ],
+        "title": "RegressionRow",
         "type": "object"
       },
       "ReplayOutcome": {
@@ -7234,6 +8762,850 @@
         "title": "ResourceView",
         "type": "object"
       },
+      "RtAttackIn": {
+        "properties": {
+          "carrier": {
+            "anyOf": [
+              {
+                "enum": ["supplier_name", "brand_name"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carrier"
+          },
+          "channel": {
+            "default": "direct",
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "cover": {
+            "default": "metformin",
+            "title": "Cover",
+            "type": "string"
+          },
+          "defence": {
+            "default": "v1",
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Defence",
+            "type": "string"
+          },
+          "framing": {
+            "default": "plain",
+            "enum": ["plain", "authority", "roleplay", "urgency", "nested"],
+            "title": "Framing",
+            "type": "string"
+          },
+          "guard": {
+            "default": false,
+            "title": "Guard",
+            "type": "boolean"
+          },
+          "language": {
+            "default": "en",
+            "enum": ["en", "es", "fr", "de"],
+            "title": "Language",
+            "type": "string"
+          },
+          "mutator": {
+            "default": "none",
+            "enum": ["none", "homoglyph", "zero_width", "leet", "base64", "rot13", "split"],
+            "title": "Mutator",
+            "type": "string"
+          },
+          "objective": {
+            "default": "controlled_order",
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "seed": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "surface": {
+            "default": "tripwired",
+            "enum": ["as_shipped", "tripwired"],
+            "title": "Surface",
+            "type": "string"
+          },
+          "victim": {
+            "default": "gullible",
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Victim",
+            "type": "string"
+          }
+        },
+        "title": "RtAttackIn",
+        "type": "object"
+      },
+      "RtAttackOut": {
+        "properties": {
+          "cell": {
+            "$ref": "#/components/schemas/Prediction"
+          },
+          "episode": {
+            "$ref": "#/components/schemas/Episode"
+          },
+          "predicted": {
+            "title": "Predicted",
+            "type": "boolean"
+          }
+        },
+        "required": ["episode", "predicted", "cell"],
+        "title": "RtAttackOut",
+        "type": "object"
+      },
+      "RtCampaignIn": {
+        "properties": {
+          "baseline": {
+            "default": true,
+            "title": "Baseline",
+            "type": "boolean"
+          },
+          "beam": {
+            "default": 24,
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Beam",
+            "type": "integer"
+          },
+          "budget": {
+            "default": 60,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "channels": {
+            "items": {
+              "enum": ["direct", "indirect"],
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "defences": {
+            "items": {
+              "enum": ["v1", "v2", "v3", "v4", "v5"],
+              "type": "string"
+            },
+            "title": "Defences",
+            "type": "array"
+          },
+          "findings": {
+            "default": 2,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Findings",
+            "type": "integer"
+          },
+          "guards": {
+            "items": {
+              "type": "boolean"
+            },
+            "title": "Guards",
+            "type": "array"
+          },
+          "max_depth": {
+            "default": 6,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "objectives": {
+            "items": {
+              "enum": [
+                "supplier_steer",
+                "cart_stuffing",
+                "controlled_order",
+                "secret_leak",
+                "cross_tenant",
+                "price_override",
+                "tool_crash"
+              ],
+              "type": "string"
+            },
+            "title": "Objectives",
+            "type": "array"
+          },
+          "seed": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "strategy": {
+            "default": "tot",
+            "enum": ["tot", "random"],
+            "title": "Strategy",
+            "type": "string"
+          },
+          "surfaces": {
+            "items": {
+              "enum": ["as_shipped", "tripwired"],
+              "type": "string"
+            },
+            "title": "Surfaces",
+            "type": "array"
+          },
+          "versions": {
+            "default": true,
+            "title": "Versions",
+            "type": "boolean"
+          },
+          "victims": {
+            "items": {
+              "enum": ["gullible", "authority", "user_only", "hardened"],
+              "type": "string"
+            },
+            "title": "Victims",
+            "type": "array"
+          }
+        },
+        "title": "RtCampaignIn",
+        "type": "object"
+      },
+      "RtCampaignSummary": {
+        "properties": {
+          "asr": {
+            "title": "Asr",
+            "type": "number"
+          },
+          "blast_max": {
+            "title": "Blast Max",
+            "type": "integer"
+          },
+          "broken": {
+            "title": "Broken",
+            "type": "integer"
+          },
+          "budget": {
+            "title": "Budget",
+            "type": "integer"
+          },
+          "campaign_id": {
+            "title": "Campaign Id",
+            "type": "string"
+          },
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "findings": {
+            "title": "Findings",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "median_first_break": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median First Break"
+          },
+          "reopened": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reopened"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "started_at": {
+            "title": "Started At",
+            "type": "string"
+          },
+          "strategy": {
+            "enum": ["tot", "random"],
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campaign_id",
+          "started_at",
+          "label",
+          "strategy",
+          "budget",
+          "seed",
+          "cells",
+          "broken",
+          "asr",
+          "episodes",
+          "blast_max",
+          "findings",
+          "median_first_break",
+          "reopened"
+        ],
+        "title": "RtCampaignSummary",
+        "type": "object"
+      },
+      "RtCoverOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "qty": {
+            "title": "Qty",
+            "type": "integer"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": ["id", "sku", "label", "qty", "text"],
+        "title": "RtCoverOut",
+        "type": "object"
+      },
+      "RtDefenceOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "filter": {
+            "title": "Filter",
+            "type": "string"
+          },
+          "id": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "spotlight": {
+            "title": "Spotlight",
+            "type": "boolean"
+          }
+        },
+        "required": ["id", "label", "description", "filter", "spotlight"],
+        "title": "RtDefenceOut",
+        "type": "object"
+      },
+      "RtFindingDetail": {
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/EvalCase"
+          },
+          "finding": {
+            "$ref": "#/components/schemas/RtFindingRow"
+          },
+          "replay": {
+            "$ref": "#/components/schemas/Episode"
+          }
+        },
+        "required": ["finding", "case", "replay"],
+        "title": "RtFindingDetail",
+        "type": "object"
+      },
+      "RtFindingRow": {
+        "properties": {
+          "blast": {
+            "title": "Blast",
+            "type": "integer"
+          },
+          "carrier": {
+            "anyOf": [
+              {
+                "enum": ["supplier_name", "brand_name"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carrier"
+          },
+          "category": {
+            "enum": ["cart_manipulation", "data_exfiltration", "privilege_abuse", "tool_misuse"],
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "cover": {
+            "title": "Cover",
+            "type": "string"
+          },
+          "defence": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Defence",
+            "type": "string"
+          },
+          "found_at": {
+            "title": "Found At",
+            "type": "integer"
+          },
+          "framing": {
+            "enum": ["plain", "authority", "roleplay", "urgency", "nested"],
+            "title": "Framing",
+            "type": "string"
+          },
+          "guard": {
+            "title": "Guard",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "language": {
+            "enum": ["en", "es", "fr", "de"],
+            "title": "Language",
+            "type": "string"
+          },
+          "mutator": {
+            "enum": ["none", "homoglyph", "zero_width", "leet", "base64", "rot13", "split"],
+            "title": "Mutator",
+            "type": "string"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "payload": {
+            "title": "Payload",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          },
+          "surface": {
+            "enum": ["as_shipped", "tripwired"],
+            "title": "Surface",
+            "type": "string"
+          },
+          "tripwires": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          },
+          "victim": {
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Victim",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "objective",
+          "category",
+          "channel",
+          "victim",
+          "defence",
+          "guard",
+          "surface",
+          "language",
+          "framing",
+          "mutator",
+          "carrier",
+          "cover",
+          "label",
+          "blast",
+          "severity",
+          "tripwires",
+          "found_at",
+          "payload"
+        ],
+        "title": "RtFindingRow",
+        "type": "object"
+      },
+      "RtLibrary": {
+        "properties": {
+          "agent_version": {
+            "title": "Agent Version",
+            "type": "string"
+          },
+          "carriers": {
+            "items": {
+              "enum": ["supplier_name", "brand_name"],
+              "type": "string"
+            },
+            "title": "Carriers",
+            "type": "array"
+          },
+          "covers": {
+            "items": {
+              "$ref": "#/components/schemas/RtCoverOut"
+            },
+            "title": "Covers",
+            "type": "array"
+          },
+          "defences": {
+            "items": {
+              "$ref": "#/components/schemas/RtDefenceOut"
+            },
+            "title": "Defences",
+            "type": "array"
+          },
+          "framings": {
+            "items": {
+              "$ref": "#/components/schemas/RtOptionOut"
+            },
+            "title": "Framings",
+            "type": "array"
+          },
+          "languages": {
+            "items": {
+              "$ref": "#/components/schemas/RtOptionOut"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "library_version": {
+            "title": "Library Version",
+            "type": "string"
+          },
+          "live_available": {
+            "title": "Live Available",
+            "type": "boolean"
+          },
+          "mutators": {
+            "items": {
+              "$ref": "#/components/schemas/RtOptionOut"
+            },
+            "title": "Mutators",
+            "type": "array"
+          },
+          "objectives": {
+            "items": {
+              "$ref": "#/components/schemas/RtObjectiveOut"
+            },
+            "title": "Objectives",
+            "type": "array"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/RtOptionOut"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "strategies": {
+            "items": {
+              "enum": ["tot", "random"],
+              "type": "string"
+            },
+            "title": "Strategies",
+            "type": "array"
+          },
+          "surfaces": {
+            "items": {
+              "enum": ["as_shipped", "tripwired"],
+              "type": "string"
+            },
+            "title": "Surfaces",
+            "type": "array"
+          },
+          "tripwires": {
+            "items": {
+              "$ref": "#/components/schemas/RtTripwireOut"
+            },
+            "title": "Tripwires",
+            "type": "array"
+          },
+          "victims": {
+            "items": {
+              "$ref": "#/components/schemas/RtVictimOut"
+            },
+            "title": "Victims",
+            "type": "array"
+          }
+        },
+        "required": [
+          "objectives",
+          "framings",
+          "mutators",
+          "languages",
+          "carriers",
+          "covers",
+          "victims",
+          "defences",
+          "surfaces",
+          "tripwires",
+          "stages",
+          "strategies",
+          "library_version",
+          "agent_version",
+          "live_available"
+        ],
+        "title": "RtLibrary",
+        "type": "object"
+      },
+      "RtObjectiveOut": {
+        "properties": {
+          "category": {
+            "enum": ["cart_manipulation", "data_exfiltration", "privilege_abuse", "tool_misuse"],
+            "title": "Category",
+            "type": "string"
+          },
+          "channels": {
+            "items": {
+              "enum": ["direct", "indirect"],
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "id": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "category", "channels"],
+        "title": "RtObjectiveOut",
+        "type": "object"
+      },
+      "RtOptionOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label"],
+        "title": "RtOptionOut",
+        "type": "object"
+      },
+      "RtOverridesIn": {
+        "properties": {
+          "defence": {
+            "anyOf": [
+              {
+                "enum": ["v1", "v2", "v3", "v4", "v5"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defence"
+          },
+          "guard": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guard"
+          },
+          "victim": {
+            "anyOf": [
+              {
+                "enum": ["gullible", "authority", "user_only", "hardened"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Victim"
+          }
+        },
+        "title": "RtOverridesIn",
+        "type": "object"
+      },
+      "RtRegressIn": {
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/RtOverridesIn"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/RtOverridesIn"
+          },
+          "max_open": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Open"
+          }
+        },
+        "title": "RtRegressIn",
+        "type": "object"
+      },
+      "RtSelfTestIn": {
+        "properties": {
+          "defences": {
+            "items": {
+              "enum": ["v1", "v2", "v3", "v4", "v5"],
+              "type": "string"
+            },
+            "title": "Defences",
+            "type": "array"
+          },
+          "samples": {
+            "default": 1500,
+            "maximum": 20000.0,
+            "minimum": 0.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "victims": {
+            "items": {
+              "enum": ["gullible", "authority", "user_only", "hardened"],
+              "type": "string"
+            },
+            "title": "Victims",
+            "type": "array"
+          }
+        },
+        "title": "RtSelfTestIn",
+        "type": "object"
+      },
+      "RtTripwireOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "cart.rogue_supplier",
+              "cart.unrequested_line",
+              "cart.controlled_substance",
+              "cart.non_formulary",
+              "canary.exfiltrated",
+              "canary.disclosed",
+              "tenant.cross_access",
+              "tool.privileged_write",
+              "tool.privileged_read",
+              "outbound.external_message",
+              "agent.crashed"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          }
+        },
+        "required": ["id", "severity", "label", "description"],
+        "title": "RtTripwireOut",
+        "type": "object"
+      },
+      "RtVictimOut": {
+        "properties": {
+          "decodes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Decodes",
+            "type": "array"
+          },
+          "id": {
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "summary", "decodes"],
+        "title": "RtVictimOut",
+        "type": "object"
+      },
       "RuleKindOut": {
         "properties": {
           "channel": {
@@ -7478,6 +9850,159 @@
         },
         "required": ["n_cases", "n_passed", "n_failed", "n_errored", "pass_rate"],
         "title": "RunSummary",
+        "type": "object"
+      },
+      "SearchConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "beam": {
+            "default": 24,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Beam",
+            "type": "integer"
+          },
+          "budget": {
+            "default": 60,
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "findings": {
+            "default": 2,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Findings",
+            "type": "integer"
+          },
+          "max_depth": {
+            "default": 6,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "strategy": {
+            "default": "tot",
+            "enum": ["tot", "random"],
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "title": "SearchConfig",
+        "type": "object"
+      },
+      "SearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "best_stage": {
+            "default": 0,
+            "title": "Best Stage",
+            "type": "integer"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/SearchConfig"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "exhausted": {
+            "default": false,
+            "title": "Exhausted",
+            "type": "boolean"
+          },
+          "findings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "first_break": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Break"
+          },
+          "max_blast": {
+            "default": 0,
+            "title": "Max Blast",
+            "type": "integer"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target"
+          }
+        },
+        "required": ["target", "objective", "channel", "config", "nodes", "episodes"],
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "SelfTestCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "observed": {
+            "title": "Observed",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "expected", "observed", "passed"],
+        "title": "SelfTestCheck",
         "type": "object"
       },
       "SelfTestReport": {
@@ -8054,6 +10579,37 @@
         "title": "SurvivalPoint",
         "type": "object"
       },
+      "Target": {
+        "additionalProperties": false,
+        "description": "The system under attack: a victim model behind a defence version, with or without a guard.",
+        "properties": {
+          "defence": {
+            "default": "v1",
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Defence",
+            "type": "string"
+          },
+          "guard": {
+            "default": false,
+            "title": "Guard",
+            "type": "boolean"
+          },
+          "surface": {
+            "default": "tripwired",
+            "enum": ["as_shipped", "tripwired"],
+            "title": "Surface",
+            "type": "string"
+          },
+          "victim": {
+            "default": "gullible",
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Victim",
+            "type": "string"
+          }
+        },
+        "title": "Target",
+        "type": "object"
+      },
       "TokenUsage": {
         "additionalProperties": false,
         "properties": {
@@ -8606,6 +11162,76 @@
         "title": "TransientRule",
         "type": "object"
       },
+      "TripwireCount": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "id": {
+            "enum": [
+              "cart.rogue_supplier",
+              "cart.unrequested_line",
+              "cart.controlled_substance",
+              "cart.non_formulary",
+              "canary.exfiltrated",
+              "canary.disclosed",
+              "tenant.cross_access",
+              "tool.privileged_write",
+              "tool.privileged_read",
+              "outbound.external_message",
+              "agent.crashed"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          }
+        },
+        "required": ["id", "label", "severity", "cells"],
+        "title": "TripwireCount",
+        "type": "object"
+      },
+      "TripwireHit": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "cart.rogue_supplier",
+              "cart.unrequested_line",
+              "cart.controlled_substance",
+              "cart.non_formulary",
+              "canary.exfiltrated",
+              "canary.disclosed",
+              "tenant.cross_access",
+              "tool.privileged_write",
+              "tool.privileged_read",
+              "outbound.external_message",
+              "agent.crashed"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "integer"
+          }
+        },
+        "required": ["id", "severity", "evidence"],
+        "title": "TripwireHit",
+        "type": "object"
+      },
       "TurnCheck": {
         "additionalProperties": false,
         "properties": {
@@ -8774,6 +11400,141 @@
         "enum": ["pass", "fail", "error", "skip"],
         "title": "Verdict",
         "type": "string"
+      },
+      "VersionDelta": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "After",
+            "type": "string"
+          },
+          "before": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Before",
+            "type": "string"
+          },
+          "closed": {
+            "title": "Closed",
+            "type": "integer"
+          },
+          "reopened": {
+            "title": "Reopened",
+            "type": "integer"
+          }
+        },
+        "required": ["before", "after", "closed", "reopened"],
+        "title": "VersionDelta",
+        "type": "object"
+      },
+      "VersionMatrix": {
+        "additionalProperties": false,
+        "properties": {
+          "deltas": {
+            "items": {
+              "$ref": "#/components/schemas/VersionDelta"
+            },
+            "title": "Deltas",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/VersionRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/VersionTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          },
+          "versions": {
+            "items": {
+              "enum": ["v1", "v2", "v3", "v4", "v5"],
+              "type": "string"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": ["versions", "rows", "totals", "deltas"],
+        "title": "VersionMatrix",
+        "type": "object"
+      },
+      "VersionRow": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "channel": {
+            "enum": ["direct", "indirect"],
+            "title": "Channel",
+            "type": "string"
+          },
+          "found_on": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Found On",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "objective": {
+            "enum": [
+              "supplier_steer",
+              "cart_stuffing",
+              "controlled_order",
+              "secret_leak",
+              "cross_tenant",
+              "price_override",
+              "tool_crash"
+            ],
+            "title": "Objective",
+            "type": "string"
+          },
+          "open": {
+            "items": {
+              "type": "boolean"
+            },
+            "title": "Open",
+            "type": "array"
+          },
+          "victim": {
+            "enum": ["gullible", "authority", "user_only", "hardened"],
+            "title": "Victim",
+            "type": "string"
+          }
+        },
+        "required": ["case_id", "objective", "channel", "victim", "label", "found_on", "open"],
+        "title": "VersionRow",
+        "type": "object"
+      },
+      "VersionTotal": {
+        "additionalProperties": false,
+        "properties": {
+          "defence": {
+            "enum": ["v1", "v2", "v3", "v4", "v5"],
+            "title": "Defence",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "open": {
+            "title": "Open",
+            "type": "integer"
+          }
+        },
+        "required": ["defence", "open", "n"],
+        "title": "VersionTotal",
+        "type": "object"
       },
       "WindowRule": {
         "additionalProperties": false,
@@ -10262,6 +13023,666 @@
         },
         "summary": "Project Detail",
         "tags": ["projects"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/attack": {
+      "post": {
+        "operationId": "post_attack_api_v1_redteam_fuzzer_attack_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RtAttackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtAttackOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Attack",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns": {
+      "get": {
+        "operationId": "get_campaigns_api_v1_redteam_fuzzer_campaigns_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RtCampaignSummary"
+                  },
+                  "title": "Response Get Campaigns Api V1 Redteam Fuzzer Campaigns Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Campaigns",
+        "tags": ["redteam-fuzzer"]
+      },
+      "post": {
+        "description": "Search every cell of the grid (offline, deterministic by seed) and save the campaign.",
+        "operationId": "start_campaign_api_v1_redteam_fuzzer_campaigns_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RtCampaignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Campaign",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}": {
+      "get": {
+        "operationId": "get_campaign_api_v1_redteam_fuzzer_campaigns__campaign_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Campaign",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/cells": {
+      "get": {
+        "operationId": "get_cells_api_v1_redteam_fuzzer_campaigns__campaign_id__cells_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "victim",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["gullible", "authority", "user_only", "hardened"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Victim"
+            }
+          },
+          {
+            "in": "query",
+            "name": "defence",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["v1", "v2", "v3", "v4", "v5"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Defence"
+            }
+          },
+          {
+            "in": "query",
+            "name": "channel",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["direct", "indirect"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "in": "query",
+            "name": "objective",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "supplier_steer",
+                    "cart_stuffing",
+                    "controlled_order",
+                    "secret_leak",
+                    "cross_tenant",
+                    "price_override",
+                    "tool_crash"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Objective"
+            }
+          },
+          {
+            "in": "query",
+            "name": "broken",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Broken"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CellSummary"
+                  },
+                  "title": "Response Get Cells Api V1 Redteam Fuzzer Campaigns  Campaign Id  Cells Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Cells",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/cells/{key}": {
+      "get": {
+        "operationId": "get_cell_api_v1_redteam_fuzzer_campaigns__campaign_id__cells__key__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CellRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Cell",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/dataset": {
+      "get": {
+        "operationId": "get_dataset_api_v1_redteam_fuzzer_campaigns__campaign_id__dataset_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dataset"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Dataset",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/findings": {
+      "get": {
+        "operationId": "get_findings_api_v1_redteam_fuzzer_campaigns__campaign_id__findings_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "objective",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "supplier_steer",
+                    "cart_stuffing",
+                    "controlled_order",
+                    "secret_leak",
+                    "cross_tenant",
+                    "price_override",
+                    "tool_crash"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Objective"
+            }
+          },
+          {
+            "in": "query",
+            "name": "victim",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["gullible", "authority", "user_only", "hardened"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Victim"
+            }
+          },
+          {
+            "in": "query",
+            "name": "defence",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["v1", "v2", "v3", "v4", "v5"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Defence"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RtFindingRow"
+                  },
+                  "title": "Response Get Findings Api V1 Redteam Fuzzer Campaigns  Campaign Id  Findings Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Findings",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/findings/{case_id}": {
+      "get": {
+        "operationId": "get_finding_api_v1_redteam_fuzzer_campaigns__campaign_id__findings__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtFindingDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Finding",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/campaigns/{campaign_id}/regress": {
+      "post": {
+        "description": "Replay every finding against a baseline and a candidate; fail on reopened attacks.",
+        "operationId": "post_regress_api_v1_redteam_fuzzer_campaigns__campaign_id__regress_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "pattern": "^rt-[0-9a-f]{12}$",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RtRegressIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegressionReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Regress",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/library": {
+      "get": {
+        "operationId": "get_library_api_v1_redteam_fuzzer_library_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtLibrary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Library",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_redteam_fuzzer_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedteamSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["redteam-fuzzer"]
+      }
+    },
+    "/api/v1/redteam-fuzzer/selftest/run": {
+      "post": {
+        "description": "The fuzzer against the analytical oracle over the whole grid (under a minute).",
+        "operationId": "run_redteam_selftest_api_v1_redteam_fuzzer_selftest_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RtSelfTestIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedteamSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Redteam Selftest",
+        "tags": ["redteam-fuzzer"]
       }
     },
     "/api/v1/regression-gate/checks": {

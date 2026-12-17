@@ -76,7 +76,7 @@
     "package": "redteam_fuzzer",
     "shows": "Security is an eval problem: automate the attack to automate the defence.",
     "slug": "redteam-fuzzer",
-    "status": "planned",
+    "status": "ready",
     "title": "Adversarial Red-Team Fuzzer"
   },
   {

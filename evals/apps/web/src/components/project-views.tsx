@@ -3,6 +3,7 @@ import type { ComponentType } from "react"
 import { ChaosHarnessView } from "@/components/chaos-harness/chaos-harness-view"
 import { GoldenDatasetView } from "@/components/golden/golden-view"
 import { MemoryEvalView } from "@/components/memory-eval/memory-eval-view"
+import { RedteamFuzzerView } from "@/components/redteam-fuzzer/redteam-fuzzer-view"
 import { RegressionGateView } from "@/components/regression-gate/regression-gate-view"
 import { TrajectoryGraderView } from "@/components/trajectory/trajectory-view"
 
@@ -16,4 +17,5 @@ export const PROJECT_VIEWS: Partial<Record<string, ComponentType>> = {
   "regression-gate": RegressionGateView,
   "chaos-harness": ChaosHarnessView,
   "memory-eval": MemoryEvalView,
+  "redteam-fuzzer": RedteamFuzzerView,
 }

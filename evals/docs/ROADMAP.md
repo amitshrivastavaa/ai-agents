@@ -16,7 +16,7 @@ a UI view, and flips the project's `status` in `evalkit.registry`.
 | 7 | 05 Multi-Turn State & Memory Eval | 02 | ✅ done — 240 twenty-turn conversations (7 rule kinds × base/nudge/update × full/filler/no-distractor ablation) driven through the agent's own `run_once`; per-turn checker over tool calls, cart state and reply text; Kaplan–Meier drift onset; self-test 6,720/6,720 predicted outcomes across 7 labelled brains. |
 | 8 | 11 Domain-Specific Execution Sandbox | 01 | Docker-isolated SQL/Python execution. |
 | 9 | 09 FinOps Pareto Curve Generator | 01, 03 | Sweeps 5 model/prompt configs. |
-| 10 | 07 Adversarial Red-Team Fuzzer | 02, 04 | Canary/tripwire-based success detection. |
+| 10 | 07 Adversarial Red-Team Fuzzer | 02, 04 | ✅ done — tree-of-thought attacker over 7 objectives (direct + indirect via supplier/catalogue data, 4 languages, 5 framings, 7 mutators) against 4 scripted victims × 5 defence versions; success by tripwires and canary tokens only; 272 findings exported as replayable EvalCases and gated in CI; self-test 7/7 (170/170 predicted breaks found, 0/406 false breaks). |
 | 11 | 10 Shadow Traffic Online Eval | 02, 03 | Sequential testing, alerting. |
 | 12 | 12 Public Framework Teardown | all | Pre-registered methodology + publication. |
 

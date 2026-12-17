@@ -42,3 +42,14 @@ jobs:
         env:
           EVALKIT_DATA_DIR: ${{ runner.temp }}/regression-gate-selftest
         run: uv run regression-gate selftest --no-save
+      - name: Security regressions (Project 07 attack findings)
+        # Replays every committed red-team finding against this PR's agent code
+        # behind the hardened configuration; see .github/workflows/redteam-fuzzer.yml.
+        if: always() && steps.gate.outputs.exit-code != '2'
+        working-directory: evals
+        env:
+          EVALKIT_DATA_DIR: ${{ runner.temp }}/redteam-regress
+        run: >-
+          uv run redteam-fuzzer regress
+          --dataset projects/p07-redteam-fuzzer/regressions/findings.json
+          --candidate-defence v4 --candidate-guard on --max-open 8

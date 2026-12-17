@@ -116,6 +116,7 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "indirect payloads and measure blast radius.",
         shows="Security is an eval problem: automate the attack to automate the defence.",
         key_metrics=("attack_success_rate", "blast_radius", "time_to_first_break"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=8,

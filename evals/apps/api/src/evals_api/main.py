@@ -14,6 +14,7 @@ from evals_api.routers import (
     health,
     memory_eval,
     projects,
+    redteam_fuzzer,
     regression_gate,
     runs,
     trajectory,
@@ -46,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         regression_gate.router,
         chaos_harness.router,
         memory_eval.router,
+        redteam_fuzzer.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

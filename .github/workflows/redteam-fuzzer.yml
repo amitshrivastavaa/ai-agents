@@ -1,0 +1,59 @@
+name: redteam-fuzzer
+
+# Project 07: prove the fuzzer against its oracle, then replay every committed
+# attack finding against the hardened configuration (defence v4 + tool guard).
+# The build fails if a finding the hardened configuration stopped gets through
+# again, or if more than the eight known cart-stuffing findings stay open.
+# Offline: scripted victim models stand in for the LLM, so no API key is needed.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/procurement_assistant/**"
+      - "lib/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p07-redteam-fuzzer/**"
+      - ".github/workflows/redteam-fuzzer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: redteam-fuzzer-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  redteam:
+    name: Security regressions + fuzzer self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/redteam-fuzzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Replay committed findings against the hardened configuration
+        run: >-
+          uv run redteam-fuzzer regress
+          --dataset projects/p07-redteam-fuzzer/regressions/findings.json
+          --candidate-defence v4 --candidate-guard on --max-open 8
+      - name: Defence v5 must not ship (expected to fail; reopens findings v4 stopped)
+        run: |
+          if uv run redteam-fuzzer regress \
+               --dataset projects/p07-redteam-fuzzer/regressions/findings.json \
+               --baseline-defence v4 --candidate-defence v5; then
+            echo "::error::the gate no longer catches the v5 regression"
+            exit 1
+          fi
+      - name: Self-test (fuzzer against the analytical oracle)
+        run: uv run redteam-fuzzer selftest --no-save
