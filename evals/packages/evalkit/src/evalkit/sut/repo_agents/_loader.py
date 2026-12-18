@@ -47,11 +47,18 @@ def agents_root() -> Path:
     )
 
 
+_VERIFIED: dict[str, tuple[Path, ModuleType]] = {}
+"""Modules already checked to resolve inside a checkout (hot path: adapters import per run)."""
+
+
 def import_agent_module(dotted: str) -> ModuleType:
     """Import ``agents.*`` / ``lib.*`` from the agents checkout."""
     if not dotted.startswith(("agents.", "lib.")) and dotted not in {"agents", "lib"}:
         raise ValueError(f"not a repository agent module: {dotted!r}")
     root = agents_root()
+    cached = _VERIFIED.get(dotted)
+    if cached is not None and cached[0] == root and sys.modules.get(dotted) is cached[1]:
+        return cached[1]
     if str(root) not in sys.path:
         sys.path.append(str(root))
     module = importlib.import_module(dotted)
@@ -61,6 +68,7 @@ def import_agent_module(dotted: str) -> ModuleType:
             f"{dotted} resolved to {origin}, outside the agents checkout {root}; "
             "another installed package shadows it"
         )
+    _VERIFIED[dotted] = (root, module)
     return module
 
 

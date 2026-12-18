@@ -8,6 +8,7 @@ import { GoldenDatasetView } from "@/components/golden/golden-view"
 import { MemoryEvalView } from "@/components/memory-eval/memory-eval-view"
 import { RedteamFuzzerView } from "@/components/redteam-fuzzer/redteam-fuzzer-view"
 import { RegressionGateView } from "@/components/regression-gate/regression-gate-view"
+import { ShadowEvalView } from "@/components/shadow-eval/shadow-eval-view"
 import { TrajectoryGraderView } from "@/components/trajectory/trajectory-view"
 
 /**
@@ -24,4 +25,5 @@ export const PROJECT_VIEWS: Partial<Record<string, ComponentType>> = {
   "exec-sandbox": ExecSandboxView,
   "disagreement-miner": DisagreementMinerView,
   "finops-pareto": FinopsParetoView,
+  "shadow-eval": ShadowEvalView,
 }

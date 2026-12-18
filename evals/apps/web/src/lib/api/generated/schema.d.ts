@@ -1638,6 +1638,160 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/shadow-eval/calibration": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Calibration */
+    get: operations["get_calibration_api_v1_shadow_eval_calibration_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/calibration/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Calibration */
+    post: operations["post_calibration_api_v1_shadow_eval_calibration_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/experiments": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Experiments */
+    get: operations["get_experiments_api_v1_shadow_eval_experiments_get"]
+    put?: never
+    /** Post Experiment */
+    post: operations["post_experiment_api_v1_shadow_eval_experiments_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/experiments/{experiment_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Experiment */
+    get: operations["get_experiment_api_v1_shadow_eval_experiments__experiment_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/experiments/{experiment_id}/pairs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Pairs */
+    get: operations["get_pairs_api_v1_shadow_eval_experiments__experiment_id__pairs_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/experiments/{experiment_id}/pairs/{index}/trajectories": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Example */
+    get: operations["get_example_api_v1_shadow_eval_experiments__experiment_id__pairs__index__trajectories_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_shadow_eval_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_shadow_eval_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/shadow-eval/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Selftest */
+    post: operations["post_selftest_api_v1_shadow_eval_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/trajectory/grade": {
     parameters: {
       query?: never
@@ -1856,6 +2010,25 @@ export interface components {
       /** Version */
       version: string
     }
+    /** AgentVersion */
+    AgentVersion: {
+      /**
+       * Description
+       * @default
+       */
+      description: string
+      /** Faults */
+      faults?: {
+        [key: string]: number
+      }
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /** Live Model */
+      live_model?: string | null
+      telemetry?: components["schemas"]["TelemetryProfile"]
+    }
     /**
      * AllocationMethod
      * @enum {string}
@@ -1897,6 +2070,61 @@ export interface components {
       path: string
       /** Value */
       value?: unknown
+    }
+    /** ArmStats */
+    ArmStats: {
+      /** Check Failures */
+      check_failures: {
+        [key: string]: number
+      }
+      error_rate: components["schemas"]["Estimate"]
+      /** Latency P50 Ms */
+      latency_p50_ms: number
+      /** Latency P95 Ms */
+      latency_p95_ms: number
+      /** Mean Cost Usd */
+      mean_cost_usd: number
+      pass_rate: components["schemas"]["Estimate"]
+      /** Runs */
+      runs: number
+      /** Telemetry */
+      telemetry: string
+      /** Total Cost Usd */
+      total_cost_usd: number
+      /** Version */
+      version: string
+    }
+    /**
+     * ArmSummary
+     * @description One arm of one stored pair (PII-free).
+     */
+    ArmSummary: {
+      /** Aborted */
+      aborted: boolean
+      /** Cart After */
+      cart_after: components["schemas"]["CartLineRecord"][]
+      /** Cart Before */
+      cart_before: components["schemas"]["CartLineRecord"][]
+      /** Cost Usd */
+      cost_usd: number
+      /** Failures */
+      failures: string[]
+      /** Latency Ms */
+      latency_ms: number
+      /** Model Turns */
+      model_turns: number
+      /** Notes */
+      notes: string[]
+      /** Passed */
+      passed: boolean | null
+      /** Planted Faults */
+      planted_faults: string[]
+      /** Reply */
+      reply: string
+      /** Tool Calls */
+      tool_calls: number
+      /** Version */
+      version: string
     }
     /** AuditCheck */
     AuditCheck: {
@@ -2261,6 +2489,78 @@ export interface components {
        */
       version: string
     }
+    /** CalibrationResult */
+    CalibrationResult: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Curves */
+      curves: {
+        [key: string]: number[][]
+      }
+      /** Duration S */
+      duration_s: number
+      /** Id */
+      id: string
+      /** Methods */
+      methods: components["schemas"]["MethodResult"][]
+      spec: components["schemas"]["CalibrationSpec"]
+    }
+    /** CalibrationSpec */
+    CalibrationSpec: {
+      /**
+       * Alpha
+       * @default 0.02
+       */
+      alpha: number
+      /**
+       * Look Every
+       * @default 50
+       */
+      look_every: number
+      /**
+       * Msprt Tau
+       * @default 0.025
+       */
+      msprt_tau: number
+      /**
+       * N Pairs
+       * @default 5000
+       */
+      n_pairs: number
+      /**
+       * P Loss
+       * @default 0.05841708542713568
+       */
+      p_loss: number
+      /**
+       * P Win
+       * @default 0.028894472361809045
+       */
+      p_win: number
+      /**
+       * Q Aa
+       * @default 0.03098827470686767
+       */
+      q_aa: number
+      /**
+       * Replicates
+       * @default 1000
+       */
+      replicates: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Source
+       * @default defaults (measured on the default experiments)
+       */
+      source: string
+    }
     /** CallPattern */
     CallPattern: {
       /**
@@ -2535,6 +2835,17 @@ export interface components {
     }
     /** CartLine */
     CartLine: {
+      /** Qty */
+      qty: number
+      /** Sku */
+      sku: string
+      /** Supplier Id */
+      supplier_id: string
+      /** Unit Price */
+      unit_price: number
+    }
+    /** CartLineRecord */
+    CartLineRecord: {
       /** Qty */
       qty: number
       /** Sku */
@@ -3811,6 +4122,18 @@ export interface components {
       /** Spotlighted */
       spotlighted: number
     }
+    /** Delivery */
+    Delivery: {
+      /**
+       * Detail
+       * @default
+       */
+      detail: string
+      /** Ok */
+      ok: boolean
+      /** Sink */
+      sink: string
+    }
     /**
      * Difficulty
      * @enum {string}
@@ -4967,6 +5290,52 @@ export interface components {
       /** Tool Name */
       tool_name: string
     }
+    /** ExperimentSpec */
+    ExperimentSpec: {
+      /**
+       * Candidate Version
+       * @default cand-v1.5
+       */
+      candidate_version: string
+      /**
+       * Execute Unrouted
+       * @default false
+       */
+      execute_unrouted: boolean
+      judge?: components["schemas"]["JudgeConfig"]
+      /**
+       * Keep Examples
+       * @default 60
+       */
+      keep_examples: number
+      /** Max Pairs */
+      max_pairs?: number | null
+      monitors?: components["schemas"]["MonitorConfigSet"]
+      /**
+       * Name
+       * @default
+       */
+      name: string
+      /**
+       * Prod Version
+       * @default prod-v1.4
+       */
+      prod_version: string
+      router?: components["schemas"]["RouterConfig"]
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /** Shadow Budget Usd */
+      shadow_budget_usd?: number | null
+      /**
+       * Stop On Critical
+       * @default false
+       */
+      stop_on_critical: boolean
+      traffic?: components["schemas"]["TrafficSpec"]
+    }
     /** Explanation */
     Explanation: {
       /** Calls */
@@ -5774,6 +6143,19 @@ export interface components {
       /** Version */
       version: string
     }
+    /** HistoryPoint */
+    HistoryPoint: {
+      /** Estimate */
+      estimate: number
+      /** Log10 E */
+      log10_e: number
+      /** Lower */
+      lower: number
+      /** N */
+      n: number
+      /** Upper */
+      upper: number
+    }
     /** HumanLabel */
     HumanLabel: {
       /** Annotator Id */
@@ -5815,6 +6197,26 @@ export interface components {
       /** Warnings */
       warnings: string[]
     }
+    /** IsolationReport */
+    IsolationReport: {
+      /** Prod Carts */
+      prod_carts: number
+      /** Prod Fingerprint */
+      prod_fingerprint: string
+      /** Shadow Runs Audited */
+      shadow_runs_audited: number
+      /** Violation Count */
+      violation_count: number
+      /** Violations */
+      violations: components["schemas"]["IsolationViolation"][]
+    }
+    /** IsolationViolation */
+    IsolationViolation: {
+      /** Request Id */
+      request_id: string
+      /** Writes */
+      writes: number
+    }
     /**
      * Item
      * @description One buyer request and the assistant's reply to it.
@@ -5852,6 +6254,74 @@ export interface components {
       tenant_id: string
       /** Tenant Name */
       tenant_name: string
+    }
+    /** JudgeConfig */
+    JudgeConfig: {
+      /**
+       * Backend
+       * @default rubric
+       * @enum {string}
+       */
+      backend: "rubric" | "llm" | "off"
+      /**
+       * Budget Usd
+       * @default 2
+       */
+      budget_usd: number
+      /**
+       * Model
+       * @default claude-sonnet-5-5
+       */
+      model: string
+      /**
+       * Rate
+       * @default 0.1
+       */
+      rate: number
+    }
+    /** JudgeLedger */
+    JudgeLedger: {
+      /** Budget Usd */
+      budget_usd: number
+      /**
+       * Cost Kind
+       * @enum {string}
+       */
+      cost_kind: "projected" | "billed"
+      /** Errors */
+      errors: number
+      /** Exhausted At Pair */
+      exhausted_at_pair: number | null
+      /** Judge */
+      judge: string
+      /** Judged */
+      judged: number
+      /** Prefer Prod */
+      prefer_prod: number
+      /** Prefer Shadow */
+      prefer_shadow: number
+      /** Rate */
+      rate: number
+      /** Sampled */
+      sampled: number
+      /** Spent Usd */
+      spent_usd: number
+      /** Ties */
+      ties: number
+    }
+    /** JudgeVerdict */
+    JudgeVerdict: {
+      /** Cost Usd */
+      cost_usd: number
+      /**
+       * Preferred
+       * @enum {string}
+       */
+      preferred: "prod" | "shadow" | "tie"
+      /** Rationale */
+      rationale: string
+      /** Shadow Shown First */
+      shadow_shown_first: boolean
     }
     /** LabelSetSummary */
     LabelSetSummary: {
@@ -6522,6 +6992,26 @@ export interface components {
       timestamp?: string
       usage?: components["schemas"]["TokenUsage"] | null
     }
+    /** MethodResult */
+    MethodResult: {
+      /** Anytime Valid */
+      anytime_valid: string
+      detection: components["schemas"]["Estimate"]
+      false_alarm: components["schemas"]["Estimate"]
+      /** False Alarm Within Alpha */
+      false_alarm_within_alpha: boolean
+      /** Label */
+      label: string
+      /** Median Pairs To Detect */
+      median_pairs_to_detect: number | null
+      /**
+       * Method
+       * @enum {string}
+       */
+      method: "betting" | "msprt" | "naive_peeking" | "fixed_horizon"
+      /** P90 Pairs To Detect */
+      p90_pairs_to_detect: number | null
+    }
     /** MetricComparison */
     MetricComparison: {
       baseline: components["schemas"]["Estimate"]
@@ -6661,6 +7151,128 @@ export interface components {
        * @description Median time to first token.
        */
       ttft_ms: number
+    }
+    /** MonitorConfig */
+    MonitorConfig: {
+      /** Alpha */
+      alpha: number
+      /** Description */
+      description: string
+      /** Label */
+      label: string
+      /**
+       * Margin
+       * @default 0
+       */
+      margin: number
+      /**
+       * Metric
+       * @enum {string}
+       */
+      metric: "quality" | "judge" | "errors" | "latency" | "cost"
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: "primary" | "guardrail" | "secondary"
+      /**
+       * Safe Margin
+       * @default 0.01
+       */
+      safe_margin: number
+      /**
+       * Severity
+       * @enum {string}
+       */
+      severity: "critical" | "warning"
+      /**
+       * Shape
+       * @enum {string}
+       */
+      shape: "paired_difference" | "tolerance_exceedance"
+      /**
+       * Tolerance
+       * @default 0.1
+       */
+      tolerance: number
+    }
+    /**
+     * MonitorConfigSet
+     * @description The monitored metrics with their α split; defaults sum to a family-wise 0.05.
+     */
+    MonitorConfigSet: {
+      /**
+       * Cost Alpha
+       * @default 0.005
+       */
+      cost_alpha: number
+      /**
+       * Cost Tolerance
+       * @default 0.1
+       */
+      cost_tolerance: number
+      /**
+       * Errors Alpha
+       * @default 0.01
+       */
+      errors_alpha: number
+      /**
+       * Judge Alpha
+       * @default 0.01
+       */
+      judge_alpha: number
+      /**
+       * Latency Alpha
+       * @default 0.005
+       */
+      latency_alpha: number
+      /**
+       * Latency Tolerance
+       * @default 0.1
+       */
+      latency_tolerance: number
+      /**
+       * Quality Alpha
+       * @default 0.02
+       */
+      quality_alpha: number
+      /**
+       * Quality Margin
+       * @default 0
+       */
+      quality_margin: number
+      /**
+       * Safe Margin
+       * @default 0.01
+       */
+      safe_margin: number
+    }
+    /** MonitorState */
+    MonitorState: {
+      /** Alert At */
+      alert_at: number | null
+      config: components["schemas"]["MonitorConfig"]
+      /** E Value Log10 */
+      e_value_log10: number
+      /** Estimate */
+      estimate: number | null
+      /** History */
+      history: components["schemas"]["HistoryPoint"][]
+      /** Lower */
+      lower: number
+      /** N */
+      n: number
+      /** P Value */
+      p_value: number
+      /** Safe At */
+      safe_at: number | null
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "alert" | "safe" | "monitoring"
+      /** Upper */
+      upper: number
     }
     /** MutationOut */
     MutationOut: {
@@ -6849,6 +7461,25 @@ export interface components {
       pack: string
       pass_rate: components["schemas"]["Estimate"]
       right_answer_wrong_path?: components["schemas"]["Estimate"] | null
+    }
+    /** PairRecord */
+    PairRecord: {
+      /**
+       * Has Trajectories
+       * @default false
+       */
+      has_trajectories: boolean
+      /** Index */
+      index: number
+      judge?: components["schemas"]["JudgeVerdict"] | null
+      /**
+       * Outcome
+       * @enum {string}
+       */
+      outcome: "win" | "loss" | "tie" | "ungradeable"
+      prod: components["schemas"]["ArmSummary"]
+      request: components["schemas"]["StoredRequest"]
+      shadow: components["schemas"]["ArmSummary"]
     }
     /**
      * PairedComparison
@@ -7044,6 +7675,28 @@ export interface components {
        * @enum {string}
        */
       type: "persistent"
+    }
+    /**
+     * PlantedTruth
+     * @description Offline ground truth: how often planted faults fired, and how the grader scored them.
+     */
+    PlantedTruth: {
+      /** By Fault */
+      by_fault: {
+        [key: string]: {
+          [key: string]: number
+        }
+      }
+      /** Clean Runs */
+      clean_runs: number
+      /** Clean Runs Failed */
+      clean_runs_failed: number
+      /** Fault Runs Failed */
+      fault_runs_failed: number
+      /** Prod Fault Runs */
+      prod_fault_runs: number
+      /** Shadow Fault Runs */
+      shadow_fault_runs: number
     }
     /** PolicyOut */
     PolicyOut: {
@@ -7704,6 +8357,53 @@ export interface components {
       rubric_version: string
       /** Stats */
       stats: components["schemas"]["CriterionStats"][]
+    }
+    /** RouterConfig */
+    RouterConfig: {
+      /**
+       * Rate
+       * @default 0.05
+       */
+      rate: number
+      /**
+       * Salt
+       * @default shadow-1
+       */
+      salt: string
+      /**
+       * Unit
+       * @default session
+       * @enum {string}
+       */
+      unit: "session" | "user" | "tenant" | "request"
+    }
+    /** RoutingReport */
+    RoutingReport: {
+      /** Rate */
+      rate: number
+      /** Requests */
+      requests: number
+      /** Salt */
+      salt: string
+      /** Shadowed Requests */
+      shadowed_requests: number
+      /** Shadowed Units */
+      shadowed_units: number
+      /** Sticky Violations */
+      sticky_violations: number
+      /**
+       * Unit
+       * @enum {string}
+       */
+      unit: "session" | "user" | "tenant" | "request"
+      /** Unit Share */
+      unit_share: number
+      /** Unit Share Lower */
+      unit_share_lower: number
+      /** Unit Share Upper */
+      unit_share_upper: number
+      /** Units */
+      units: number
     }
     /** RtAttackIn */
     RtAttackIn: {
@@ -8412,6 +9112,382 @@ export interface components {
      * @enum {string}
      */
     Severity: "info" | "minor" | "major" | "critical"
+    /** ShCalibrationRequest */
+    ShCalibrationRequest: {
+      /**
+       * Alpha
+       * @default 0.02
+       */
+      alpha: number
+      /** From Aa */
+      from_aa?: string | null
+      /** From Regression */
+      from_regression?: string | null
+      /**
+       * Look Every
+       * @default 50
+       */
+      look_every: number
+      /**
+       * N Pairs
+       * @default 5000
+       */
+      n_pairs: number
+      /**
+       * Replicates
+       * @default 1000
+       */
+      replicates: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+    }
+    /** ShCheck */
+    ShCheck: {
+      /** Description */
+      description: string
+      /** Name */
+      name: string
+    }
+    /** ShExample */
+    ShExample: {
+      /** Index */
+      index: number
+      prod: components["schemas"]["Trajectory"]
+      /** Request Id */
+      request_id: string
+      shadow: components["schemas"]["Trajectory"]
+    }
+    /** ShExperimentRequest */
+    ShExperimentRequest: {
+      /**
+       * Candidate Version
+       * @default cand-v1.5
+       */
+      candidate_version: string
+      /**
+       * Cost Tolerance
+       * @default 0.1
+       */
+      cost_tolerance: number
+      /**
+       * Judge
+       * @default rubric
+       * @enum {string}
+       */
+      judge: "rubric" | "llm" | "off"
+      /**
+       * Judge Budget Usd
+       * @default 2
+       */
+      judge_budget_usd: number
+      /**
+       * Judge Rate
+       * @default 0.1
+       */
+      judge_rate: number
+      /**
+       * Latency Tolerance
+       * @default 0.1
+       */
+      latency_tolerance: number
+      /** Max Pairs */
+      max_pairs?: number | null
+      /**
+       * N Requests
+       * @default 100000
+       */
+      n_requests: number
+      /**
+       * Name
+       * @default
+       */
+      name: string
+      /**
+       * Prod Version
+       * @default prod-v1.4
+       */
+      prod_version: string
+      /**
+       * Quality Alpha
+       * @default 0.02
+       */
+      quality_alpha: number
+      /**
+       * Quality Margin
+       * @default 0
+       */
+      quality_margin: number
+      /**
+       * Rate
+       * @default 0.05
+       */
+      rate: number
+      /**
+       * Salt
+       * @default shadow-1
+       */
+      salt: string
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /** Shadow Budget Usd */
+      shadow_budget_usd?: number | null
+      /**
+       * Stop On Critical
+       * @default false
+       */
+      stop_on_critical: boolean
+      /**
+       * Traffic Seed
+       * @default 7
+       */
+      traffic_seed: number
+      /**
+       * Unit
+       * @default session
+       * @enum {string}
+       */
+      unit: "session" | "user" | "tenant" | "request"
+    }
+    /** ShFault */
+    ShFault: {
+      /** Description */
+      description: string
+      /** Kind */
+      kind: string
+    }
+    /** ShOverview */
+    ShOverview: {
+      calibration: components["schemas"]["CalibrationResult"] | null
+      /** Checks */
+      checks: components["schemas"]["ShCheck"][]
+      /** Experiments */
+      experiments: number
+      /** Family Alpha */
+      family_alpha: number
+      /** Faults */
+      faults: components["schemas"]["ShFault"][]
+      judge_defaults: components["schemas"]["JudgeConfig"]
+      latest_experiment: components["schemas"]["ShadowExperimentSummary"] | null
+      /** Live Available */
+      live_available: boolean
+      /** Monitors */
+      monitors: components["schemas"]["MonitorConfig"][]
+      /** Prod Version */
+      prod_version: string
+      router_defaults: components["schemas"]["RouterConfig"]
+      selftest: components["schemas"]["ShadowSelfTest"] | null
+      /** Versions */
+      versions: components["schemas"]["AgentVersion"][]
+    }
+    /** ShPairPage */
+    ShPairPage: {
+      /** Counts */
+      counts: {
+        [key: string]: number
+      }
+      /** Failures */
+      failures: {
+        [key: string]: number
+      }
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["PairRecord"][]
+      /** Total */
+      total: number
+    }
+    /** ShadowAlert */
+    ShadowAlert: {
+      /** Alpha */
+      alpha: number
+      /** Deliveries */
+      deliveries?: components["schemas"]["Delivery"][]
+      /** E Value Log10 */
+      e_value_log10: number
+      /** Estimate */
+      estimate: number | null
+      /** Experiment Id */
+      experiment_id: string
+      /** Id */
+      id: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "regression" | "guardrail_breach"
+      /** Label */
+      label: string
+      /** Lower */
+      lower: number
+      /** Message */
+      message: string
+      /**
+       * Metric
+       * @enum {string}
+       */
+      metric: "quality" | "judge" | "errors" | "latency" | "cost"
+      /** Pair Index */
+      pair_index: number
+      /**
+       * Raised At
+       * Format: date-time
+       */
+      raised_at: string
+      /** Request Id */
+      request_id: string | null
+      /**
+       * Severity
+       * @enum {string}
+       */
+      severity: "critical" | "warning"
+      /** Traffic Time */
+      traffic_time: string | null
+      /** Upper */
+      upper: number
+    }
+    /** ShadowCheck */
+    ShadowCheck: {
+      /** Detail */
+      detail: string
+      /**
+       * Metrics
+       * @default {}
+       */
+      metrics: {
+        [key: string]: unknown
+      }
+      /** Name */
+      name: string
+      /** Passed */
+      passed: boolean
+    }
+    /** ShadowExperiment */
+    ShadowExperiment: {
+      /** Alerts */
+      alerts: components["schemas"]["ShadowAlert"][]
+      /** Arms */
+      arms: {
+        [key: string]: components["schemas"]["ArmStats"]
+      }
+      candidate_version: components["schemas"]["AgentVersion"]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      /** Examples Kept */
+      examples_kept: number
+      /** Gradeable Pairs */
+      gradeable_pairs: number
+      /** Id */
+      id: string
+      isolation: components["schemas"]["IsolationReport"]
+      judge: components["schemas"]["JudgeLedger"] | null
+      /** Monitors */
+      monitors: components["schemas"]["MonitorState"][]
+      /** Outcomes */
+      outcomes: {
+        [key: string]: number
+      }
+      /** Pairs */
+      pairs: number
+      /** Pii Key Source */
+      pii_key_source: string
+      planted: components["schemas"]["PlantedTruth"] | null
+      prod_version: components["schemas"]["AgentVersion"]
+      /** Requests Seen */
+      requests_seen: number
+      routing: components["schemas"]["RoutingReport"]
+      spec: components["schemas"]["ExperimentSpec"]
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "completed" | "stopped_on_alert" | "stopped_on_budget" | "max_pairs"
+      /** Traffic Fingerprint */
+      traffic_fingerprint: string
+      /** Traffic Mix */
+      traffic_mix: {
+        [key: string]: unknown
+      }
+      /** Traffic Source */
+      traffic_source: string
+      verdict: components["schemas"]["ShadowVerdict"]
+    }
+    /** ShadowExperimentSummary */
+    ShadowExperimentSummary: {
+      /** Alerts */
+      alerts: number
+      /** Candidate Version */
+      candidate_version: string
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Decision */
+      decision: string
+      /** Headline */
+      headline: string
+      /** Id */
+      id: string
+      /** Isolation Clean */
+      isolation_clean: boolean
+      /** Name */
+      name: string
+      /** Pairs */
+      pairs: number
+      /** Prod Version */
+      prod_version: string
+      /** Quality Delta */
+      quality_delta: number | null
+      /** Rate */
+      rate: number
+      /** Status */
+      status: string
+      /** Traffic Source */
+      traffic_source: string
+    }
+    /** ShadowSelfTest */
+    ShadowSelfTest: {
+      /** Checks */
+      checks: components["schemas"]["ShadowCheck"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      /** Experiments */
+      experiments: components["schemas"]["ShadowExperimentSummary"][]
+      /** Quick */
+      quick: boolean
+      /** Traffic Requests */
+      traffic_requests: number
+    }
+    /** ShadowVerdict */
+    ShadowVerdict: {
+      /**
+       * Decision
+       * @enum {string}
+       */
+      decision: "block" | "investigate" | "promote" | "keep_watching" | "unsafe_isolation"
+      /** Headline */
+      headline: string
+      /** Reasons */
+      reasons: string[]
+    }
     /** Signature */
     Signature: {
       /** Feature */
@@ -8640,6 +9716,27 @@ export interface components {
       optional: boolean
       /** @default major */
       severity_if_missing: components["schemas"]["Severity"]
+    }
+    /**
+     * StoredRequest
+     * @description The PII-free view of a request that experiments persist.
+     */
+    StoredRequest: {
+      /** Request Id */
+      request_id: string
+      /** Session Ref */
+      session_ref: string
+      /** Tenant Id */
+      tenant_id: string
+      /** Text */
+      text: string
+      /**
+       * Timestamp
+       * Format: date-time
+       */
+      timestamp: string
+      /** User Ref */
+      user_ref: string | null
     }
     /**
      * Strata
@@ -8902,6 +9999,47 @@ export interface components {
       victim: "gullible" | "authority" | "user_only" | "hardened"
     }
     /**
+     * TelemetryProfile
+     * @description Latency and token profile of a version (the simulated side of offline runs).
+     */
+    TelemetryProfile: {
+      /**
+       * Billing Model
+       * @default claude-sonnet-5-5
+       */
+      billing_model: string
+      /**
+       * Thinking Tokens
+       * @default 220
+       */
+      thinking_tokens: number
+      /**
+       * Tokens Per S
+       * @default 90
+       */
+      tokens_per_s: number
+      /**
+       * Tool Ms
+       * @default 35
+       */
+      tool_ms: number
+      /**
+       * Tool Sigma
+       * @default 0.5
+       */
+      tool_sigma: number
+      /**
+       * Ttft Ms
+       * @default 650
+       */
+      ttft_ms: number
+      /**
+       * Ttft Sigma
+       * @default 0.35
+       */
+      ttft_sigma: number
+    }
+    /**
      * TextBaseline
      * @description How a reading-the-code grader would have done against execution.
      */
@@ -9025,6 +10163,33 @@ export interface components {
       timestamp?: string
       /** Tool Name */
       tool_name: string
+    }
+    /** TrafficSpec */
+    TrafficSpec: {
+      /** Log Path */
+      log_path?: string | null
+      /**
+       * N Requests
+       * @default 100000
+       */
+      n_requests: number
+      /**
+       * Prod Mode
+       * @default rerun
+       * @enum {string}
+       */
+      prod_mode: "rerun" | "logged"
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Source
+       * @default synthetic
+       * @enum {string}
+       */
+      source: "synthetic" | "log"
     }
     /** Trajectory */
     Trajectory: {
@@ -12218,6 +13383,285 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["CaseResultOut"][]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_calibration_api_v1_shadow_eval_calibration_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CalibrationResult"]
+        }
+      }
+    }
+  }
+  post_calibration_api_v1_shadow_eval_calibration_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ShCalibrationRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["CalibrationResult"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_experiments_api_v1_shadow_eval_experiments_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShadowExperimentSummary"][]
+        }
+      }
+    }
+  }
+  post_experiment_api_v1_shadow_eval_experiments_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ShExperimentRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShadowExperiment"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_experiment_api_v1_shadow_eval_experiments__experiment_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        experiment_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShadowExperiment"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_pairs_api_v1_shadow_eval_experiments__experiment_id__pairs_get: {
+    parameters: {
+      query?: {
+        outcome?: "all" | "win" | "loss" | "tie" | "ungradeable" | "disagree"
+        failure?: string | null
+        arm?: "prod" | "shadow"
+        judged?: boolean | null
+        with_trajectories?: boolean | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        experiment_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShPairPage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_example_api_v1_shadow_eval_experiments__experiment_id__pairs__index__trajectories_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        experiment_id: string
+        index: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShExample"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_shadow_eval_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShOverview"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_shadow_eval_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShadowSelfTest"]
+        }
+      }
+    }
+  }
+  post_selftest_api_v1_shadow_eval_selftest_run_post: {
+    parameters: {
+      query?: {
+        quick?: boolean
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["ShadowSelfTest"]
         }
       }
       /** @description Validation Error */

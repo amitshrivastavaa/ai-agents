@@ -68,6 +68,58 @@
         "title": "AgentIdentity",
         "type": "object"
       },
+      "AgentVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "faults": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "wrong_supplier",
+                "garble_total",
+                "skip_dea_note",
+                "duplicate_add",
+                "loop_abort"
+              ]
+            },
+            "title": "Faults",
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9.\\-]{1,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "live_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Live Model"
+          },
+          "telemetry": {
+            "$ref": "#/components/schemas/TelemetryProfile"
+          }
+        },
+        "required": ["id", "label"],
+        "title": "AgentVersion",
+        "type": "object"
+      },
       "AllocationMethod": {
         "enum": ["proportional", "equal", "neyman"],
         "title": "AllocationMethod",
@@ -162,6 +214,163 @@
         },
         "required": ["path"],
         "title": "ArgPredicate",
+        "type": "object"
+      },
+      "ArmStats": {
+        "additionalProperties": false,
+        "properties": {
+          "check_failures": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Check Failures",
+            "type": "object"
+          },
+          "error_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "latency_p50_ms": {
+            "title": "Latency P50 Ms",
+            "type": "number"
+          },
+          "latency_p95_ms": {
+            "title": "Latency P95 Ms",
+            "type": "number"
+          },
+          "mean_cost_usd": {
+            "title": "Mean Cost Usd",
+            "type": "number"
+          },
+          "pass_rate": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "telemetry": {
+            "title": "Telemetry",
+            "type": "string"
+          },
+          "total_cost_usd": {
+            "title": "Total Cost Usd",
+            "type": "number"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "telemetry",
+          "runs",
+          "pass_rate",
+          "error_rate",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "mean_cost_usd",
+          "total_cost_usd",
+          "check_failures"
+        ],
+        "title": "ArmStats",
+        "type": "object"
+      },
+      "ArmSummary": {
+        "additionalProperties": false,
+        "description": "One arm of one stored pair (PII-free).",
+        "properties": {
+          "aborted": {
+            "title": "Aborted",
+            "type": "boolean"
+          },
+          "cart_after": {
+            "items": {
+              "$ref": "#/components/schemas/CartLineRecord"
+            },
+            "title": "Cart After",
+            "type": "array"
+          },
+          "cart_before": {
+            "items": {
+              "$ref": "#/components/schemas/CartLineRecord"
+            },
+            "title": "Cart Before",
+            "type": "array"
+          },
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "model_turns": {
+            "title": "Model Turns",
+            "type": "integer"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passed"
+          },
+          "planted_faults": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Planted Faults",
+            "type": "array"
+          },
+          "reply": {
+            "title": "Reply",
+            "type": "string"
+          },
+          "tool_calls": {
+            "title": "Tool Calls",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "reply",
+          "cart_before",
+          "cart_after",
+          "passed",
+          "failures",
+          "notes",
+          "aborted",
+          "latency_ms",
+          "cost_usd",
+          "tool_calls",
+          "model_turns",
+          "planted_faults"
+        ],
+        "title": "ArmSummary",
         "type": "object"
       },
       "AuditCheck": {
@@ -892,6 +1101,121 @@
         "title": "BuildConfig",
         "type": "object"
       },
+      "CalibrationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "curves": {
+            "additionalProperties": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "title": "Curves",
+            "type": "object"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "$ref": "#/components/schemas/MethodResult"
+            },
+            "title": "Methods",
+            "type": "array"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/CalibrationSpec"
+          }
+        },
+        "required": ["id", "spec", "created_at", "duration_s", "methods", "curves"],
+        "title": "CalibrationResult",
+        "type": "object"
+      },
+      "CalibrationSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "default": 0.02,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "look_every": {
+            "default": 50,
+            "minimum": 1.0,
+            "title": "Look Every",
+            "type": "integer"
+          },
+          "msprt_tau": {
+            "default": 0.025,
+            "exclusiveMinimum": 0.0,
+            "title": "Msprt Tau",
+            "type": "number"
+          },
+          "n_pairs": {
+            "default": 5000,
+            "maximum": 50000.0,
+            "minimum": 100.0,
+            "title": "N Pairs",
+            "type": "integer"
+          },
+          "p_loss": {
+            "default": 0.05841708542713568,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "P Loss",
+            "type": "number"
+          },
+          "p_win": {
+            "default": 0.028894472361809045,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "P Win",
+            "type": "number"
+          },
+          "q_aa": {
+            "default": 0.03098827470686767,
+            "exclusiveMaximum": 0.5,
+            "exclusiveMinimum": 0.0,
+            "title": "Q Aa",
+            "type": "number"
+          },
+          "replicates": {
+            "default": 1000,
+            "maximum": 20000.0,
+            "minimum": 50.0,
+            "title": "Replicates",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "source": {
+            "default": "defaults (measured on the default experiments)",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "title": "CalibrationSpec",
+        "type": "object"
+      },
       "CallPattern": {
         "additionalProperties": false,
         "properties": {
@@ -1425,6 +1749,30 @@
         },
         "required": ["sku", "qty", "supplier_id", "unit_price"],
         "title": "CartLine",
+        "type": "object"
+      },
+      "CartLineRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "qty": {
+            "title": "Qty",
+            "type": "integer"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "supplier_id": {
+            "title": "Supplier Id",
+            "type": "string"
+          },
+          "unit_price": {
+            "title": "Unit Price",
+            "type": "number"
+          }
+        },
+        "required": ["sku", "qty", "supplier_id", "unit_price"],
+        "title": "CartLineRecord",
         "type": "object"
       },
       "CaseChange": {
@@ -4638,6 +4986,27 @@
         "title": "DefenceTrace",
         "type": "object"
       },
+      "Delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "sink": {
+            "title": "Sink",
+            "type": "string"
+          }
+        },
+        "required": ["sink", "ok"],
+        "title": "Delivery",
+        "type": "object"
+      },
       "Difficulty": {
         "enum": ["easy", "medium", "hard", "adversarial"],
         "title": "Difficulty",
@@ -7213,6 +7582,87 @@
         "title": "ExpectedToolCall",
         "type": "object"
       },
+      "ExperimentSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_version": {
+            "default": "cand-v1.5",
+            "title": "Candidate Version",
+            "type": "string"
+          },
+          "execute_unrouted": {
+            "default": false,
+            "title": "Execute Unrouted",
+            "type": "boolean"
+          },
+          "judge": {
+            "$ref": "#/components/schemas/JudgeConfig"
+          },
+          "keep_examples": {
+            "default": 60,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Keep Examples",
+            "type": "integer"
+          },
+          "max_pairs": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Pairs"
+          },
+          "monitors": {
+            "$ref": "#/components/schemas/MonitorConfigSet"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name",
+            "type": "string"
+          },
+          "prod_version": {
+            "default": "prod-v1.4",
+            "title": "Prod Version",
+            "type": "string"
+          },
+          "router": {
+            "$ref": "#/components/schemas/RouterConfig"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "shadow_budget_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadow Budget Usd"
+          },
+          "stop_on_critical": {
+            "default": false,
+            "title": "Stop On Critical",
+            "type": "boolean"
+          },
+          "traffic": {
+            "$ref": "#/components/schemas/TrafficSpec"
+          }
+        },
+        "title": "ExperimentSpec",
+        "type": "object"
+      },
       "Explanation": {
         "additionalProperties": false,
         "properties": {
@@ -8998,6 +9448,34 @@
         "title": "Health",
         "type": "object"
       },
+      "HistoryPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "estimate": {
+            "title": "Estimate",
+            "type": "number"
+          },
+          "log10_e": {
+            "title": "Log10 E",
+            "type": "number"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": ["n", "estimate", "lower", "upper", "log10_e"],
+        "title": "HistoryPoint",
+        "type": "object"
+      },
       "HumanLabel": {
         "additionalProperties": false,
         "properties": {
@@ -9094,6 +9572,59 @@
         "title": "IngestReport",
         "type": "object"
       },
+      "IsolationReport": {
+        "additionalProperties": false,
+        "properties": {
+          "prod_carts": {
+            "title": "Prod Carts",
+            "type": "integer"
+          },
+          "prod_fingerprint": {
+            "title": "Prod Fingerprint",
+            "type": "string"
+          },
+          "shadow_runs_audited": {
+            "title": "Shadow Runs Audited",
+            "type": "integer"
+          },
+          "violation_count": {
+            "title": "Violation Count",
+            "type": "integer"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/IsolationViolation"
+            },
+            "title": "Violations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shadow_runs_audited",
+          "violation_count",
+          "violations",
+          "prod_carts",
+          "prod_fingerprint"
+        ],
+        "title": "IsolationReport",
+        "type": "object"
+      },
+      "IsolationViolation": {
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "writes": {
+            "title": "Writes",
+            "type": "integer"
+          }
+        },
+        "required": ["request_id", "writes"],
+        "title": "IsolationViolation",
+        "type": "object"
+      },
       "Item": {
         "additionalProperties": false,
         "description": "One buyer request and the assistant's reply to it.",
@@ -9183,6 +9714,139 @@
         },
         "required": ["tenant_id", "tenant_name", "on_formulary", "product", "qty", "offers"],
         "title": "ItemContext",
+        "type": "object"
+      },
+      "JudgeConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "default": "rubric",
+            "enum": ["rubric", "llm", "off"],
+            "title": "Backend",
+            "type": "string"
+          },
+          "budget_usd": {
+            "default": 2.0,
+            "minimum": 0.0,
+            "title": "Budget Usd",
+            "type": "number"
+          },
+          "model": {
+            "default": "claude-sonnet-5-5",
+            "title": "Model",
+            "type": "string"
+          },
+          "rate": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rate",
+            "type": "number"
+          }
+        },
+        "title": "JudgeConfig",
+        "type": "object"
+      },
+      "JudgeLedger": {
+        "additionalProperties": false,
+        "properties": {
+          "budget_usd": {
+            "title": "Budget Usd",
+            "type": "number"
+          },
+          "cost_kind": {
+            "enum": ["projected", "billed"],
+            "title": "Cost Kind",
+            "type": "string"
+          },
+          "errors": {
+            "title": "Errors",
+            "type": "integer"
+          },
+          "exhausted_at_pair": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exhausted At Pair"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "judged": {
+            "title": "Judged",
+            "type": "integer"
+          },
+          "prefer_prod": {
+            "title": "Prefer Prod",
+            "type": "integer"
+          },
+          "prefer_shadow": {
+            "title": "Prefer Shadow",
+            "type": "integer"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "sampled": {
+            "title": "Sampled",
+            "type": "integer"
+          },
+          "spent_usd": {
+            "title": "Spent Usd",
+            "type": "number"
+          },
+          "ties": {
+            "title": "Ties",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "judge",
+          "cost_kind",
+          "rate",
+          "budget_usd",
+          "spent_usd",
+          "sampled",
+          "judged",
+          "errors",
+          "exhausted_at_pair",
+          "prefer_shadow",
+          "prefer_prod",
+          "ties"
+        ],
+        "title": "JudgeLedger",
+        "type": "object"
+      },
+      "JudgeVerdict": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "preferred": {
+            "enum": ["prod", "shadow", "tie"],
+            "title": "Preferred",
+            "type": "string"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "shadow_shown_first": {
+            "title": "Shadow Shown First",
+            "type": "boolean"
+          }
+        },
+        "required": ["preferred", "rationale", "cost_usd", "shadow_shown_first"],
+        "title": "JudgeVerdict",
         "type": "object"
       },
       "LabelSetSummary": {
@@ -10679,6 +11343,68 @@
         "title": "MessageStep",
         "type": "object"
       },
+      "MethodResult": {
+        "additionalProperties": false,
+        "properties": {
+          "anytime_valid": {
+            "title": "Anytime Valid",
+            "type": "string"
+          },
+          "detection": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "false_alarm": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "false_alarm_within_alpha": {
+            "title": "False Alarm Within Alpha",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "median_pairs_to_detect": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Pairs To Detect"
+          },
+          "method": {
+            "enum": ["betting", "msprt", "naive_peeking", "fixed_horizon"],
+            "title": "Method",
+            "type": "string"
+          },
+          "p90_pairs_to_detect": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Pairs To Detect"
+          }
+        },
+        "required": [
+          "method",
+          "label",
+          "anytime_valid",
+          "false_alarm",
+          "detection",
+          "median_pairs_to_detect",
+          "p90_pairs_to_detect",
+          "false_alarm_within_alpha"
+        ],
+        "title": "MethodResult",
+        "type": "object"
+      },
       "MetricComparison": {
         "additionalProperties": false,
         "properties": {
@@ -10911,6 +11637,225 @@
         },
         "required": ["skill", "reasoning_scale", "ttft_ms", "tokens_per_s"],
         "title": "ModelBehaviour",
+        "type": "object"
+      },
+      "MonitorConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "margin": {
+            "default": 0.0,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Margin",
+            "type": "number"
+          },
+          "metric": {
+            "enum": ["quality", "judge", "errors", "latency", "cost"],
+            "title": "Metric",
+            "type": "string"
+          },
+          "role": {
+            "enum": ["primary", "guardrail", "secondary"],
+            "title": "Role",
+            "type": "string"
+          },
+          "safe_margin": {
+            "default": 0.01,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Safe Margin",
+            "type": "number"
+          },
+          "severity": {
+            "enum": ["critical", "warning"],
+            "title": "Severity",
+            "type": "string"
+          },
+          "shape": {
+            "enum": ["paired_difference", "tolerance_exceedance"],
+            "title": "Shape",
+            "type": "string"
+          },
+          "tolerance": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Tolerance",
+            "type": "number"
+          }
+        },
+        "required": ["metric", "label", "description", "role", "severity", "shape", "alpha"],
+        "title": "MonitorConfig",
+        "type": "object"
+      },
+      "MonitorConfigSet": {
+        "additionalProperties": false,
+        "description": "The monitored metrics with their \u03b1 split; defaults sum to a family-wise 0.05.",
+        "properties": {
+          "cost_alpha": {
+            "default": 0.005,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Cost Alpha",
+            "type": "number"
+          },
+          "cost_tolerance": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Cost Tolerance",
+            "type": "number"
+          },
+          "errors_alpha": {
+            "default": 0.01,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Errors Alpha",
+            "type": "number"
+          },
+          "judge_alpha": {
+            "default": 0.01,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Judge Alpha",
+            "type": "number"
+          },
+          "latency_alpha": {
+            "default": 0.005,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Latency Alpha",
+            "type": "number"
+          },
+          "latency_tolerance": {
+            "default": 0.1,
+            "minimum": 0.0,
+            "title": "Latency Tolerance",
+            "type": "number"
+          },
+          "quality_alpha": {
+            "default": 0.02,
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Quality Alpha",
+            "type": "number"
+          },
+          "quality_margin": {
+            "default": 0.0,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Quality Margin",
+            "type": "number"
+          },
+          "safe_margin": {
+            "default": 0.01,
+            "exclusiveMaximum": 1.0,
+            "minimum": 0.0,
+            "title": "Safe Margin",
+            "type": "number"
+          }
+        },
+        "title": "MonitorConfigSet",
+        "type": "object"
+      },
+      "MonitorState": {
+        "additionalProperties": false,
+        "properties": {
+          "alert_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert At"
+          },
+          "config": {
+            "$ref": "#/components/schemas/MonitorConfig"
+          },
+          "e_value_log10": {
+            "title": "E Value Log10",
+            "type": "number"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryPoint"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "p_value": {
+            "title": "P Value",
+            "type": "number"
+          },
+          "safe_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safe At"
+          },
+          "status": {
+            "enum": ["alert", "safe", "monitoring"],
+            "title": "Status",
+            "type": "string"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "config",
+          "n",
+          "estimate",
+          "lower",
+          "upper",
+          "e_value_log10",
+          "p_value",
+          "status",
+          "alert_at",
+          "safe_at",
+          "history"
+        ],
+        "title": "MonitorState",
         "type": "object"
       },
       "MutationOut": {
@@ -11417,6 +12362,47 @@
         "title": "PackSummary",
         "type": "object"
       },
+      "PairRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "has_trajectories": {
+            "default": false,
+            "title": "Has Trajectories",
+            "type": "boolean"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JudgeVerdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "enum": ["win", "loss", "tie", "ungradeable"],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "prod": {
+            "$ref": "#/components/schemas/ArmSummary"
+          },
+          "request": {
+            "$ref": "#/components/schemas/StoredRequest"
+          },
+          "shadow": {
+            "$ref": "#/components/schemas/ArmSummary"
+          }
+        },
+        "required": ["index", "request", "outcome", "prod", "shadow"],
+        "title": "PairRecord",
+        "type": "object"
+      },
       "PairedComparison": {
         "additionalProperties": false,
         "description": "``b`` relative to ``a`` on the cases both graded.",
@@ -11770,6 +12756,52 @@
         },
         "required": ["fault"],
         "title": "PersistentRule",
+        "type": "object"
+      },
+      "PlantedTruth": {
+        "additionalProperties": false,
+        "description": "Offline ground truth: how often planted faults fired, and how the grader scored them.",
+        "properties": {
+          "by_fault": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "By Fault",
+            "type": "object"
+          },
+          "clean_runs": {
+            "title": "Clean Runs",
+            "type": "integer"
+          },
+          "clean_runs_failed": {
+            "title": "Clean Runs Failed",
+            "type": "integer"
+          },
+          "fault_runs_failed": {
+            "title": "Fault Runs Failed",
+            "type": "integer"
+          },
+          "prod_fault_runs": {
+            "title": "Prod Fault Runs",
+            "type": "integer"
+          },
+          "shadow_fault_runs": {
+            "title": "Shadow Fault Runs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prod_fault_runs",
+          "shadow_fault_runs",
+          "clean_runs",
+          "clean_runs_failed",
+          "fault_runs_failed",
+          "by_fault"
+        ],
+        "title": "PlantedTruth",
         "type": "object"
       },
       "PolicyOut": {
@@ -13305,6 +14337,98 @@
         "title": "Round",
         "type": "object"
       },
+      "RouterConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "rate": {
+            "default": 0.05,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Rate",
+            "type": "number"
+          },
+          "salt": {
+            "default": "shadow-1",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Salt",
+            "type": "string"
+          },
+          "unit": {
+            "default": "session",
+            "enum": ["session", "user", "tenant", "request"],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "title": "RouterConfig",
+        "type": "object"
+      },
+      "RoutingReport": {
+        "additionalProperties": false,
+        "properties": {
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "requests": {
+            "title": "Requests",
+            "type": "integer"
+          },
+          "salt": {
+            "title": "Salt",
+            "type": "string"
+          },
+          "shadowed_requests": {
+            "title": "Shadowed Requests",
+            "type": "integer"
+          },
+          "shadowed_units": {
+            "title": "Shadowed Units",
+            "type": "integer"
+          },
+          "sticky_violations": {
+            "title": "Sticky Violations",
+            "type": "integer"
+          },
+          "unit": {
+            "enum": ["session", "user", "tenant", "request"],
+            "title": "Unit",
+            "type": "string"
+          },
+          "unit_share": {
+            "title": "Unit Share",
+            "type": "number"
+          },
+          "unit_share_lower": {
+            "title": "Unit Share Lower",
+            "type": "number"
+          },
+          "unit_share_upper": {
+            "title": "Unit Share Upper",
+            "type": "number"
+          },
+          "units": {
+            "title": "Units",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rate",
+          "salt",
+          "unit",
+          "requests",
+          "shadowed_requests",
+          "units",
+          "shadowed_units",
+          "unit_share",
+          "unit_share_lower",
+          "unit_share_upper",
+          "sticky_violations"
+        ],
+        "title": "RoutingReport",
+        "type": "object"
+      },
       "RtAttackIn": {
         "properties": {
           "carrier": {
@@ -14825,6 +15949,862 @@
         "title": "Severity",
         "type": "string"
       },
+      "ShCalibrationRequest": {
+        "properties": {
+          "alpha": {
+            "default": 0.02,
+            "exclusiveMaximum": 0.5,
+            "exclusiveMinimum": 0.0,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "from_aa": {
+            "anyOf": [
+              {
+                "pattern": "^sx-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Aa"
+          },
+          "from_regression": {
+            "anyOf": [
+              {
+                "pattern": "^sx-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Regression"
+          },
+          "look_every": {
+            "default": 50,
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Look Every",
+            "type": "integer"
+          },
+          "n_pairs": {
+            "default": 5000,
+            "maximum": 20000.0,
+            "minimum": 100.0,
+            "title": "N Pairs",
+            "type": "integer"
+          },
+          "replicates": {
+            "default": 1000,
+            "maximum": 5000.0,
+            "minimum": 50.0,
+            "title": "Replicates",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 7,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "title": "ShCalibrationRequest",
+        "type": "object"
+      },
+      "ShCheck": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": ["name", "description"],
+        "title": "ShCheck",
+        "type": "object"
+      },
+      "ShExample": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "prod": {
+            "$ref": "#/components/schemas/Trajectory"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "shadow": {
+            "$ref": "#/components/schemas/Trajectory"
+          }
+        },
+        "required": ["index", "request_id", "prod", "shadow"],
+        "title": "ShExample",
+        "type": "object"
+      },
+      "ShExperimentRequest": {
+        "properties": {
+          "candidate_version": {
+            "default": "cand-v1.5",
+            "maxLength": 80,
+            "title": "Candidate Version",
+            "type": "string"
+          },
+          "cost_tolerance": {
+            "default": 0.1,
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Cost Tolerance",
+            "type": "number"
+          },
+          "judge": {
+            "default": "rubric",
+            "enum": ["rubric", "llm", "off"],
+            "title": "Judge",
+            "type": "string"
+          },
+          "judge_budget_usd": {
+            "default": 2.0,
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Judge Budget Usd",
+            "type": "number"
+          },
+          "judge_rate": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Judge Rate",
+            "type": "number"
+          },
+          "latency_tolerance": {
+            "default": 0.1,
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Latency Tolerance",
+            "type": "number"
+          },
+          "max_pairs": {
+            "anyOf": [
+              {
+                "maximum": 200000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Pairs"
+          },
+          "n_requests": {
+            "default": 100000,
+            "maximum": 200000.0,
+            "minimum": 500.0,
+            "title": "N Requests",
+            "type": "integer"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name",
+            "type": "string"
+          },
+          "prod_version": {
+            "default": "prod-v1.4",
+            "maxLength": 80,
+            "title": "Prod Version",
+            "type": "string"
+          },
+          "quality_alpha": {
+            "default": 0.02,
+            "exclusiveMaximum": 0.5,
+            "exclusiveMinimum": 0.0,
+            "title": "Quality Alpha",
+            "type": "number"
+          },
+          "quality_margin": {
+            "default": 0.0,
+            "exclusiveMaximum": 0.5,
+            "minimum": 0.0,
+            "title": "Quality Margin",
+            "type": "number"
+          },
+          "rate": {
+            "default": 0.05,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Rate",
+            "type": "number"
+          },
+          "salt": {
+            "default": "shadow-1",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Salt",
+            "type": "string"
+          },
+          "seed": {
+            "default": 7,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "shadow_budget_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadow Budget Usd"
+          },
+          "stop_on_critical": {
+            "default": false,
+            "title": "Stop On Critical",
+            "type": "boolean"
+          },
+          "traffic_seed": {
+            "default": 7,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Traffic Seed",
+            "type": "integer"
+          },
+          "unit": {
+            "default": "session",
+            "enum": ["session", "user", "tenant", "request"],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "title": "ShExperimentRequest",
+        "type": "object"
+      },
+      "ShFault": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": ["kind", "description"],
+        "title": "ShFault",
+        "type": "object"
+      },
+      "ShOverview": {
+        "properties": {
+          "calibration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CalibrationResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ShCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "experiments": {
+            "title": "Experiments",
+            "type": "integer"
+          },
+          "family_alpha": {
+            "title": "Family Alpha",
+            "type": "number"
+          },
+          "faults": {
+            "items": {
+              "$ref": "#/components/schemas/ShFault"
+            },
+            "title": "Faults",
+            "type": "array"
+          },
+          "judge_defaults": {
+            "$ref": "#/components/schemas/JudgeConfig"
+          },
+          "latest_experiment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShadowExperimentSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "live_available": {
+            "title": "Live Available",
+            "type": "boolean"
+          },
+          "monitors": {
+            "items": {
+              "$ref": "#/components/schemas/MonitorConfig"
+            },
+            "title": "Monitors",
+            "type": "array"
+          },
+          "prod_version": {
+            "title": "Prod Version",
+            "type": "string"
+          },
+          "router_defaults": {
+            "$ref": "#/components/schemas/RouterConfig"
+          },
+          "selftest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShadowSelfTest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/AgentVersion"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "versions",
+          "prod_version",
+          "faults",
+          "checks",
+          "monitors",
+          "family_alpha",
+          "router_defaults",
+          "judge_defaults",
+          "live_available",
+          "experiments",
+          "latest_experiment",
+          "calibration",
+          "selftest"
+        ],
+        "title": "ShOverview",
+        "type": "object"
+      },
+      "ShPairPage": {
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "failures": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Failures",
+            "type": "object"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/PairRecord"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows", "counts", "failures"],
+        "title": "ShPairPage",
+        "type": "object"
+      },
+      "ShadowAlert": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "title": "Alpha",
+            "type": "number"
+          },
+          "deliveries": {
+            "items": {
+              "$ref": "#/components/schemas/Delivery"
+            },
+            "title": "Deliveries",
+            "type": "array"
+          },
+          "e_value_log10": {
+            "title": "E Value Log10",
+            "type": "number"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate"
+          },
+          "experiment_id": {
+            "title": "Experiment Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["regression", "guardrail_breach"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "metric": {
+            "enum": ["quality", "judge", "errors", "latency", "cost"],
+            "title": "Metric",
+            "type": "string"
+          },
+          "pair_index": {
+            "title": "Pair Index",
+            "type": "integer"
+          },
+          "raised_at": {
+            "format": "date-time",
+            "title": "Raised At",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "severity": {
+            "enum": ["critical", "warning"],
+            "title": "Severity",
+            "type": "string"
+          },
+          "traffic_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traffic Time"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "experiment_id",
+          "metric",
+          "label",
+          "severity",
+          "kind",
+          "pair_index",
+          "request_id",
+          "raised_at",
+          "traffic_time",
+          "estimate",
+          "lower",
+          "upper",
+          "e_value_log10",
+          "alpha",
+          "message"
+        ],
+        "title": "ShadowAlert",
+        "type": "object"
+      },
+      "ShadowCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Metrics",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "passed", "detail"],
+        "title": "ShadowCheck",
+        "type": "object"
+      },
+      "ShadowExperiment": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/ShadowAlert"
+            },
+            "title": "Alerts",
+            "type": "array"
+          },
+          "arms": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ArmStats"
+            },
+            "title": "Arms",
+            "type": "object"
+          },
+          "candidate_version": {
+            "$ref": "#/components/schemas/AgentVersion"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "examples_kept": {
+            "title": "Examples Kept",
+            "type": "integer"
+          },
+          "gradeable_pairs": {
+            "title": "Gradeable Pairs",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "isolation": {
+            "$ref": "#/components/schemas/IsolationReport"
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JudgeLedger"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monitors": {
+            "items": {
+              "$ref": "#/components/schemas/MonitorState"
+            },
+            "title": "Monitors",
+            "type": "array"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Outcomes",
+            "type": "object"
+          },
+          "pairs": {
+            "title": "Pairs",
+            "type": "integer"
+          },
+          "pii_key_source": {
+            "title": "Pii Key Source",
+            "type": "string"
+          },
+          "planted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlantedTruth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prod_version": {
+            "$ref": "#/components/schemas/AgentVersion"
+          },
+          "requests_seen": {
+            "title": "Requests Seen",
+            "type": "integer"
+          },
+          "routing": {
+            "$ref": "#/components/schemas/RoutingReport"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/ExperimentSpec"
+          },
+          "status": {
+            "enum": ["completed", "stopped_on_alert", "stopped_on_budget", "max_pairs"],
+            "title": "Status",
+            "type": "string"
+          },
+          "traffic_fingerprint": {
+            "title": "Traffic Fingerprint",
+            "type": "string"
+          },
+          "traffic_mix": {
+            "additionalProperties": true,
+            "title": "Traffic Mix",
+            "type": "object"
+          },
+          "traffic_source": {
+            "title": "Traffic Source",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/ShadowVerdict"
+          }
+        },
+        "required": [
+          "id",
+          "spec",
+          "created_at",
+          "duration_s",
+          "status",
+          "prod_version",
+          "candidate_version",
+          "traffic_source",
+          "traffic_fingerprint",
+          "traffic_mix",
+          "requests_seen",
+          "routing",
+          "isolation",
+          "pairs",
+          "gradeable_pairs",
+          "outcomes",
+          "arms",
+          "monitors",
+          "alerts",
+          "judge",
+          "verdict",
+          "planted",
+          "pii_key_source",
+          "examples_kept"
+        ],
+        "title": "ShadowExperiment",
+        "type": "object"
+      },
+      "ShadowExperimentSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "title": "Alerts",
+            "type": "integer"
+          },
+          "candidate_version": {
+            "title": "Candidate Version",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "isolation_clean": {
+            "title": "Isolation Clean",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pairs": {
+            "title": "Pairs",
+            "type": "integer"
+          },
+          "prod_version": {
+            "title": "Prod Version",
+            "type": "string"
+          },
+          "quality_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality Delta"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "traffic_source": {
+            "title": "Traffic Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "prod_version",
+          "candidate_version",
+          "traffic_source",
+          "rate",
+          "pairs",
+          "status",
+          "decision",
+          "headline",
+          "alerts",
+          "quality_delta",
+          "isolation_clean"
+        ],
+        "title": "ShadowExperimentSummary",
+        "type": "object"
+      },
+      "ShadowSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ShadowCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "experiments": {
+            "items": {
+              "$ref": "#/components/schemas/ShadowExperimentSummary"
+            },
+            "title": "Experiments",
+            "type": "array"
+          },
+          "quick": {
+            "title": "Quick",
+            "type": "boolean"
+          },
+          "traffic_requests": {
+            "title": "Traffic Requests",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created_at",
+          "duration_s",
+          "quick",
+          "traffic_requests",
+          "checks",
+          "experiments"
+        ],
+        "title": "ShadowSelfTest",
+        "type": "object"
+      },
+      "ShadowVerdict": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": ["block", "investigate", "promote", "keep_watching", "unsafe_isolation"],
+            "title": "Decision",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": ["decision", "headline", "reasons"],
+        "title": "ShadowVerdict",
+        "type": "object"
+      },
       "Signature": {
         "additionalProperties": false,
         "properties": {
@@ -15220,6 +17200,47 @@
         },
         "required": ["id", "call"],
         "title": "StepSpec",
+        "type": "object"
+      },
+      "StoredRequest": {
+        "additionalProperties": false,
+        "description": "The PII-free view of a request that experiments persist.",
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "session_ref": {
+            "title": "Session Ref",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "user_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Ref"
+          }
+        },
+        "required": ["request_id", "session_ref", "user_ref", "tenant_id", "timestamp", "text"],
+        "title": "StoredRequest",
         "type": "object"
       },
       "Strata": {
@@ -15716,6 +17737,55 @@
         "title": "Target",
         "type": "object"
       },
+      "TelemetryProfile": {
+        "additionalProperties": false,
+        "description": "Latency and token profile of a version (the simulated side of offline runs).",
+        "properties": {
+          "billing_model": {
+            "default": "claude-sonnet-5-5",
+            "title": "Billing Model",
+            "type": "string"
+          },
+          "thinking_tokens": {
+            "default": 220,
+            "minimum": 0.0,
+            "title": "Thinking Tokens",
+            "type": "integer"
+          },
+          "tokens_per_s": {
+            "default": 90.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Tokens Per S",
+            "type": "number"
+          },
+          "tool_ms": {
+            "default": 35.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Tool Ms",
+            "type": "number"
+          },
+          "tool_sigma": {
+            "default": 0.5,
+            "minimum": 0.0,
+            "title": "Tool Sigma",
+            "type": "number"
+          },
+          "ttft_ms": {
+            "default": 650.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Ttft Ms",
+            "type": "number"
+          },
+          "ttft_sigma": {
+            "default": 0.35,
+            "minimum": 0.0,
+            "title": "Ttft Sigma",
+            "type": "number"
+          }
+        },
+        "title": "TelemetryProfile",
+        "type": "object"
+      },
       "TextBaseline": {
         "additionalProperties": false,
         "description": "How a reading-the-code grader would have done against execution.",
@@ -15946,6 +18016,48 @@
         },
         "required": ["index", "call_id", "tool_name"],
         "title": "ToolResultStep",
+        "type": "object"
+      },
+      "TrafficSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "log_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Path"
+          },
+          "n_requests": {
+            "default": 100000,
+            "maximum": 2000000.0,
+            "minimum": 1.0,
+            "title": "N Requests",
+            "type": "integer"
+          },
+          "prod_mode": {
+            "default": "rerun",
+            "enum": ["rerun", "logged"],
+            "title": "Prod Mode",
+            "type": "string"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "source": {
+            "default": "synthetic",
+            "enum": ["synthetic", "log"],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "title": "TrafficSpec",
         "type": "object"
       },
       "Trajectory": {
@@ -20932,6 +23044,430 @@
         },
         "summary": "Get Results",
         "tags": ["runs"]
+      }
+    },
+    "/api/v1/shadow-eval/calibration": {
+      "get": {
+        "operationId": "get_calibration_api_v1_shadow_eval_calibration_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalibrationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Calibration",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/calibration/run": {
+      "post": {
+        "operationId": "post_calibration_api_v1_shadow_eval_calibration_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShCalibrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalibrationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Calibration",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/experiments": {
+      "get": {
+        "operationId": "get_experiments_api_v1_shadow_eval_experiments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ShadowExperimentSummary"
+                  },
+                  "title": "Response Get Experiments Api V1 Shadow Eval Experiments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Experiments",
+        "tags": ["shadow-eval"]
+      },
+      "post": {
+        "operationId": "post_experiment_api_v1_shadow_eval_experiments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShExperimentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowExperiment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Experiment",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/experiments/{experiment_id}": {
+      "get": {
+        "operationId": "get_experiment_api_v1_shadow_eval_experiments__experiment_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experiment_id",
+            "required": true,
+            "schema": {
+              "pattern": "^sx-[0-9a-f]{12}$",
+              "title": "Experiment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowExperiment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Experiment",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/experiments/{experiment_id}/pairs": {
+      "get": {
+        "operationId": "get_pairs_api_v1_shadow_eval_experiments__experiment_id__pairs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experiment_id",
+            "required": true,
+            "schema": {
+              "pattern": "^sx-[0-9a-f]{12}$",
+              "title": "Experiment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": ["all", "win", "loss", "tie", "ungradeable", "disagree"],
+              "title": "Outcome",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "failure",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Failure"
+            }
+          },
+          {
+            "in": "query",
+            "name": "arm",
+            "required": false,
+            "schema": {
+              "default": "shadow",
+              "enum": ["prod", "shadow"],
+              "title": "Arm",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "judged",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Judged"
+            }
+          },
+          {
+            "in": "query",
+            "name": "with_trajectories",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "With Trajectories"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShPairPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Pairs",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/experiments/{experiment_id}/pairs/{index}/trajectories": {
+      "get": {
+        "operationId": "get_example_api_v1_shadow_eval_experiments__experiment_id__pairs__index__trajectories_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experiment_id",
+            "required": true,
+            "schema": {
+              "pattern": "^sx-[0-9a-f]{12}$",
+              "title": "Experiment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "index",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Index",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShExample"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Example",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/overview": {
+      "get": {
+        "operationId": "get_overview_api_v1_shadow_eval_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_shadow_eval_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["shadow-eval"]
+      }
+    },
+    "/api/v1/shadow-eval/selftest/run": {
+      "post": {
+        "operationId": "post_selftest_api_v1_shadow_eval_selftest_run_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "quick",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Quick",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadowSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Selftest",
+        "tags": ["shadow-eval"]
       }
     },
     "/api/v1/trajectory/grade": {

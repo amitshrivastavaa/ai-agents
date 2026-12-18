@@ -148,7 +148,8 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         build="Routes 5% of live traffic to a candidate agent, silently grades both "
         "trajectories and alerts on negative deviations.",
         shows="Offline evals are proxies; online telemetry is the source of truth.",
-        key_metrics=("shadow_win_rate", "sequential_test_statistic", "alert_count"),
+        key_metrics=("task_success_delta", "e_value", "alert_count", "false_alarm_rate"),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=11,

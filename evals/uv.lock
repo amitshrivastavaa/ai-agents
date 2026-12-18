@@ -2302,14 +2302,20 @@ name = "shadow-eval"
 version = "0.1.0"
 source = { editable = "projects/p10-shadow-eval" }
 dependencies = [
-    { name = "evalkit" },
+    { name = "evalkit", extra = ["anthropic"] },
     { name = "fastapi" },
+    { name = "httpx" },
+    { name = "numpy" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "evalkit", editable = "packages/evalkit" },
+    { name = "evalkit", extras = ["anthropic"], editable = "packages/evalkit" },
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "numpy", specifier = ">=2.1" },
+    { name = "uvicorn", specifier = ">=0.32" },
 ]
 
 [[package]]

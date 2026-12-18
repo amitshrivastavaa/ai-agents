@@ -1,0 +1,75 @@
+name: shadow-eval
+
+# Project 10: run the planted-truth self-test on 40,000 synthetic requests
+# (routing, PII never stored, shadow writes never reach production, a miswired
+# shadow is caught, no false failures from the grader, no alert under A/A, the
+# 3-point regression blocked, guardrails, false alarms within alpha, budget caps,
+# signed alert delivery, the live proxy never blocking production), then shadow
+# the regressed candidate and require the gate to block it.
+# Offline: scripted agent versions with planted faults and simulated latency and
+# cost, labelled as such; no API key is needed or used.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/procurement_assistant/**"
+      - "lib/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p10-shadow-eval/**"
+      - ".github/workflows/shadow-eval.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shadow-eval-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shadow:
+    name: Self-test + shadow gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/shadow-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Self-test (16 checks, 40,000 requests)
+        run: uv run shadow-eval selftest --quick
+      - name: Shadow the regressed candidate (must block)
+        run: |
+          set +e
+          uv run shadow-eval simulate --traffic 40000 --rate 0.05 \
+            --candidate cand-v1.5-regressed --stop-on-critical \
+            --alerts-jsonl "$RUNNER_TEMP/alerts.jsonl" > "$RUNNER_TEMP/regressed.txt"
+          code=$?
+          set -e
+          {
+            echo "## Shadow eval — regressed candidate (offline, simulated telemetry)"
+            echo '```'
+            cat "$RUNNER_TEMP/regressed.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -ne 2 ]; then
+            echo "expected exit 2 (block), got $code" >&2
+            exit 1
+          fi
+      - name: Shadow the A/A candidate (must not block)
+        run: uv run shadow-eval simulate --traffic 40000 --rate 0.05 --candidate cand-v1.5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shadow-eval-alerts
+          path: ${{ runner.temp }}/alerts.jsonl
+          if-no-files-found: ignore

@@ -297,3 +297,24 @@ def test_runner_passes_trajectory_to_trajectory_aware_graders() -> None:
     assert result.run.summary is not None
     assert result.run.summary.n_passed == 1
     assert result.run.config["grader"] == "calls@1"
+
+
+class TestLoaderCache:
+    def test_repeat_imports_return_the_verified_module(self) -> None:
+        first = import_agent_module("agents.procurement_assistant.stubs")
+        assert import_agent_module("agents.procurement_assistant.stubs") is first
+        assert _loader._VERIFIED["agents.procurement_assistant.stubs"] == (agents_root(), first)
+
+    def test_cache_is_bypassed_when_sys_modules_changes(self) -> None:
+        import sys
+
+        dotted = "agents.procurement_assistant.stubs"
+        first = import_agent_module(dotted)
+        del sys.modules[dotted]
+        try:
+            second = import_agent_module(dotted)
+            assert second is not first
+            assert sys.modules[dotted] is second
+        finally:
+            sys.modules[dotted] = first
+            _loader._VERIFIED.pop(dotted, None)

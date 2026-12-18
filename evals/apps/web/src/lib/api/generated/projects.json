@@ -101,12 +101,12 @@
   },
   {
     "build": "Routes 5% of live traffic to a candidate agent, silently grades both trajectories and alerts on negative deviations.",
-    "key_metrics": ["shadow_win_rate", "sequential_test_statistic", "alert_count"],
+    "key_metrics": ["task_success_delta", "e_value", "alert_count", "false_alarm_rate"],
     "number": 10,
     "package": "shadow_eval",
     "shows": "Offline evals are proxies; online telemetry is the source of truth.",
     "slug": "shadow-eval",
-    "status": "planned",
+    "status": "ready",
     "title": "Shadow Traffic Online Eval"
   },
   {

@@ -250,6 +250,10 @@ class ProcurementAssistantAgent:
     async def run(self, case: EvalCase, ctx: RunContext) -> Trajectory:
         return await asyncio.to_thread(self._run, case, ctx)
 
+    def run_sync(self, case: EvalCase, ctx: RunContext) -> Trajectory:
+        """:meth:`run` on the calling thread, for batch harnesses that own no event loop work."""
+        return self._run(case, ctx)
+
     def _run(self, case: EvalCase, ctx: RunContext) -> Trajectory:
         agent = import_agent_module("agents.procurement_assistant.agent")
         tools_mod = import_agent_module("agents.procurement_assistant.tools")
