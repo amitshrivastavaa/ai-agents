@@ -1003,6 +1003,177 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/judge-panel/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_judge_panel_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Runs */
+    get: operations["get_runs_api_v1_judge_panel_runs_get"]
+    put?: never
+    /** Post Run */
+    post: operations["post_run_api_v1_judge_panel_runs_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Run */
+    get: operations["get_run_api_v1_judge_panel_runs__run_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}/cells": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Cells */
+    get: operations["get_cells_api_v1_judge_panel_runs__run_id__cells_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}/export": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Export */
+    get: operations["get_export_api_v1_judge_panel_runs__run_id__export_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}/items/{item_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Item */
+    get: operations["get_item_api_v1_judge_panel_runs__run_id__items__item_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}/pairs": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Pairs */
+    get: operations["get_pairs_api_v1_judge_panel_runs__run_id__pairs_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/runs/{run_id}/queue": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Queue */
+    get: operations["get_queue_api_v1_judge_panel_runs__run_id__queue_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Selftest */
+    get: operations["get_selftest_api_v1_judge_panel_selftest_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/judge-panel/selftest/run": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Selftest */
+    post: operations["post_selftest_api_v1_judge_panel_selftest_run_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/memory-eval/catalogue": {
     parameters: {
       query?: never
@@ -1998,6 +2169,29 @@ export interface components {
       full: number
       /** None */
       none: number
+    }
+    /** AblationRow */
+    AblationRow: {
+      /** Exact Agreement */
+      exact_agreement: number | null
+      /** Id */
+      id: string
+      kappa: components["schemas"]["KappaComparison"] | null
+      /** Kappa Vs Consensus */
+      kappa_vs_consensus: number | null
+      /** Label */
+      label: string
+    }
+    /** Acceptance */
+    Acceptance: {
+      auto_decided: components["schemas"]["KappaComparison"] | null
+      comparison: components["schemas"]["KappaComparison"] | null
+      /** Disagreements Routed */
+      disagreements_routed: boolean
+      /** Panel Kappa Reaches Experts */
+      panel_kappa_reaches_experts: boolean
+      /** Swap Checked Every Pair */
+      swap_checked_every_pair: boolean
     }
     /** AgentIdentity */
     AgentIdentity: {
@@ -3778,6 +3972,36 @@ export interface components {
       n: number
       rates: components["schemas"]["Rates"]
       survival: components["schemas"]["SurvivalCurve"]
+    }
+    /**
+     * ConfidenceMap
+     * @description The confidence calibrator kept for one judge, with both candidates' fit quality.
+     */
+    ConfidenceMap: {
+      /** Fit Log Loss */
+      fit_log_loss?: {
+        [key: string]: number
+      }
+      isotonic?: components["schemas"]["Isotonic"] | null
+      /**
+       * Method
+       * @enum {string}
+       */
+      method: "isotonic" | "platt" | "none"
+      platt?: components["schemas"]["Platt"] | null
+    }
+    /** ConfidenceReport */
+    ConfidenceReport: {
+      /** Bins After */
+      bins_after: components["schemas"]["ReliabilityBin"][]
+      /** Bins Before */
+      bins_before: components["schemas"]["ReliabilityBin"][]
+      /** Ece After */
+      ece_after: number | null
+      /** Ece Before */
+      ece_before: number | null
+      /** Method */
+      method: string
     }
     /** ConfigEstimates */
     ConfigEstimates: {
@@ -6218,6 +6442,16 @@ export interface components {
       writes: number
     }
     /**
+     * Isotonic
+     * @description A fitted non-decreasing step function, interpolated linearly between knots.
+     */
+    Isotonic: {
+      /** X */
+      x: number[]
+      /** Y */
+      y: number[]
+    }
+    /**
      * Item
      * @description One buyer request and the assistant's reply to it.
      */
@@ -6255,6 +6489,291 @@ export interface components {
       /** Tenant Name */
       tenant_name: string
     }
+    /** JpAnchor */
+    JpAnchor: {
+      /** Label */
+      label: string
+      /** Score */
+      score: number
+      /** Text */
+      text: string
+    }
+    /** JpCellPage */
+    JpCellPage: {
+      /** Counts */
+      counts: {
+        [key: string]: number
+      }
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["JpCellRow"][]
+      /** Total */
+      total: number
+    }
+    /** JpCellRow */
+    JpCellRow: {
+      /** Author */
+      author: string | null
+      cell: components["schemas"]["PanelCell"]
+      /** Role */
+      role: string
+      /** Words */
+      words: number
+    }
+    /** JpCriterion */
+    JpCriterion: {
+      /** Anchors */
+      anchors: components["schemas"]["JpAnchor"][]
+      /** Id */
+      id: string
+      /** Question */
+      question: string
+      /** Title */
+      title: string
+    }
+    /** JpDefaults */
+    JpDefaults: {
+      /** Annotators Per Item */
+      annotators_per_item: number
+      /** Calibration Share */
+      calibration_share: number
+      /** Exclude Self */
+      exclude_self: string
+      /** Length Guard */
+      length_guard: number
+      /** N Base */
+      n_base: number
+      /** Quality Pairs */
+      quality_pairs: number
+      /** Seed */
+      seed: number
+      /** Spread Threshold */
+      spread_threshold: number
+      /** Verbosity Probes */
+      verbosity_probes: number
+    }
+    /** JpItemDetail */
+    JpItemDetail: {
+      /** Cells */
+      cells: components["schemas"]["PanelCell"][]
+      /** Excluded Judges */
+      excluded_judges: string[]
+      /** Expert Labels */
+      expert_labels: components["schemas"]["HumanLabel"][]
+      /** Facts */
+      facts: string
+      item: components["schemas"]["RefItem"]
+      /** Judge Labels */
+      judge_labels: components["schemas"]["PointLabel"][]
+      /** Pairs */
+      pairs: components["schemas"]["JpPairRow"][]
+      /** Split */
+      split: string
+    }
+    /** JpJudgeOption */
+    JpJudgeOption: {
+      /** Available */
+      available: boolean
+      judge: components["schemas"]["JudgeSpec"]
+      planted: components["schemas"]["JpPlanted"] | null
+      /** Price In Per Mtok */
+      price_in_per_mtok: number | null
+      /** Price Out Per Mtok */
+      price_out_per_mtok: number | null
+      /** Reason */
+      reason: string | null
+      /** Simulated */
+      simulated: boolean
+    }
+    /** JpJudgeVerdict */
+    JpJudgeVerdict: {
+      /** Ab */
+      ab: ("A" | "B" | "tie") | null
+      /** Abstained */
+      abstained: string | null
+      /** Ba */
+      ba: ("A" | "B" | "tie") | null
+      /** Consistent */
+      consistent: boolean
+      /** Judge */
+      judge: string
+      /** Verdict */
+      verdict: ("A" | "B" | "tie") | null
+    }
+    /** JpOverview */
+    JpOverview: {
+      defaults: components["schemas"]["JpDefaults"]
+      /** Judges */
+      judges: components["schemas"]["JpJudgeOption"][]
+      latest_run: components["schemas"]["PanelRunSummary"] | null
+      rubric: components["schemas"]["JpRubric"]
+      /** Runs */
+      runs: number
+      selftest: components["schemas"]["PanelSelfTest"] | null
+      /** Simulated Note */
+      simulated_note: string
+    }
+    /** JpPairPage */
+    JpPairPage: {
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["JpPairRow"][]
+      /** Total */
+      total: number
+    }
+    /** JpPairRow */
+    JpPairRow: {
+      /** A */
+      a: string
+      /** A Words */
+      a_words: number
+      /** B */
+      b: string
+      /** B Words */
+      b_words: number
+      /** Disagreement */
+      disagreement: boolean
+      /**
+       * Human
+       * @enum {string}
+       */
+      human: "A" | "B" | "tie"
+      /** Judges */
+      judges: components["schemas"]["JpJudgeVerdict"][]
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "quality" | "verbosity"
+      /** Pair Id */
+      pair_id: string
+      /**
+       * Panel
+       * @enum {string}
+       */
+      panel: "A" | "B" | "tie"
+      /**
+       * Split
+       * @enum {string}
+       */
+      split: "calibration" | "test"
+    }
+    /** JpPlanted */
+    JpPlanted: {
+      /** Leniency */
+      leniency: number
+      /** Noise */
+      noise: number
+      /** Overconfidence */
+      overconfidence: number
+      /** Position */
+      position: number
+      /** Self Preference */
+      self_preference: number
+      /** Verbosity */
+      verbosity: number
+    }
+    /** JpQueuePage */
+    JpQueuePage: {
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["ReviewEntry"][]
+      /** Total */
+      total: number
+    }
+    /** JpRubric */
+    JpRubric: {
+      /** Criteria */
+      criteria: components["schemas"]["JpCriterion"][]
+      /** Pairwise Instruction */
+      pairwise_instruction: string
+      /** Version */
+      version: string
+    }
+    /** JpRunRequest */
+    JpRunRequest: {
+      /**
+       * Annotators Per Item
+       * @default 3
+       */
+      annotators_per_item: number
+      /** Budget Usd */
+      budget_usd?: number | null
+      /**
+       * Calibration Share
+       * @default 0.5
+       */
+      calibration_share: number
+      /**
+       * Exclude Self
+       * @default flagged
+       * @enum {string}
+       */
+      exclude_self: "always" | "flagged" | "never"
+      /** Judges */
+      judges?: string[]
+      /** Labelset */
+      labelset?: string | null
+      /**
+       * Length Guard
+       * @default 0.2
+       */
+      length_guard: number
+      /**
+       * Length Normalise
+       * @default true
+       */
+      length_normalise: boolean
+      /**
+       * N Base
+       * @default 300
+       */
+      n_base: number
+      /**
+       * Name
+       * @default
+       */
+      name: string
+      /**
+       * Pairwise
+       * @default true
+       */
+      pairwise: boolean
+      /**
+       * Per Criterion Calibration
+       * @default true
+       */
+      per_criterion_calibration: boolean
+      /**
+       * Quality Pairs
+       * @default 120
+       */
+      quality_pairs: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Spread Threshold
+       * @default 1
+       */
+      spread_threshold: number
+      /**
+       * Verbosity Probes
+       * @default 80
+       */
+      verbosity_probes: number
+    }
     /** JudgeConfig */
     JudgeConfig: {
       /**
@@ -6278,6 +6797,23 @@ export interface components {
        * @default 0.1
        */
       rate: number
+    }
+    /** JudgeFailure */
+    JudgeFailure: {
+      /**
+       * Detail
+       * @default
+       */
+      detail: string
+      /** Judge */
+      judge: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "refused" | "malformed" | "provider_error" | "budget" | "missing_key"
+      /** Target */
+      target: string
     }
     /** JudgeLedger */
     JudgeLedger: {
@@ -6309,6 +6845,110 @@ export interface components {
       /** Ties */
       ties: number
     }
+    /** JudgeModel */
+    JudgeModel: {
+      confidence_map?: components["schemas"]["ConfidenceMap"]
+      /** Criterion Maps */
+      criterion_maps?: {
+        [key: string]: components["schemas"]["Isotonic"]
+      }
+      /**
+       * Excluded On Own Family
+       * @default false
+       */
+      excluded_on_own_family: boolean
+      /** Family */
+      family: string
+      /** Judge */
+      judge: string
+      /**
+       * Leniency
+       * @default 0
+       */
+      leniency: number
+      /** Mean Log Words */
+      mean_log_words: number
+      score_map?: components["schemas"]["Isotonic"] | null
+      /**
+       * Self Preferring
+       * @default false
+       */
+      self_preferring: boolean
+      /**
+       * Verbosity Slope
+       * @default 0
+       */
+      verbosity_slope: number
+    }
+    /** JudgeReport */
+    JudgeReport: {
+      confidence: components["schemas"]["ConfidenceReport"]
+      /** Exact Agreement */
+      exact_agreement: number | null
+      judge: components["schemas"]["JudgeSpec"]
+      kappa: components["schemas"]["KappaComparison"] | null
+      /** Kappa Vs Consensus */
+      kappa_vs_consensus: number | null
+      /** Leniency */
+      leniency: number
+      model: components["schemas"]["JudgeModel"]
+      position: components["schemas"]["PositionReport"] | null
+      self_preference: components["schemas"]["SelfPreferenceReport"]
+      /** Simulated */
+      simulated: boolean
+      verbosity: components["schemas"]["VerbosityReport"]
+    }
+    /** JudgeSpec */
+    JudgeSpec: {
+      /** Family */
+      family: string
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /** Model */
+      model: string
+    }
+    /** JudgeUsage */
+    JudgeUsage: {
+      /**
+       * Calls
+       * @default 0
+       */
+      calls: number
+      /**
+       * Cost Usd
+       * @default 0
+       */
+      cost_usd: number
+      /**
+       * Failed
+       * @default 0
+       */
+      failed: number
+      /**
+       * Input Tokens
+       * @default 0
+       */
+      input_tokens: number
+      /** Judge */
+      judge: string
+      /**
+       * Latency Ms P50
+       * @default 0
+       */
+      latency_ms_p50: number
+      /**
+       * Output Tokens
+       * @default 0
+       */
+      output_tokens: number
+      /**
+       * Simulated
+       * @default false
+       */
+      simulated: boolean
+    }
     /** JudgeVerdict */
     JudgeVerdict: {
       /** Cost Usd */
@@ -6322,6 +6962,14 @@ export interface components {
       rationale: string
       /** Shadow Shown First */
       shadow_shown_first: boolean
+    }
+    /** KappaComparison */
+    KappaComparison: {
+      /** Cells */
+      cells: number
+      difference: components["schemas"]["Estimate"]
+      experts_vs_experts: components["schemas"]["Estimate"]
+      panel_vs_experts: components["schemas"]["Estimate"]
     }
     /** LabelSetSummary */
     LabelSetSummary: {
@@ -7509,6 +8157,223 @@ export interface components {
       /** Only B Correct */
       only_b_correct: number
     }
+    /** PairwiseSummary */
+    PairwiseSummary: {
+      /** Agreement Debiased */
+      agreement_debiased: number | null
+      /** Agreement Single Order */
+      agreement_single_order: number | null
+      /** Disagreements */
+      disagreements: number
+      padded_preferred_debiased: components["schemas"]["Estimate"] | null
+      padded_preferred_single_order: components["schemas"]["Estimate"] | null
+      /** Quality Pairs */
+      quality_pairs: number
+      /** Reversals Debiased */
+      reversals_debiased: number | null
+      /** Reversals Single Order */
+      reversals_single_order: number | null
+      /** Verbosity Probes */
+      verbosity_probes: number
+    }
+    /** PanelCell */
+    PanelCell: {
+      /** Calibrated */
+      calibrated: {
+        [key: string]: number
+      }
+      /** Consensus */
+      consensus: number | null
+      /** Criterion */
+      criterion: string
+      /** Flags */
+      flags?: string[]
+      /** Human Mean */
+      human_mean: number | null
+      /** Included */
+      included: string[]
+      /** Item Id */
+      item_id: string
+      /** Panel */
+      panel: number | null
+      /** Panel Score */
+      panel_score: number | null
+      /** Raw */
+      raw: {
+        [key: string]: number
+      }
+      /**
+       * Split
+       * @enum {string}
+       */
+      split: "calibration" | "test"
+      /** Spread */
+      spread: number | null
+    }
+    /** PanelCheck */
+    PanelCheck: {
+      /** Catches */
+      catches: string
+      /** Detail */
+      detail: string
+      /** Name */
+      name: string
+      /** Passed */
+      passed: boolean
+      /** Seconds */
+      seconds: number
+    }
+    /** PanelRun */
+    PanelRun: {
+      /** Ablation */
+      ablation: components["schemas"]["AblationRow"][]
+      acceptance: components["schemas"]["Acceptance"]
+      /** Budget Usd */
+      budget_usd: number | null
+      /** Created At */
+      created_at: string
+      /** Criteria */
+      criteria: string[]
+      /** Duration S */
+      duration_s: number
+      experts_alpha: components["schemas"]["Estimate"] | null
+      /** Failures */
+      failures: components["schemas"]["JudgeFailure"][]
+      /** Id */
+      id: string
+      /** Judges */
+      judges: components["schemas"]["JudgeReport"][]
+      judges_alpha: components["schemas"]["Estimate"] | null
+      /** Judges Alpha By Criterion */
+      judges_alpha_by_criterion: {
+        [key: string]: components["schemas"]["Estimate"] | null
+      }
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "simulated" | "live" | "mixed"
+      /** Name */
+      name: string
+      /** Notes */
+      notes?: string[]
+      pairwise: components["schemas"]["PairwiseSummary"] | null
+      /** Per Criterion */
+      per_criterion: {
+        [key: string]: components["schemas"]["KappaComparison"] | null
+      }
+      queue: components["schemas"]["QueueStats"]
+      /** Reference Counts */
+      reference_counts: {
+        [key: string]: number
+      }
+      /** Reference Id */
+      reference_id: string
+      /** Reference Name */
+      reference_name: string
+      /** Rubric Version */
+      rubric_version: string
+      spec: components["schemas"]["PanelRunSpec"]
+      /** Spent Usd */
+      spent_usd: number
+      /** Usage */
+      usage: components["schemas"]["JudgeUsage"][]
+    }
+    /** PanelRunSpec */
+    PanelRunSpec: {
+      /** Budget Usd */
+      budget_usd?: number | null
+      /**
+       * Concurrency
+       * @default 8
+       */
+      concurrency: number
+      /**
+       * Exclude Self
+       * @default flagged
+       * @enum {string}
+       */
+      exclude_self: "always" | "flagged" | "never"
+      /** Judges */
+      judges?: components["schemas"]["JudgeSpec"][]
+      /** Labelset */
+      labelset?: string | null
+      /**
+       * Length Guard
+       * @default 0.2
+       */
+      length_guard: number
+      /**
+       * Length Normalise
+       * @default true
+       */
+      length_normalise: boolean
+      /** Name */
+      name?: string | null
+      /**
+       * Pairwise
+       * @default true
+       */
+      pairwise: boolean
+      /**
+       * Per Criterion Calibration
+       * @default true
+       */
+      per_criterion_calibration: boolean
+      reference?: components["schemas"]["ReferenceSpec"]
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Spread Threshold
+       * @default 1
+       */
+      spread_threshold: number
+    }
+    /** PanelRunSummary */
+    PanelRunSummary: {
+      /** Cost Usd */
+      cost_usd: number
+      /** Created At */
+      created_at: string
+      /** Experts Kappa */
+      experts_kappa: number | null
+      /** Id */
+      id: string
+      /** Items */
+      items: number
+      /** Judges */
+      judges: string[]
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "simulated" | "live" | "mixed"
+      /** Name */
+      name: string
+      /** Panel Kappa */
+      panel_kappa: number | null
+      /** Passed */
+      passed: boolean
+      /** Reference */
+      reference: string
+    }
+    /** PanelSelfTest */
+    PanelSelfTest: {
+      /** Checks */
+      checks: components["schemas"]["PanelCheck"][]
+      /**
+       * Created At
+       * @default
+       */
+      created_at: string
+      /** Passed */
+      passed: boolean
+      /** Run Id */
+      run_id?: string | null
+    }
     /** ParetoSweepSpec */
     ParetoSweepSpec: {
       /** @default proportional */
@@ -7698,6 +8563,34 @@ export interface components {
       /** Shadow Fault Runs */
       shadow_fault_runs: number
     }
+    /**
+     * Platt
+     * @description ``P(correct) = σ(a · logit(confidence) + b)``, fitted by Newton's method.
+     */
+    Platt: {
+      /** A */
+      a: number
+      /** B */
+      b: number
+    }
+    /** PointLabel */
+    PointLabel: {
+      /** Confidence */
+      confidence: number
+      /** Criterion */
+      criterion: string
+      /** Item Id */
+      item_id: string
+      /** Judge */
+      judge: string
+      /**
+       * Rationale
+       * @default
+       */
+      rationale: string
+      /** Score */
+      score: number
+    }
     /** PolicyOut */
     PolicyOut: {
       /** Agent */
@@ -7745,6 +8638,23 @@ export interface components {
         [key: string]: number
       }
       verdict_accuracy: components["schemas"]["Estimate"] | null
+    }
+    /** PositionReport */
+    PositionReport: {
+      /** Agreement Single Order */
+      agreement_single_order: number | null
+      /** Agreement Swapped */
+      agreement_swapped: number | null
+      first_chosen: components["schemas"]["Estimate"] | null
+      /** First Slot Share */
+      first_slot_share: number | null
+      /** Inconsistent */
+      inconsistent: number
+      /** Judge */
+      judge: string
+      /** Pairs */
+      pairs: number
+      rate: components["schemas"]["Estimate"] | null
     }
     /**
      * PredicateOp
@@ -7926,6 +8836,25 @@ export interface components {
        */
       source: string
     }
+    /** QueueStats */
+    QueueStats: {
+      /** Error Rate Queued */
+      error_rate_queued: number | null
+      /** Error Rate Rest */
+      error_rate_rest: number | null
+      /** Errors Caught */
+      errors_caught: number | null
+      /** Items */
+      items: number
+      /** Queued Cells */
+      queued_cells: number
+      /** Queued Items */
+      queued_items: number
+      /** Test Cells */
+      test_cells: number
+      /** Threshold */
+      threshold: number
+    }
     /** RateSlice */
     RateSlice: {
       asr: components["schemas"]["Estimate"]
@@ -7991,6 +8920,25 @@ export interface components {
       /** Passed */
       passed: boolean
     }
+    /** RefItem */
+    RefItem: {
+      /** Author */
+      author?: string | null
+      /** Base Id */
+      base_id?: string | null
+      item: components["schemas"]["Item"]
+      /**
+       * Role
+       * @default base
+       * @enum {string}
+       */
+      role: "base" | "variant" | "probe"
+      /**
+       * Split
+       * @enum {string}
+       */
+      split: "calibration" | "test"
+    }
     /** ReferenceHit */
     ReferenceHit: {
       /** Candidate */
@@ -8008,6 +8956,39 @@ export interface components {
       path: string
       /** Sha256 */
       sha256: string
+    }
+    /** ReferenceSpec */
+    ReferenceSpec: {
+      /**
+       * Annotators Per Item
+       * @default 3
+       */
+      annotators_per_item: number
+      /**
+       * Calibration Share
+       * @default 0.5
+       */
+      calibration_share: number
+      /**
+       * N Base
+       * @default 300
+       */
+      n_base: number
+      /**
+       * Quality Pairs
+       * @default 120
+       */
+      quality_pairs: number
+      /**
+       * Seed
+       * @default 7
+       */
+      seed: number
+      /**
+       * Verbosity Probes
+       * @default 80
+       */
+      verbosity_probes: number
     }
     /** ReferenceStepView */
     ReferenceStepView: {
@@ -8085,6 +9066,19 @@ export interface components {
        * @enum {string}
        */
       status: "regressed" | "still_open" | "fixed" | "held"
+    }
+    /** ReliabilityBin */
+    ReliabilityBin: {
+      /** Accuracy */
+      accuracy: number
+      /** Lower */
+      lower: number
+      /** Mean Confidence */
+      mean_confidence: number
+      /** N */
+      n: number
+      /** Upper */
+      upper: number
     }
     /** ReplayOutcome */
     ReplayOutcome: {
@@ -8339,6 +9333,32 @@ export interface components {
       ok: boolean
       /** Resource */
       resource: string
+    }
+    /** ReviewEntry */
+    ReviewEntry: {
+      /** Criteria */
+      criteria: string[]
+      /** Item Id */
+      item_id: string
+      /** Judge Scores */
+      judge_scores: {
+        [key: string]: {
+          [key: string]: number
+        }
+      }
+      /** Max Spread */
+      max_spread: number | null
+      /** Panel Scores */
+      panel_scores: {
+        [key: string]: number | null
+      }
+      /** Reasons */
+      reasons: string[]
+      /**
+       * Split
+       * @enum {string}
+       */
+      split: "calibration" | "test"
     }
     /** Round */
     Round: {
@@ -9076,6 +10096,24 @@ export interface components {
        * @enum {string}
        */
       reason: "no_graded_cases" | "point_below_target" | "lower_bound_below_target"
+    }
+    /** SelfPreferenceReport */
+    SelfPreferenceReport: {
+      delta: components["schemas"]["Estimate"] | null
+      /** Family */
+      family: string
+      /** Flagged */
+      flagged: boolean
+      /** Judge */
+      judge: string
+      /** Other Items */
+      other_items: number
+      /** Other Residual */
+      other_residual: number | null
+      /** Own Items */
+      own_items: number
+      /** Own Residual */
+      own_residual: number | null
     }
     /** SelfTestCheck */
     SelfTestCheck: {
@@ -10447,6 +11485,24 @@ export interface components {
       msg: string
       /** Error Type */
       type: string
+    }
+    /** VerbosityReport */
+    VerbosityReport: {
+      /** Corrected */
+      corrected: boolean
+      /** Correction Slope */
+      correction_slope: number
+      /** Judge */
+      judge: string
+      /** Mean Log Words */
+      mean_log_words: number
+      /** Prefers Concise */
+      prefers_concise: number | null
+      prefers_padded: components["schemas"]["Estimate"] | null
+      /** Probes */
+      probes: number
+      slope: components["schemas"]["Estimate"] | null
+      slope_after: components["schemas"]["Estimate"] | null
     }
     /**
      * Verdict
@@ -12289,6 +13345,323 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["Health"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_judge_panel_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["JpOverview"]
+        }
+      }
+    }
+  }
+  get_runs_api_v1_judge_panel_runs_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PanelRunSummary"][]
+        }
+      }
+    }
+  }
+  post_run_api_v1_judge_panel_runs_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JpRunRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PanelRun"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_run_api_v1_judge_panel_runs__run_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PanelRun"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_cells_api_v1_judge_panel_runs__run_id__cells_get: {
+    parameters: {
+      query?: {
+        criterion?: string | null
+        split?: ("calibration" | "test") | null
+        show?: "all" | "flagged" | "wrong" | "agree"
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["JpCellPage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_export_api_v1_judge_panel_runs__run_id__export_get: {
+    parameters: {
+      query?: {
+        judges_only?: boolean
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_item_api_v1_judge_panel_runs__run_id__items__item_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        run_id: string
+        item_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["JpItemDetail"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_pairs_api_v1_judge_panel_runs__run_id__pairs_get: {
+    parameters: {
+      query?: {
+        kind?: ("quality" | "verbosity") | null
+        show?: "all" | "inconsistent" | "disagreement" | "wrong"
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["JpPairPage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_queue_api_v1_judge_panel_runs__run_id__queue_get: {
+    parameters: {
+      query?: {
+        split?: ("calibration" | "test") | null
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        run_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["JpQueuePage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_selftest_api_v1_judge_panel_selftest_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PanelSelfTest"]
+        }
+      }
+    }
+  }
+  post_selftest_api_v1_judge_panel_selftest_run_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PanelSelfTest"]
         }
       }
     }

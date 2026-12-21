@@ -63,11 +63,15 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         "verbosity and positional bias.",
         shows="Turns stochastic LLMs into calibrated proxies for human domain experts.",
         key_metrics=(
+            "panel_vs_expert_kappa",
+            "expert_vs_expert_kappa",
             "krippendorff_alpha",
-            "human_agreement_kappa",
             "position_bias",
-            "verbosity_bias",
+            "verbosity_slope",
+            "self_preference",
+            "expected_calibration_error",
         ),
+        status=ProjectStatus.READY,
     ),
     ProjectInfo(
         number=4,

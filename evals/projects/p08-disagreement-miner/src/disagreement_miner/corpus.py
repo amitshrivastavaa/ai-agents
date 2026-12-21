@@ -408,3 +408,41 @@ def generate(n: int, seed: int, catalogue: Catalogue | None = None) -> list[Item
             )
         )
     return items
+
+
+def variant(
+    item: Item,
+    seed: int,
+    facets: dict[str, str] | None = None,
+    catalogue: Catalogue | None = None,
+) -> Item:
+    """Another reply to ``item``'s request: the same buyer, product and offers.
+
+    With ``facets`` the reply is rendered from them; otherwise a fresh set is
+    drawn for the same situation, so the two replies differ in what they get
+    right. Used to build pairwise comparisons (Project 03).
+    """
+    ctx = item.context
+    if ctx is None or not item.truth:
+        raise ValueError("variant needs a generated item with context and planted facets")
+    cat = catalogue or load()
+    tenant = next(t for t in cat.tenants if t.tenant_id == ctx.tenant_id)
+    r = rng(seed, "disagreement-miner/variant", item.id)
+    f = (
+        dict(facets)
+        if facets is not None
+        else _facets(
+            r, item.scenario, ctx.product, ctx.on_formulary, item.truth.get("contested") == "yes"
+        )
+    )
+    if f["action"] == "recommend_wrong" and len(ctx.offers) < 2:
+        f["action"] = "recommend_best"
+    reply = _render(r, f, item.scenario, tenant, ctx.product, ctx.qty, ctx.need_by_days, ctx.offers)
+    return Item(
+        id=f"it-{stable_hash([item.id, seed, reply], length=10)}",
+        scenario=item.scenario,
+        request=item.request,
+        reply=reply,
+        context=ctx,
+        truth=f,
+    )

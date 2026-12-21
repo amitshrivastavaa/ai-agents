@@ -30,6 +30,100 @@
         "title": "Ablation",
         "type": "object"
       },
+      "AblationRow": {
+        "additionalProperties": false,
+        "properties": {
+          "exact_agreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Agreement"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kappa": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KappaComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kappa_vs_consensus": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kappa Vs Consensus"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "kappa", "kappa_vs_consensus", "exact_agreement"],
+        "title": "AblationRow",
+        "type": "object"
+      },
+      "Acceptance": {
+        "additionalProperties": false,
+        "properties": {
+          "auto_decided": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KappaComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KappaComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disagreements_routed": {
+            "title": "Disagreements Routed",
+            "type": "boolean"
+          },
+          "panel_kappa_reaches_experts": {
+            "title": "Panel Kappa Reaches Experts",
+            "type": "boolean"
+          },
+          "swap_checked_every_pair": {
+            "title": "Swap Checked Every Pair",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "swap_checked_every_pair",
+          "disagreements_routed",
+          "panel_kappa_reaches_experts",
+          "comparison",
+          "auto_decided"
+        ],
+        "title": "Acceptance",
+        "type": "object"
+      },
       "AgentIdentity": {
         "additionalProperties": false,
         "properties": {
@@ -4087,6 +4181,95 @@
         },
         "required": ["condition", "n", "rates", "survival", "distance"],
         "title": "ConditionResult",
+        "type": "object"
+      },
+      "ConfidenceMap": {
+        "additionalProperties": false,
+        "description": "The confidence calibrator kept for one judge, with both candidates' fit quality.",
+        "properties": {
+          "fit_log_loss": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Fit Log Loss",
+            "type": "object"
+          },
+          "isotonic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Isotonic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method": {
+            "enum": ["isotonic", "platt", "none"],
+            "title": "Method",
+            "type": "string"
+          },
+          "platt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Platt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["method"],
+        "title": "ConfidenceMap",
+        "type": "object"
+      },
+      "ConfidenceReport": {
+        "additionalProperties": false,
+        "properties": {
+          "bins_after": {
+            "items": {
+              "$ref": "#/components/schemas/ReliabilityBin"
+            },
+            "title": "Bins After",
+            "type": "array"
+          },
+          "bins_before": {
+            "items": {
+              "$ref": "#/components/schemas/ReliabilityBin"
+            },
+            "title": "Bins Before",
+            "type": "array"
+          },
+          "ece_after": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ece After"
+          },
+          "ece_before": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ece Before"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          }
+        },
+        "required": ["method", "ece_before", "ece_after", "bins_before", "bins_after"],
+        "title": "ConfidenceReport",
         "type": "object"
       },
       "ConfigEstimates": {
@@ -9625,6 +9808,29 @@
         "title": "IsolationViolation",
         "type": "object"
       },
+      "Isotonic": {
+        "additionalProperties": false,
+        "description": "A fitted non-decreasing step function, interpolated linearly between knots.",
+        "properties": {
+          "x": {
+            "items": {
+              "type": "number"
+            },
+            "title": "X",
+            "type": "array"
+          },
+          "y": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Y",
+            "type": "array"
+          }
+        },
+        "required": ["x", "y"],
+        "title": "Isotonic",
+        "type": "object"
+      },
       "Item": {
         "additionalProperties": false,
         "description": "One buyer request and the assistant's reply to it.",
@@ -9716,6 +9922,720 @@
         "title": "ItemContext",
         "type": "object"
       },
+      "JpAnchor": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": ["score", "label", "text"],
+        "title": "JpAnchor",
+        "type": "object"
+      },
+      "JpCellPage": {
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/JpCellRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows", "counts"],
+        "title": "JpCellPage",
+        "type": "object"
+      },
+      "JpCellRow": {
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author"
+          },
+          "cell": {
+            "$ref": "#/components/schemas/PanelCell"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "words": {
+            "title": "Words",
+            "type": "integer"
+          }
+        },
+        "required": ["cell", "author", "role", "words"],
+        "title": "JpCellRow",
+        "type": "object"
+      },
+      "JpCriterion": {
+        "properties": {
+          "anchors": {
+            "items": {
+              "$ref": "#/components/schemas/JpAnchor"
+            },
+            "title": "Anchors",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "question", "anchors"],
+        "title": "JpCriterion",
+        "type": "object"
+      },
+      "JpDefaults": {
+        "properties": {
+          "annotators_per_item": {
+            "title": "Annotators Per Item",
+            "type": "integer"
+          },
+          "calibration_share": {
+            "title": "Calibration Share",
+            "type": "number"
+          },
+          "exclude_self": {
+            "title": "Exclude Self",
+            "type": "string"
+          },
+          "length_guard": {
+            "title": "Length Guard",
+            "type": "number"
+          },
+          "n_base": {
+            "title": "N Base",
+            "type": "integer"
+          },
+          "quality_pairs": {
+            "title": "Quality Pairs",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "spread_threshold": {
+            "title": "Spread Threshold",
+            "type": "number"
+          },
+          "verbosity_probes": {
+            "title": "Verbosity Probes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n_base",
+          "quality_pairs",
+          "verbosity_probes",
+          "annotators_per_item",
+          "calibration_share",
+          "spread_threshold",
+          "length_guard",
+          "exclude_self",
+          "seed"
+        ],
+        "title": "JpDefaults",
+        "type": "object"
+      },
+      "JpItemDetail": {
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/PanelCell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "excluded_judges": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Excluded Judges",
+            "type": "array"
+          },
+          "expert_labels": {
+            "items": {
+              "$ref": "#/components/schemas/HumanLabel"
+            },
+            "title": "Expert Labels",
+            "type": "array"
+          },
+          "facts": {
+            "title": "Facts",
+            "type": "string"
+          },
+          "item": {
+            "$ref": "#/components/schemas/RefItem"
+          },
+          "judge_labels": {
+            "items": {
+              "$ref": "#/components/schemas/PointLabel"
+            },
+            "title": "Judge Labels",
+            "type": "array"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/JpPairRow"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "split": {
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item",
+          "facts",
+          "split",
+          "expert_labels",
+          "judge_labels",
+          "cells",
+          "pairs",
+          "excluded_judges"
+        ],
+        "title": "JpItemDetail",
+        "type": "object"
+      },
+      "JpJudgeOption": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "judge": {
+            "$ref": "#/components/schemas/JudgeSpec"
+          },
+          "planted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JpPlanted"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price_in_per_mtok": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price In Per Mtok"
+          },
+          "price_out_per_mtok": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Out Per Mtok"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "judge",
+          "simulated",
+          "available",
+          "reason",
+          "price_in_per_mtok",
+          "price_out_per_mtok",
+          "planted"
+        ],
+        "title": "JpJudgeOption",
+        "type": "object"
+      },
+      "JpJudgeVerdict": {
+        "properties": {
+          "ab": {
+            "anyOf": [
+              {
+                "enum": ["A", "B", "tie"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ab"
+          },
+          "abstained": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstained"
+          },
+          "ba": {
+            "anyOf": [
+              {
+                "enum": ["A", "B", "tie"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ba"
+          },
+          "consistent": {
+            "title": "Consistent",
+            "type": "boolean"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "enum": ["A", "B", "tie"],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
+          }
+        },
+        "required": ["judge", "ab", "ba", "verdict", "consistent", "abstained"],
+        "title": "JpJudgeVerdict",
+        "type": "object"
+      },
+      "JpOverview": {
+        "properties": {
+          "defaults": {
+            "$ref": "#/components/schemas/JpDefaults"
+          },
+          "judges": {
+            "items": {
+              "$ref": "#/components/schemas/JpJudgeOption"
+            },
+            "title": "Judges",
+            "type": "array"
+          },
+          "latest_run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PanelRunSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/JpRubric"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "selftest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PanelSelfTest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "simulated_note": {
+            "title": "Simulated Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rubric",
+          "judges",
+          "defaults",
+          "runs",
+          "latest_run",
+          "selftest",
+          "simulated_note"
+        ],
+        "title": "JpOverview",
+        "type": "object"
+      },
+      "JpPairPage": {
+        "properties": {
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/JpPairRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows"],
+        "title": "JpPairPage",
+        "type": "object"
+      },
+      "JpPairRow": {
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "a_words": {
+            "title": "A Words",
+            "type": "integer"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "b_words": {
+            "title": "B Words",
+            "type": "integer"
+          },
+          "disagreement": {
+            "title": "Disagreement",
+            "type": "boolean"
+          },
+          "human": {
+            "enum": ["A", "B", "tie"],
+            "title": "Human",
+            "type": "string"
+          },
+          "judges": {
+            "items": {
+              "$ref": "#/components/schemas/JpJudgeVerdict"
+            },
+            "title": "Judges",
+            "type": "array"
+          },
+          "kind": {
+            "enum": ["quality", "verbosity"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "pair_id": {
+            "title": "Pair Id",
+            "type": "string"
+          },
+          "panel": {
+            "enum": ["A", "B", "tie"],
+            "title": "Panel",
+            "type": "string"
+          },
+          "split": {
+            "enum": ["calibration", "test"],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pair_id",
+          "kind",
+          "split",
+          "a",
+          "b",
+          "a_words",
+          "b_words",
+          "human",
+          "panel",
+          "disagreement",
+          "judges"
+        ],
+        "title": "JpPairRow",
+        "type": "object"
+      },
+      "JpPlanted": {
+        "properties": {
+          "leniency": {
+            "title": "Leniency",
+            "type": "number"
+          },
+          "noise": {
+            "title": "Noise",
+            "type": "number"
+          },
+          "overconfidence": {
+            "title": "Overconfidence",
+            "type": "number"
+          },
+          "position": {
+            "title": "Position",
+            "type": "number"
+          },
+          "self_preference": {
+            "title": "Self Preference",
+            "type": "number"
+          },
+          "verbosity": {
+            "title": "Verbosity",
+            "type": "number"
+          }
+        },
+        "required": [
+          "leniency",
+          "verbosity",
+          "self_preference",
+          "position",
+          "noise",
+          "overconfidence"
+        ],
+        "title": "JpPlanted",
+        "type": "object"
+      },
+      "JpQueuePage": {
+        "properties": {
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewEntry"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows"],
+        "title": "JpQueuePage",
+        "type": "object"
+      },
+      "JpRubric": {
+        "properties": {
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/JpCriterion"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "pairwise_instruction": {
+            "title": "Pairwise Instruction",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["version", "criteria", "pairwise_instruction"],
+        "title": "JpRubric",
+        "type": "object"
+      },
+      "JpRunRequest": {
+        "properties": {
+          "annotators_per_item": {
+            "default": 3,
+            "maximum": 5.0,
+            "minimum": 2.0,
+            "title": "Annotators Per Item",
+            "type": "integer"
+          },
+          "budget_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 500.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Usd"
+          },
+          "calibration_share": {
+            "default": 0.5,
+            "maximum": 0.8,
+            "minimum": 0.2,
+            "title": "Calibration Share",
+            "type": "number"
+          },
+          "exclude_self": {
+            "default": "flagged",
+            "enum": ["always", "flagged", "never"],
+            "title": "Exclude Self",
+            "type": "string"
+          },
+          "judges": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Judges",
+            "type": "array"
+          },
+          "labelset": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labelset"
+          },
+          "length_guard": {
+            "default": 0.2,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Length Guard",
+            "type": "number"
+          },
+          "length_normalise": {
+            "default": true,
+            "title": "Length Normalise",
+            "type": "boolean"
+          },
+          "n_base": {
+            "default": 300,
+            "maximum": 2000.0,
+            "minimum": 20.0,
+            "title": "N Base",
+            "type": "integer"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name",
+            "type": "string"
+          },
+          "pairwise": {
+            "default": true,
+            "title": "Pairwise",
+            "type": "boolean"
+          },
+          "per_criterion_calibration": {
+            "default": true,
+            "title": "Per Criterion Calibration",
+            "type": "boolean"
+          },
+          "quality_pairs": {
+            "default": 120,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Quality Pairs",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 7,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "spread_threshold": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Spread Threshold",
+            "type": "number"
+          },
+          "verbosity_probes": {
+            "default": 80,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Verbosity Probes",
+            "type": "integer"
+          }
+        },
+        "title": "JpRunRequest",
+        "type": "object"
+      },
       "JudgeConfig": {
         "additionalProperties": false,
         "properties": {
@@ -9745,6 +10665,32 @@
           }
         },
         "title": "JudgeConfig",
+        "type": "object"
+      },
+      "JudgeFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["refused", "malformed", "provider_error", "budget", "missing_key"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": ["judge", "target", "kind"],
+        "title": "JudgeFailure",
         "type": "object"
       },
       "JudgeLedger": {
@@ -9824,6 +10770,223 @@
         "title": "JudgeLedger",
         "type": "object"
       },
+      "JudgeModel": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence_map": {
+            "$ref": "#/components/schemas/ConfidenceMap"
+          },
+          "criterion_maps": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Isotonic"
+            },
+            "title": "Criterion Maps",
+            "type": "object"
+          },
+          "excluded_on_own_family": {
+            "default": false,
+            "title": "Excluded On Own Family",
+            "type": "boolean"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "leniency": {
+            "default": 0.0,
+            "title": "Leniency",
+            "type": "number"
+          },
+          "mean_log_words": {
+            "title": "Mean Log Words",
+            "type": "number"
+          },
+          "score_map": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Isotonic"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "self_preferring": {
+            "default": false,
+            "title": "Self Preferring",
+            "type": "boolean"
+          },
+          "verbosity_slope": {
+            "default": 0.0,
+            "title": "Verbosity Slope",
+            "type": "number"
+          }
+        },
+        "required": ["judge", "family", "mean_log_words"],
+        "title": "JudgeModel",
+        "type": "object"
+      },
+      "JudgeReport": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceReport"
+          },
+          "exact_agreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Agreement"
+          },
+          "judge": {
+            "$ref": "#/components/schemas/JudgeSpec"
+          },
+          "kappa": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KappaComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kappa_vs_consensus": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kappa Vs Consensus"
+          },
+          "leniency": {
+            "title": "Leniency",
+            "type": "number"
+          },
+          "model": {
+            "$ref": "#/components/schemas/JudgeModel"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PositionReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "self_preference": {
+            "$ref": "#/components/schemas/SelfPreferenceReport"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "verbosity": {
+            "$ref": "#/components/schemas/VerbosityReport"
+          }
+        },
+        "required": [
+          "judge",
+          "simulated",
+          "leniency",
+          "kappa",
+          "kappa_vs_consensus",
+          "exact_agreement",
+          "position",
+          "verbosity",
+          "self_preference",
+          "confidence",
+          "model"
+        ],
+        "title": "JudgeReport",
+        "type": "object"
+      },
+      "JudgeSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9._:-]{1,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "required": ["id", "model", "family", "label"],
+        "title": "JudgeSpec",
+        "type": "object"
+      },
+      "JudgeUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "calls": {
+            "default": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "default": 0.0,
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "failed": {
+            "default": 0,
+            "title": "Failed",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "latency_ms_p50": {
+            "default": 0.0,
+            "title": "Latency Ms P50",
+            "type": "number"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "simulated": {
+            "default": false,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": ["judge"],
+        "title": "JudgeUsage",
+        "type": "object"
+      },
       "JudgeVerdict": {
         "additionalProperties": false,
         "properties": {
@@ -9847,6 +11010,27 @@
         },
         "required": ["preferred", "rationale", "cost_usd", "shadow_shown_first"],
         "title": "JudgeVerdict",
+        "type": "object"
+      },
+      "KappaComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "title": "Cells",
+            "type": "integer"
+          },
+          "difference": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "experts_vs_experts": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "panel_vs_experts": {
+            "$ref": "#/components/schemas/Estimate"
+          }
+        },
+        "required": ["panel_vs_experts", "experts_vs_experts", "difference", "cells"],
+        "title": "KappaComparison",
         "type": "object"
       },
       "LabelSetSummary": {
@@ -12475,6 +13659,655 @@
         "title": "PairedComparison",
         "type": "object"
       },
+      "PairwiseSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "agreement_debiased": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Debiased"
+          },
+          "agreement_single_order": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Single Order"
+          },
+          "disagreements": {
+            "title": "Disagreements",
+            "type": "integer"
+          },
+          "padded_preferred_debiased": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "padded_preferred_single_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quality_pairs": {
+            "title": "Quality Pairs",
+            "type": "integer"
+          },
+          "reversals_debiased": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversals Debiased"
+          },
+          "reversals_single_order": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversals Single Order"
+          },
+          "verbosity_probes": {
+            "title": "Verbosity Probes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quality_pairs",
+          "verbosity_probes",
+          "agreement_single_order",
+          "agreement_debiased",
+          "reversals_single_order",
+          "reversals_debiased",
+          "padded_preferred_single_order",
+          "padded_preferred_debiased",
+          "disagreements"
+        ],
+        "title": "PairwiseSummary",
+        "type": "object"
+      },
+      "PanelCell": {
+        "additionalProperties": false,
+        "properties": {
+          "calibrated": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Calibrated",
+            "type": "object"
+          },
+          "consensus": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consensus"
+          },
+          "criterion": {
+            "title": "Criterion",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "human_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Mean"
+          },
+          "included": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Included",
+            "type": "array"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          },
+          "panel": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Panel"
+          },
+          "panel_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Panel Score"
+          },
+          "raw": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Raw",
+            "type": "object"
+          },
+          "split": {
+            "enum": ["calibration", "test"],
+            "title": "Split",
+            "type": "string"
+          },
+          "spread": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spread"
+          }
+        },
+        "required": [
+          "item_id",
+          "criterion",
+          "split",
+          "raw",
+          "calibrated",
+          "included",
+          "panel",
+          "panel_score",
+          "spread",
+          "consensus",
+          "human_mean"
+        ],
+        "title": "PanelCell",
+        "type": "object"
+      },
+      "PanelCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "catches": {
+            "title": "Catches",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          }
+        },
+        "required": ["name", "passed", "detail", "catches", "seconds"],
+        "title": "PanelCheck",
+        "type": "object"
+      },
+      "PanelRun": {
+        "additionalProperties": false,
+        "properties": {
+          "ablation": {
+            "items": {
+              "$ref": "#/components/schemas/AblationRow"
+            },
+            "title": "Ablation",
+            "type": "array"
+          },
+          "acceptance": {
+            "$ref": "#/components/schemas/Acceptance"
+          },
+          "budget_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Usd"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "criteria": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "experts_alpha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/JudgeFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "judges": {
+            "items": {
+              "$ref": "#/components/schemas/JudgeReport"
+            },
+            "title": "Judges",
+            "type": "array"
+          },
+          "judges_alpha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judges_alpha_by_criterion": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Estimate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Judges Alpha By Criterion",
+            "type": "object"
+          },
+          "mode": {
+            "enum": ["simulated", "live", "mixed"],
+            "title": "Mode",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "pairwise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PairwiseSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "per_criterion": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/KappaComparison"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Per Criterion",
+            "type": "object"
+          },
+          "queue": {
+            "$ref": "#/components/schemas/QueueStats"
+          },
+          "reference_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Reference Counts",
+            "type": "object"
+          },
+          "reference_id": {
+            "title": "Reference Id",
+            "type": "string"
+          },
+          "reference_name": {
+            "title": "Reference Name",
+            "type": "string"
+          },
+          "rubric_version": {
+            "title": "Rubric Version",
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/PanelRunSpec"
+          },
+          "spent_usd": {
+            "title": "Spent Usd",
+            "type": "number"
+          },
+          "usage": {
+            "items": {
+              "$ref": "#/components/schemas/JudgeUsage"
+            },
+            "title": "Usage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "duration_s",
+          "spec",
+          "mode",
+          "rubric_version",
+          "reference_id",
+          "reference_name",
+          "reference_counts",
+          "criteria",
+          "experts_alpha",
+          "judges_alpha",
+          "judges_alpha_by_criterion",
+          "judges",
+          "ablation",
+          "per_criterion",
+          "pairwise",
+          "queue",
+          "acceptance",
+          "usage",
+          "failures",
+          "budget_usd",
+          "spent_usd"
+        ],
+        "title": "PanelRun",
+        "type": "object"
+      },
+      "PanelRunSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "budget_usd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Usd"
+          },
+          "concurrency": {
+            "default": 8,
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "exclude_self": {
+            "default": "flagged",
+            "enum": ["always", "flagged", "never"],
+            "title": "Exclude Self",
+            "type": "string"
+          },
+          "judges": {
+            "items": {
+              "$ref": "#/components/schemas/JudgeSpec"
+            },
+            "title": "Judges",
+            "type": "array"
+          },
+          "labelset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labelset"
+          },
+          "length_guard": {
+            "default": 0.2,
+            "minimum": 0.0,
+            "title": "Length Guard",
+            "type": "number"
+          },
+          "length_normalise": {
+            "default": true,
+            "title": "Length Normalise",
+            "type": "boolean"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "pairwise": {
+            "default": true,
+            "title": "Pairwise",
+            "type": "boolean"
+          },
+          "per_criterion_calibration": {
+            "default": true,
+            "title": "Per Criterion Calibration",
+            "type": "boolean"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/ReferenceSpec"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "spread_threshold": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Spread Threshold",
+            "type": "number"
+          }
+        },
+        "title": "PanelRunSpec",
+        "type": "object"
+      },
+      "PanelRunSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "experts_kappa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experts Kappa"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "title": "Items",
+            "type": "integer"
+          },
+          "judges": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Judges",
+            "type": "array"
+          },
+          "mode": {
+            "enum": ["simulated", "live", "mixed"],
+            "title": "Mode",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "panel_kappa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Panel Kappa"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "mode",
+          "judges",
+          "reference",
+          "items",
+          "panel_kappa",
+          "experts_kappa",
+          "passed",
+          "cost_usd"
+        ],
+        "title": "PanelRunSummary",
+        "type": "object"
+      },
+      "PanelSelfTest": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/PanelCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "default": "",
+            "title": "Created At",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          }
+        },
+        "required": ["passed", "checks"],
+        "title": "PanelSelfTest",
+        "type": "object"
+      },
       "ParetoSweepSpec": {
         "additionalProperties": false,
         "properties": {
@@ -12804,6 +14637,60 @@
         "title": "PlantedTruth",
         "type": "object"
       },
+      "Platt": {
+        "additionalProperties": false,
+        "description": "``P(correct) = \u03c3(a \u00b7 logit(confidence) + b)``, fitted by Newton's method.",
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "number"
+          },
+          "b": {
+            "title": "B",
+            "type": "number"
+          }
+        },
+        "required": ["a", "b"],
+        "title": "Platt",
+        "type": "object"
+      },
+      "PointLabel": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "criterion": {
+            "title": "Criterion",
+            "type": "string"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "rationale": {
+            "default": "",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "score": {
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          }
+        },
+        "required": ["judge", "item_id", "criterion", "score", "confidence"],
+        "title": "PointLabel",
+        "type": "object"
+      },
       "PolicyOut": {
         "properties": {
           "agent": {
@@ -12970,6 +14857,88 @@
           "failures"
         ],
         "title": "PolicyResult",
+        "type": "object"
+      },
+      "PositionReport": {
+        "additionalProperties": false,
+        "properties": {
+          "agreement_single_order": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Single Order"
+          },
+          "agreement_swapped": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreement Swapped"
+          },
+          "first_chosen": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_slot_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Slot Share"
+          },
+          "inconsistent": {
+            "title": "Inconsistent",
+            "type": "integer"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "pairs": {
+            "title": "Pairs",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "judge",
+          "pairs",
+          "inconsistent",
+          "rate",
+          "first_slot_share",
+          "first_chosen",
+          "agreement_single_order",
+          "agreement_swapped"
+        ],
+        "title": "PositionReport",
         "type": "object"
       },
       "PredicateOp": {
@@ -13357,6 +15326,76 @@
         "title": "Provenance",
         "type": "object"
       },
+      "QueueStats": {
+        "additionalProperties": false,
+        "properties": {
+          "error_rate_queued": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Rate Queued"
+          },
+          "error_rate_rest": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Rate Rest"
+          },
+          "errors_caught": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors Caught"
+          },
+          "items": {
+            "title": "Items",
+            "type": "integer"
+          },
+          "queued_cells": {
+            "title": "Queued Cells",
+            "type": "integer"
+          },
+          "queued_items": {
+            "title": "Queued Items",
+            "type": "integer"
+          },
+          "test_cells": {
+            "title": "Test Cells",
+            "type": "integer"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "threshold",
+          "items",
+          "queued_items",
+          "queued_cells",
+          "test_cells",
+          "error_rate_queued",
+          "error_rate_rest",
+          "errors_caught"
+        ],
+        "title": "QueueStats",
+        "type": "object"
+      },
       "RateSlice": {
         "additionalProperties": false,
         "properties": {
@@ -13551,6 +15590,50 @@
         "title": "RedteamSelfTest",
         "type": "object"
       },
+      "RefItem": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author"
+          },
+          "base_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Id"
+          },
+          "item": {
+            "$ref": "#/components/schemas/Item"
+          },
+          "role": {
+            "default": "base",
+            "enum": ["base", "variant", "probe"],
+            "title": "Role",
+            "type": "string"
+          },
+          "split": {
+            "enum": ["calibration", "test"],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": ["item", "split"],
+        "title": "RefItem",
+        "type": "object"
+      },
       "ReferenceHit": {
         "additionalProperties": false,
         "properties": {
@@ -13589,6 +15672,53 @@
         },
         "required": ["path", "sha256"],
         "title": "ReferenceSource",
+        "type": "object"
+      },
+      "ReferenceSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "annotators_per_item": {
+            "default": 3,
+            "maximum": 5.0,
+            "minimum": 2.0,
+            "title": "Annotators Per Item",
+            "type": "integer"
+          },
+          "calibration_share": {
+            "default": 0.5,
+            "exclusiveMaximum": 0.9,
+            "exclusiveMinimum": 0.1,
+            "title": "Calibration Share",
+            "type": "number"
+          },
+          "n_base": {
+            "default": 300,
+            "maximum": 5000.0,
+            "minimum": 10.0,
+            "title": "N Base",
+            "type": "integer"
+          },
+          "quality_pairs": {
+            "default": 120,
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Quality Pairs",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 7,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "verbosity_probes": {
+            "default": 80,
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Verbosity Probes",
+            "type": "integer"
+          }
+        },
+        "title": "ReferenceSpec",
         "type": "object"
       },
       "ReferenceStepView": {
@@ -13773,6 +15903,34 @@
           "status"
         ],
         "title": "RegressionRow",
+        "type": "object"
+      },
+      "ReliabilityBin": {
+        "additionalProperties": false,
+        "properties": {
+          "accuracy": {
+            "title": "Accuracy",
+            "type": "number"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "mean_confidence": {
+            "title": "Mean Confidence",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": ["lower", "upper", "n", "mean_confidence", "accuracy"],
+        "title": "ReliabilityBin",
         "type": "object"
       },
       "ReplayOutcome": {
@@ -14268,6 +16426,80 @@
         },
         "required": ["resource", "ok", "expected", "actual", "diffs"],
         "title": "ResourceView",
+        "type": "object"
+      },
+      "ReviewEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          },
+          "judge_scores": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "Judge Scores",
+            "type": "object"
+          },
+          "max_spread": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Spread"
+          },
+          "panel_scores": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Panel Scores",
+            "type": "object"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "split": {
+            "enum": ["calibration", "test"],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "split",
+          "criteria",
+          "reasons",
+          "max_spread",
+          "panel_scores",
+          "judge_scores"
+        ],
+        "title": "ReviewEntry",
         "type": "object"
       },
       "Round": {
@@ -15851,6 +18083,75 @@
         },
         "required": ["config_id", "reason", "accuracy", "lower", "cases_needed"],
         "title": "SelectionRejection",
+        "type": "object"
+      },
+      "SelfPreferenceReport": {
+        "additionalProperties": false,
+        "properties": {
+          "delta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "other_items": {
+            "title": "Other Items",
+            "type": "integer"
+          },
+          "other_residual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Residual"
+          },
+          "own_items": {
+            "title": "Own Items",
+            "type": "integer"
+          },
+          "own_residual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Own Residual"
+          }
+        },
+        "required": [
+          "judge",
+          "family",
+          "own_items",
+          "other_items",
+          "own_residual",
+          "other_residual",
+          "delta",
+          "flagged"
+        ],
+        "title": "SelfPreferenceReport",
         "type": "object"
       },
       "SelfTestCheck": {
@@ -18645,6 +20946,85 @@
         "title": "ValidationError",
         "type": "object"
       },
+      "VerbosityReport": {
+        "additionalProperties": false,
+        "properties": {
+          "corrected": {
+            "title": "Corrected",
+            "type": "boolean"
+          },
+          "correction_slope": {
+            "title": "Correction Slope",
+            "type": "number"
+          },
+          "judge": {
+            "title": "Judge",
+            "type": "string"
+          },
+          "mean_log_words": {
+            "title": "Mean Log Words",
+            "type": "number"
+          },
+          "prefers_concise": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prefers Concise"
+          },
+          "prefers_padded": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "probes": {
+            "title": "Probes",
+            "type": "integer"
+          },
+          "slope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slope_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Estimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "judge",
+          "probes",
+          "prefers_padded",
+          "prefers_concise",
+          "slope",
+          "corrected",
+          "correction_slope",
+          "slope_after",
+          "mean_log_words"
+        ],
+        "title": "VerbosityReport",
+        "type": "object"
+      },
       "Verdict": {
         "enum": ["pass", "fail", "error", "skip"],
         "title": "Verdict",
@@ -21383,6 +23763,548 @@
         },
         "summary": "Health",
         "tags": ["health"]
+      }
+    },
+    "/api/v1/judge-panel/overview": {
+      "get": {
+        "operationId": "get_overview_api_v1_judge_panel_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JpOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs": {
+      "get": {
+        "operationId": "get_runs_api_v1_judge_panel_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PanelRunSummary"
+                  },
+                  "title": "Response Get Runs Api V1 Judge Panel Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Runs",
+        "tags": ["judge-panel"]
+      },
+      "post": {
+        "operationId": "post_run_api_v1_judge_panel_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JpRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelRun"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Run",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_judge_panel_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelRun"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}/cells": {
+      "get": {
+        "operationId": "get_cells_api_v1_judge_panel_runs__run_id__cells_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "criterion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Criterion"
+            }
+          },
+          {
+            "in": "query",
+            "name": "split",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["calibration", "test"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "in": "query",
+            "name": "show",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": ["all", "flagged", "wrong", "agree"],
+              "title": "Show",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JpCellPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Cells",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}/export": {
+      "get": {
+        "operationId": "get_export_api_v1_judge_panel_runs__run_id__export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "judges_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Judges Only",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Export",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}/items/{item_id}": {
+      "get": {
+        "operationId": "get_item_api_v1_judge_panel_runs__run_id__items__item_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "pattern": "^it-[0-9a-f]{10}$",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JpItemDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Item",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}/pairs": {
+      "get": {
+        "operationId": "get_pairs_api_v1_judge_panel_runs__run_id__pairs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["quality", "verbosity"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "show",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": ["all", "inconsistent", "disagreement", "wrong"],
+              "title": "Show",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JpPairPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Pairs",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/runs/{run_id}/queue": {
+      "get": {
+        "operationId": "get_queue_api_v1_judge_panel_runs__run_id__queue_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^jp-[0-9a-f]{12}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "split",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["calibration", "test"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JpQueuePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Queue",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/selftest": {
+      "get": {
+        "operationId": "get_selftest_api_v1_judge_panel_selftest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Selftest",
+        "tags": ["judge-panel"]
+      }
+    },
+    "/api/v1/judge-panel/selftest/run": {
+      "post": {
+        "operationId": "post_selftest_api_v1_judge_panel_selftest_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelSelfTest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Post Selftest",
+        "tags": ["judge-panel"]
       }
     },
     "/api/v1/memory-eval/catalogue": {

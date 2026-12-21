@@ -37,6 +37,13 @@ _PRICES: dict[str, Price] = {
     "claude-sonnet-5-5": Price.standard(2.00, 10.00, cache_read=0.10),
     "claude-sonnet-5": Price.standard(2.00, 10.00),
     "claude-haiku-5-5": Price.standard(0.10, 0.50),
+    # Other vendors' list prices, from their pricing pages (checked 2026-12-19).
+    # OpenAI does not state a cached-input price for this model on its models
+    # page, so cached input is priced at the full input rate: budgets may
+    # overstate spend, never understate it.
+    "gpt-6.3-astra": Price(input=8.00, output=40.00, cache_read=8.00, cache_write=8.00),
+    # Gemini caching is implicit (no write charge).
+    "gemini-4-carbon": Price(input=4.00, output=20.00, cache_read=0.20, cache_write=4.00),
     # Offline fake models used in tests and demos.
     "fake-large": Price.standard(4.00, 20.00),
     "fake-small": Price.standard(0.10, 0.50),

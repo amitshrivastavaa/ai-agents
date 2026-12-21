@@ -1,15 +1,20 @@
 [project]
 name = "judge-panel"
 version = "0.1.0"
-description = "Agent Eval Platform — Project 03."
+description = "Agent Eval Platform — Project 03: calibrated multi-vendor LLM judge panel."
 requires-python = ">=3.12"
-dependencies = ["evalkit"]
+dependencies = [
+    "evalkit[anthropic,openai,google]",
+    "disagreement-miner",
+    "numpy>=2.1",
+]
 
 [project.scripts]
 judge-panel = "judge_panel.cli:main"
 
 [tool.uv.sources]
 evalkit = { workspace = true }
+disagreement-miner = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.26"]

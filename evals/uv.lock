@@ -1356,11 +1356,17 @@ name = "judge-panel"
 version = "0.1.0"
 source = { editable = "projects/p03-judge-panel" }
 dependencies = [
-    { name = "evalkit" },
+    { name = "disagreement-miner" },
+    { name = "evalkit", extra = ["anthropic", "google", "openai"] },
+    { name = "numpy" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "evalkit", editable = "packages/evalkit" }]
+requires-dist = [
+    { name = "disagreement-miner", editable = "projects/p08-disagreement-miner" },
+    { name = "evalkit", extras = ["anthropic", "openai", "google"], editable = "packages/evalkit" },
+    { name = "numpy", specifier = ">=2.1" },
+]
 
 [[package]]
 name = "kiwisolver"

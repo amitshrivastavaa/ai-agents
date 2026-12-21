@@ -56,6 +56,7 @@ ignore = ["S101"]  # asserts are fine; tests and invariants use them
 # κ and α are the standard notation for agreement statistics.
 "projects/p08-disagreement-miner/**" = ["RUF001", "RUF002", "RUF003"]
 "projects/p10-shadow-eval/**" = ["RUF001", "RUF002", "RUF003"]  # statistical notation (α, λ)
+"projects/p03-judge-panel/**" = ["RUF001", "RUF002", "RUF003"]  # statistical notation (κ, α)
 
 [tool.ruff.lint.isort]
 known-first-party = [

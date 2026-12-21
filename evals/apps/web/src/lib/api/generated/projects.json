@@ -22,16 +22,19 @@
   {
     "build": "Three frontier-model judges grade outputs, flag disagreements and mitigate verbosity and positional bias.",
     "key_metrics": [
+      "panel_vs_expert_kappa",
+      "expert_vs_expert_kappa",
       "krippendorff_alpha",
-      "human_agreement_kappa",
       "position_bias",
-      "verbosity_bias"
+      "verbosity_slope",
+      "self_preference",
+      "expected_calibration_error"
     ],
     "number": 3,
     "package": "judge_panel",
     "shows": "Turns stochastic LLMs into calibrated proxies for human domain experts.",
     "slug": "judge-panel",
-    "status": "planned",
+    "status": "ready",
     "title": "Calibrated LLM-as-a-Judge Pipeline"
   },
   {

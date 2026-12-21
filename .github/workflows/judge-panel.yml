@@ -1,0 +1,70 @@
+name: judge-panel
+
+# Project 03: run the planted-truth self-test (calibrators, position, verbosity and
+# self-preference bias found blind, leniency and confidence calibrated, every
+# disagreement routed to review, the calibrated panel reaching the experts' κ,
+# determinism, the live spend cap, live reply parsing, export to Project 08), then
+# run the default panel and require it to pass acceptance.
+# Offline: simulated judges with planted biases and simulated expert labels,
+# labelled as such; no API key is needed or used.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p03-judge-panel/**"
+      - "evals/projects/p08-disagreement-miner/**"
+      - ".github/workflows/judge-panel.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: judge-panel-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  panel:
+    name: Self-test + panel acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/judge-panel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Self-test (12 planted-truth checks)
+        run: uv run judge-panel selftest
+      - name: Default panel (must pass acceptance)
+        run: |
+          set +e
+          uv run judge-panel run --save > "$RUNNER_TEMP/panel.txt"
+          code=$?
+          set -e
+          {
+            echo "## Judge panel — default run (offline, simulated judges and experts)"
+            echo '```'
+            cat "$RUNNER_TEMP/panel.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - name: Export labels for Project 08
+        run: |
+          id=$(head -n 1 "$RUNNER_TEMP/panel.txt" | cut -d ' ' -f 1)
+          uv run judge-panel export "$id" > "$RUNNER_TEMP/panel-labels.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judge-panel-labels
+          path: ${{ runner.temp }}/panel-labels.jsonl
+          if-no-files-found: ignore

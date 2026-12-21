@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from collections import Counter
 
+import pytest
+
 from disagreement_miner.catalogue import load
-from disagreement_miner.corpus import best_offer, eligible, generate
+from disagreement_miner.corpus import best_offer, eligible, generate, variant
 from disagreement_miner.features import SPECS, extract, recommended_supplier
 from disagreement_miner.schemas import Item
 
@@ -85,3 +87,18 @@ def test_context_features_are_none_without_context() -> None:
     # Without context only the catalogue's own suppliers are recognised.
     other = item.model_copy(update={"reply": "I recommend Medline at $4.20 a box."})
     assert extract(other)["makes_recommendation"] is False
+
+
+def test_variant_keeps_the_request_and_redraws_the_reply() -> None:
+    items = generate(40, 7)
+    changed = 0
+    for item in items:
+        other = variant(item, 8)
+        assert other.request == item.request
+        assert other.context == item.context
+        assert other.scenario == item.scenario
+        assert other == variant(item, 8)
+        changed += other.reply != item.reply
+    assert changed > 30
+    with pytest.raises(ValueError, match="generated item"):
+        variant(items[0].model_copy(update={"truth": {}}), 8)
