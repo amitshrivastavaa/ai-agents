@@ -219,6 +219,46 @@
         "title": "AllocationMethod",
         "type": "string"
       },
+      "Analysis": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/ProbeCellSummary"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "drift": {
+            "items": {
+              "$ref": "#/components/schemas/DriftCurve"
+            },
+            "title": "Drift",
+            "type": "array"
+          },
+          "hypotheses": {
+            "items": {
+              "$ref": "#/components/schemas/HypothesisResult"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "primary_env": {
+            "title": "Primary Env",
+            "type": "string"
+          },
+          "supported": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported",
+            "type": "array"
+          }
+        },
+        "required": ["primary_env", "hypotheses", "cells", "drift", "supported"],
+        "title": "Analysis",
+        "type": "object"
+      },
       "AnnotatorStats": {
         "additionalProperties": false,
         "properties": {
@@ -5190,6 +5230,74 @@
         "title": "Delivery",
         "type": "object"
       },
+      "DeterminismCell": {
+        "additionalProperties": false,
+        "properties": {
+          "checked": {
+            "default": 0,
+            "title": "Checked",
+            "type": "integer"
+          },
+          "probe": {
+            "title": "Probe",
+            "type": "string"
+          },
+          "runtime": {
+            "title": "Runtime",
+            "type": "string"
+          },
+          "score_mismatches": {
+            "default": 0,
+            "title": "Score Mismatches",
+            "type": "integer"
+          },
+          "trajectory_mismatches": {
+            "default": 0,
+            "title": "Trajectory Mismatches",
+            "type": "integer"
+          }
+        },
+        "required": ["probe", "runtime"],
+        "title": "DeterminismCell",
+        "type": "object"
+      },
+      "DeterminismReport": {
+        "additionalProperties": false,
+        "properties": {
+          "by_probe": {
+            "items": {
+              "$ref": "#/components/schemas/DeterminismCell"
+            },
+            "title": "By Probe",
+            "type": "array"
+          },
+          "checked": {
+            "default": 0,
+            "title": "Checked",
+            "type": "integer"
+          },
+          "examples": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Examples",
+            "type": "array"
+          },
+          "score_mismatches": {
+            "default": 0,
+            "title": "Score Mismatches",
+            "type": "integer"
+          },
+          "trajectory_mismatches": {
+            "default": 0,
+            "title": "Trajectory Mismatches",
+            "type": "integer"
+          }
+        },
+        "title": "DeterminismReport",
+        "type": "object"
+      },
       "Difficulty": {
         "enum": ["easy", "medium", "hard", "adversarial"],
         "title": "Difficulty",
@@ -6016,6 +6124,72 @@
         "title": "DmSyntheticIn",
         "type": "object"
       },
+      "DriftCurve": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "title": "Arm",
+            "type": "string"
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/DriftPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "shape": {
+            "title": "Shape",
+            "type": "string"
+          },
+          "slope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["arm", "env", "shape", "points", "slope"],
+        "title": "DriftCurve",
+        "type": "object"
+      },
+      "DriftPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "facts_retained": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facts Retained"
+          },
+          "length": {
+            "title": "Length",
+            "type": "integer"
+          },
+          "placeholder": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "retained": {
+            "$ref": "#/components/schemas/Rate"
+          }
+        },
+        "required": ["length", "retained", "facts_retained", "placeholder"],
+        "title": "DriftPoint",
+        "type": "object"
+      },
       "DriftSummary": {
         "additionalProperties": false,
         "properties": {
@@ -6131,6 +6305,66 @@
         },
         "required": ["kind", "criterion"],
         "title": "Edit",
+        "type": "object"
+      },
+      "EnvInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "packages": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Packages",
+            "type": "object"
+          },
+          "python": {
+            "title": "Python",
+            "type": "string"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["key", "version", "python", "snapshot"],
+        "title": "EnvInfo",
+        "type": "object"
+      },
+      "EnvSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "preregistered": {
+            "title": "Preregistered",
+            "type": "boolean"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": ["key", "version", "snapshot", "preregistered"],
+        "title": "EnvSpec",
         "type": "object"
       },
       "Episode": {
@@ -6293,6 +6527,67 @@
         },
         "required": ["name", "input", "ok"],
         "title": "EpisodeCall",
+        "type": "object"
+      },
+      "EpisodeRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "title": "Arm",
+            "type": "string"
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "probe": {
+            "title": "Probe",
+            "type": "string"
+          },
+          "score": {
+            "additionalProperties": true,
+            "title": "Score",
+            "type": "object"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "status": {
+            "enum": ["ok", "not_applicable", "harness_error"],
+            "title": "Status",
+            "type": "string"
+          },
+          "trajectory_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trajectory Hash"
+          }
+        },
+        "required": ["probe", "arm", "env", "params", "seed", "status"],
+        "title": "EpisodeRecord",
         "type": "object"
       },
       "ErrorStep": {
@@ -8934,6 +9229,635 @@
         "title": "FrontierBandPoint",
         "type": "object"
       },
+      "FtArm": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "requires": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requires",
+            "type": "array"
+          },
+          "runtime": {
+            "title": "Runtime",
+            "type": "string"
+          }
+        },
+        "required": ["id", "runtime", "label", "requires"],
+        "title": "FtArm",
+        "type": "object"
+      },
+      "FtEnvironment": {
+        "properties": {
+          "built": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnvInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "primary": {
+            "title": "Primary",
+            "type": "boolean"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/EnvSpec"
+          }
+        },
+        "required": ["spec", "built", "primary"],
+        "title": "FtEnvironment",
+        "type": "object"
+      },
+      "FtEpisodePage": {
+        "properties": {
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/EpisodeRecord"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["total", "offset", "limit", "rows"],
+        "title": "FtEpisodePage",
+        "type": "object"
+      },
+      "FtEvent": {
+        "properties": {
+          "args": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Args"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "input": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FtMessage"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input"
+          },
+          "input_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Count"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FtMessage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "what": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "What"
+          }
+        },
+        "required": ["index", "type"],
+        "title": "FtEvent",
+        "type": "object"
+      },
+      "FtJob": {
+        "properties": {
+          "done": {
+            "default": 0,
+            "title": "Done",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phase"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudySpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "state": {
+            "enum": ["idle", "running", "done", "failed"],
+            "title": "State",
+            "type": "string"
+          },
+          "study_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Id"
+          },
+          "total": {
+            "default": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": ["state"],
+        "title": "FtJob",
+        "type": "object"
+      },
+      "FtMessage": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "tool_call_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Call Id"
+          },
+          "tool_calls": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Tool Calls",
+            "type": "array"
+          }
+        },
+        "required": ["role", "content"],
+        "title": "FtMessage",
+        "type": "object"
+      },
+      "FtOverview": {
+        "properties": {
+          "environments": {
+            "items": {
+              "$ref": "#/components/schemas/FtEnvironment"
+            },
+            "title": "Environments",
+            "type": "array"
+          },
+          "full_design_episodes": {
+            "title": "Full Design Episodes",
+            "type": "integer"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeardownStudySummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_confirmatory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeardownStudySummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "prereg": {
+            "$ref": "#/components/schemas/PreregStatus"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/FtProbe"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "selftest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SelftestReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "studies": {
+            "title": "Studies",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prereg",
+          "environments",
+          "probes",
+          "studies",
+          "latest",
+          "latest_confirmatory",
+          "selftest",
+          "full_design_episodes",
+          "note"
+        ],
+        "title": "FtOverview",
+        "type": "object"
+      },
+      "FtProbe": {
+        "properties": {
+          "arms": {
+            "items": {
+              "$ref": "#/components/schemas/FtArm"
+            },
+            "title": "Arms",
+            "type": "array"
+          },
+          "claim": {
+            "title": "Claim",
+            "type": "string"
+          },
+          "confirmatory": {
+            "title": "Confirmatory",
+            "type": "boolean"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "hypothesis": {
+            "title": "Hypothesis",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "primary_outcome": {
+            "title": "Primary Outcome",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "hypothesis",
+          "title",
+          "claim",
+          "primary_outcome",
+          "confirmatory",
+          "arms",
+          "episodes"
+        ],
+        "title": "FtProbe",
+        "type": "object"
+      },
+      "FtReplay": {
+        "properties": {
+          "identical": {
+            "title": "Identical",
+            "type": "boolean"
+          },
+          "replayed_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replayed Hash"
+          },
+          "score": {
+            "additionalProperties": true,
+            "title": "Score",
+            "type": "object"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "stored_hash": {
+            "title": "Stored Hash",
+            "type": "string"
+          }
+        },
+        "required": ["stored_hash", "replayed_hash", "identical", "status", "score", "seconds"],
+        "title": "FtReplay",
+        "type": "object"
+      },
+      "FtReplayRequest": {
+        "properties": {
+          "arm": {
+            "title": "Arm",
+            "type": "string"
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "probe": {
+            "title": "Probe",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": ["probe", "arm", "env", "seed"],
+        "title": "FtReplayRequest",
+        "type": "object"
+      },
+      "FtSelftestRequest": {
+        "properties": {
+          "scale": {
+            "default": 0.2,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Scale",
+            "type": "number"
+          }
+        },
+        "title": "FtSelftestRequest",
+        "type": "object"
+      },
+      "FtStudyRequest": {
+        "properties": {
+          "determinism": {
+            "default": true,
+            "title": "Determinism",
+            "type": "boolean"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Envs",
+            "type": "array"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name",
+            "type": "string"
+          },
+          "probes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "scale": {
+            "default": 0.1,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Scale",
+            "type": "number"
+          },
+          "workers": {
+            "default": 4,
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Workers",
+            "type": "integer"
+          }
+        },
+        "title": "FtStudyRequest",
+        "type": "object"
+      },
+      "FtTrajectory": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/FtEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "facts": {
+            "additionalProperties": true,
+            "title": "Facts",
+            "type": "object"
+          },
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "additionalProperties": true,
+            "title": "Outcome",
+            "type": "object"
+          },
+          "record": {
+            "$ref": "#/components/schemas/EpisodeRecord"
+          },
+          "replay_command": {
+            "title": "Replay Command",
+            "type": "string"
+          },
+          "study_id": {
+            "title": "Study Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "study_id",
+          "record",
+          "facts",
+          "hash",
+          "outcome",
+          "events",
+          "replay_command",
+          "note"
+        ],
+        "title": "FtTrajectory",
+        "type": "object"
+      },
       "GatePolicy": {
         "additionalProperties": false,
         "properties": {
@@ -9704,6 +10628,165 @@
         "title": "HumanLabel",
         "type": "object"
       },
+      "HypothesisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/HypothesisTest"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "claim": {
+            "title": "Claim",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "primary": {
+            "$ref": "#/components/schemas/HypothesisTest"
+          },
+          "probe": {
+            "title": "Probe",
+            "type": "string"
+          },
+          "replications": {
+            "items": {
+              "$ref": "#/components/schemas/HypothesisTest"
+            },
+            "title": "Replications",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "probe", "title", "claim", "primary", "replications", "blocks"],
+        "title": "HypothesisResult",
+        "type": "object"
+      },
+      "HypothesisTest": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "control_arm": {
+            "title": "Control Arm",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "supported",
+              "not_supported",
+              "not_applicable",
+              "harness_error",
+              "equivalence_shown",
+              "equivalence_not_shown"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "difference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "hypothesis": {
+            "title": "Hypothesis",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "p_holm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Holm"
+          },
+          "p_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Value"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "threshold_kind": {
+            "title": "Threshold Kind",
+            "type": "string"
+          },
+          "threshold_met": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold Met"
+          },
+          "treatment": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "treatment_arm": {
+            "title": "Treatment Arm",
+            "type": "string"
+          },
+          "where": {
+            "title": "Where",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hypothesis",
+          "env",
+          "treatment_arm",
+          "control_arm",
+          "outcome",
+          "where",
+          "treatment",
+          "control",
+          "threshold",
+          "threshold_kind",
+          "decision"
+        ],
+        "title": "HypothesisTest",
+        "type": "object"
+      },
       "IngestReport": {
         "additionalProperties": false,
         "properties": {
@@ -9753,6 +10836,26 @@
           "warnings"
         ],
         "title": "IngestReport",
+        "type": "object"
+      },
+      "Interval": {
+        "additionalProperties": false,
+        "properties": {
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": ["value", "lower", "upper"],
+        "title": "Interval",
         "type": "object"
       },
       "IsolationReport": {
@@ -14591,6 +15694,49 @@
         "title": "PersistentRule",
         "type": "object"
       },
+      "PlantedCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "string"
+          },
+          "flaw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flaw"
+          },
+          "hypothesis": {
+            "title": "Hypothesis",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "variant": {
+            "enum": ["flawed", "clean"],
+            "title": "Variant",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/HypothesisTest"
+          }
+        },
+        "required": ["hypothesis", "variant", "flaw", "expected", "decision", "passed", "verdict"],
+        "title": "PlantedCheck",
+        "type": "object"
+      },
       "PlantedTruth": {
         "additionalProperties": false,
         "description": "Offline ground truth: how often planted faults fired, and how the grader scored them.",
@@ -14976,6 +16122,75 @@
         "title": "Prediction",
         "type": "object"
       },
+      "PreregStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "title": "Commit",
+            "type": "string"
+          },
+          "committed_at": {
+            "title": "Committed At",
+            "type": "string"
+          },
+          "expected_sha256": {
+            "title": "Expected Sha256",
+            "type": "string"
+          },
+          "git_confirms_commit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Confirms Commit"
+          },
+          "matches": {
+            "title": "Matches",
+            "type": "boolean"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "expected_sha256",
+          "matches",
+          "commit",
+          "committed_at",
+          "git_confirms_commit"
+        ],
+        "title": "PreregStatus",
+        "type": "object"
+      },
       "PriceQuote": {
         "additionalProperties": false,
         "description": "USD per million tokens, as read from the price book when the run was reconciled.",
@@ -14999,6 +16214,57 @@
         },
         "required": ["input", "output", "cache_read", "cache_write"],
         "title": "PriceQuote",
+        "type": "object"
+      },
+      "ProbeCellSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "title": "Arm",
+            "type": "string"
+          },
+          "env": {
+            "title": "Env",
+            "type": "string"
+          },
+          "harness_errors": {
+            "title": "Harness Errors",
+            "type": "integer"
+          },
+          "means": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Means",
+            "type": "object"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "not_applicable": {
+            "title": "Not Applicable",
+            "type": "integer"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          },
+          "probe": {
+            "title": "Probe",
+            "type": "string"
+          },
+          "rates": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Rate"
+            },
+            "title": "Rates",
+            "type": "object"
+          }
+        },
+        "required": ["probe", "arm", "env", "params", "n", "not_applicable", "harness_errors"],
+        "title": "ProbeCellSummary",
         "type": "object"
       },
       "ProbeFinding": {
@@ -15394,6 +16660,55 @@
           "errors_caught"
         ],
         "title": "QueueStats",
+        "type": "object"
+      },
+      "Rate": {
+        "additionalProperties": false,
+        "properties": {
+          "k": {
+            "title": "K",
+            "type": "integer"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": ["k", "n", "value", "lower", "upper"],
+        "title": "Rate",
         "type": "object"
       },
       "RateSlice": {
@@ -18245,6 +19560,34 @@
         "title": "SelfTestReport",
         "type": "object"
       },
+      "SelftestReport": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/PlantedCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "scale": {
+            "title": "Scale",
+            "type": "number"
+          }
+        },
+        "required": ["created_at", "scale", "passed"],
+        "title": "SelftestReport",
+        "type": "object"
+      },
       "Severity": {
         "enum": ["info", "minor", "major", "critical"],
         "title": "Severity",
@@ -19616,6 +20959,97 @@
         "title": "StratumDelta",
         "type": "object"
       },
+      "Study": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "$ref": "#/components/schemas/Analysis"
+          },
+          "confirmatory": {
+            "title": "Confirmatory",
+            "type": "boolean"
+          },
+          "confirmatory_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Confirmatory Reasons",
+            "type": "array"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "determinism": {
+            "$ref": "#/components/schemas/DeterminismReport"
+          },
+          "deviations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Deviations",
+            "type": "array"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "env_notes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Env Notes",
+            "type": "object"
+          },
+          "environments": {
+            "items": {
+              "$ref": "#/components/schemas/EnvInfo"
+            },
+            "title": "Environments",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "prereg": {
+            "$ref": "#/components/schemas/PreregStatus"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/StudySpec"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "spec",
+          "created_at",
+          "duration_s",
+          "confirmatory",
+          "confirmatory_reasons",
+          "prereg",
+          "environments",
+          "env_notes",
+          "deviations",
+          "counts",
+          "determinism",
+          "analysis"
+        ],
+        "title": "Study",
+        "type": "object"
+      },
       "StudyConfig": {
         "additionalProperties": false,
         "properties": {
@@ -19662,6 +21096,51 @@
           }
         },
         "title": "StudyConfig",
+        "type": "object"
+      },
+      "StudySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "determinism": {
+            "default": true,
+            "title": "Determinism",
+            "type": "boolean"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Envs",
+            "type": "array"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "probes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "scale": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Scale",
+            "type": "number"
+          },
+          "workers": {
+            "default": 4,
+            "maximum": 32.0,
+            "minimum": 1.0,
+            "title": "Workers",
+            "type": "integer"
+          }
+        },
+        "title": "StudySpec",
         "type": "object"
       },
       "StudySummary": {
@@ -20036,6 +21515,77 @@
           }
         },
         "title": "Target",
+        "type": "object"
+      },
+      "TeardownStudySummary": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmatory": {
+            "title": "Confirmatory",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_s": {
+            "title": "Duration S",
+            "type": "number"
+          },
+          "envs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Envs",
+            "type": "array"
+          },
+          "episodes": {
+            "title": "Episodes",
+            "type": "integer"
+          },
+          "harness_errors": {
+            "title": "Harness Errors",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "not_applicable": {
+            "title": "Not Applicable",
+            "type": "integer"
+          },
+          "scale": {
+            "title": "Scale",
+            "type": "number"
+          },
+          "supported": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "duration_s",
+          "confirmatory",
+          "episodes",
+          "harness_errors",
+          "not_applicable",
+          "supported",
+          "envs",
+          "scale"
+        ],
+        "title": "TeardownStudySummary",
         "type": "object"
       },
       "TelemetryProfile": {
@@ -23272,6 +24822,591 @@
         },
         "summary": "Get Selection",
         "tags": ["finops-pareto"]
+      }
+    },
+    "/api/v1/framework-teardown/job": {
+      "get": {
+        "operationId": "get_job_api_v1_framework_teardown_job_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtJob"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Job",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/overview": {
+      "get": {
+        "operationId": "get_overview_api_v1_framework_teardown_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtOverview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/prereg": {
+      "get": {
+        "operationId": "get_prereg_api_v1_framework_teardown_prereg_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreregStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Prereg",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/selftest": {
+      "post": {
+        "operationId": "post_selftest_api_v1_framework_teardown_selftest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FtSelftestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SelftestReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Selftest",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies": {
+      "get": {
+        "operationId": "get_studies_api_v1_framework_teardown_studies_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeardownStudySummary"
+                  },
+                  "title": "Response Get Studies Api V1 Framework Teardown Studies Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Studies",
+        "tags": ["framework-teardown"]
+      },
+      "post": {
+        "operationId": "post_study_api_v1_framework_teardown_studies_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FtStudyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtJob"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Study",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}": {
+      "get": {
+        "description": "The study, with its analysis recomputed from the stored episodes.",
+        "operationId": "get_study_api_v1_framework_teardown_studies__study_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Study"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Study",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}/episodes": {
+      "get": {
+        "operationId": "get_episodes_api_v1_framework_teardown_studies__study_id__episodes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "probe",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Probe"
+            }
+          },
+          {
+            "in": "query",
+            "name": "arm",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Arm"
+            }
+          },
+          {
+            "in": "query",
+            "name": "env",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Env"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["ok", "not_applicable", "harness_error"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "description": "score key that must be true",
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "score key that must be true",
+              "title": "Outcome"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outcome_value",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Outcome Value",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtEpisodePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Episodes",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}/figures/{name}.svg": {
+      "get": {
+        "operationId": "get_figure_api_v1_framework_teardown_studies__study_id__figures__name__svg_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Figure",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}/replay": {
+      "post": {
+        "operationId": "post_replay_api_v1_framework_teardown_studies__study_id__replay_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FtReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtReplay"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Replay",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}/report": {
+      "get": {
+        "description": "The Markdown report. Figure links are relative: ``figures/<name>.svg``.",
+        "operationId": "get_report_api_v1_framework_teardown_studies__study_id__report_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Report",
+        "tags": ["framework-teardown"]
+      }
+    },
+    "/api/v1/framework-teardown/studies/{study_id}/trajectory": {
+      "get": {
+        "operationId": "get_trajectory_api_v1_framework_teardown_studies__study_id__trajectory_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ft-[0-9a-f]{12}$",
+              "title": "Study Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "probe",
+            "required": true,
+            "schema": {
+              "title": "Probe",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "arm",
+            "required": true,
+            "schema": {
+              "title": "Arm",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "env",
+            "required": true,
+            "schema": {
+              "title": "Env",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "seed",
+            "required": true,
+            "schema": {
+              "title": "Seed",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "the cell's parameters as JSON",
+            "in": "query",
+            "name": "params",
+            "required": false,
+            "schema": {
+              "default": "{}",
+              "description": "the cell's parameters as JSON",
+              "title": "Params",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FtTrajectory"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Trajectory",
+        "tags": ["framework-teardown"]
       }
     },
     "/api/v1/golden/baselines": {

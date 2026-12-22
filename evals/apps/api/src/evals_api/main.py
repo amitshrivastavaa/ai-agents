@@ -13,6 +13,7 @@ from evals_api.routers import (
     disagreement_miner,
     exec_sandbox,
     finops_pareto,
+    framework_teardown,
     golden,
     health,
     judge_panel,
@@ -58,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         disagreement_miner.router,
         finops_pareto.router,
         shadow_eval.router,
+        framework_teardown.router,
     ):
         app.include_router(r, prefix=API_PREFIX)
     return app

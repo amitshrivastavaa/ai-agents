@@ -174,7 +174,13 @@ PROJECTS: tuple[ProjectInfo, ...] = (
         build="A reproducible eval suite exposing hidden failure modes and context-drift "
         "flaws of a popular open-source agent framework, with full methodology.",
         shows="Scientific rigour to find the truth and the communication to prove it.",
-        key_metrics=("failure_mode_prevalence", "drift_slope", "reproducibility_score"),
+        key_metrics=(
+            "hypotheses_supported",
+            "failure_rate_vs_reference",
+            "drift_slope_per_doubling",
+            "reference_determinism",
+        ),
+        status=ProjectStatus.READY,
     ),
 )
 

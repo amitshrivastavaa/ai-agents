@@ -82,6 +82,17 @@ explicit_package_bases = true
 module = ["anthropic.*", "openai.*", "google.*"]
 ignore_missing_imports = true
 
+# Project 12's worker runs inside each framework version's own environment, so
+# langchain is not installed where mypy runs. Its imports are untyped from here.
+[[tool.mypy.overrides]]
+module = ["langchain.*", "langchain_core.*", "langgraph.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["framework_teardown.adapters.langgraph_worker"]
+disallow_subclassing_any = false
+warn_return_any = false
+
 # ── pytest ────────────────────────────────────────────────────────────────
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers --import-mode=importlib"

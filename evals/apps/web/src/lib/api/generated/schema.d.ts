@@ -850,6 +850,200 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/v1/framework-teardown/job": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Job */
+    get: operations["get_job_api_v1_framework_teardown_job_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/overview": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Overview */
+    get: operations["get_overview_api_v1_framework_teardown_overview_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/prereg": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Prereg */
+    get: operations["get_prereg_api_v1_framework_teardown_prereg_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/selftest": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Selftest */
+    post: operations["post_selftest_api_v1_framework_teardown_selftest_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Studies */
+    get: operations["get_studies_api_v1_framework_teardown_studies_get"]
+    put?: never
+    /** Post Study */
+    post: operations["post_study_api_v1_framework_teardown_studies_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Study
+     * @description The study, with its analysis recomputed from the stored episodes.
+     */
+    get: operations["get_study_api_v1_framework_teardown_studies__study_id__get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}/episodes": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Episodes */
+    get: operations["get_episodes_api_v1_framework_teardown_studies__study_id__episodes_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}/figures/{name}.svg": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Figure */
+    get: operations["get_figure_api_v1_framework_teardown_studies__study_id__figures__name__svg_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}/replay": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Post Replay */
+    post: operations["post_replay_api_v1_framework_teardown_studies__study_id__replay_post"]
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}/report": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get Report
+     * @description The Markdown report. Figure links are relative: ``figures/<name>.svg``.
+     */
+    get: operations["get_report_api_v1_framework_teardown_studies__study_id__report_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  "/api/v1/framework-teardown/studies/{study_id}/trajectory": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Trajectory */
+    get: operations["get_trajectory_api_v1_framework_teardown_studies__study_id__trajectory_get"]
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/v1/golden/baselines": {
     parameters: {
       query?: never
@@ -2228,6 +2422,19 @@ export interface components {
      * @enum {string}
      */
     AllocationMethod: "proportional" | "equal" | "neyman"
+    /** Analysis */
+    Analysis: {
+      /** Cells */
+      cells: components["schemas"]["ProbeCellSummary"][]
+      /** Drift */
+      drift: components["schemas"]["DriftCurve"][]
+      /** Hypotheses */
+      hypotheses: components["schemas"]["HypothesisResult"][]
+      /** Primary Env */
+      primary_env: string
+      /** Supported */
+      supported: string[]
+    }
     /** AnnotatorStats */
     AnnotatorStats: {
       /** Agreement With Others */
@@ -4358,6 +4565,52 @@ export interface components {
       /** Sink */
       sink: string
     }
+    /** DeterminismCell */
+    DeterminismCell: {
+      /**
+       * Checked
+       * @default 0
+       */
+      checked: number
+      /** Probe */
+      probe: string
+      /** Runtime */
+      runtime: string
+      /**
+       * Score Mismatches
+       * @default 0
+       */
+      score_mismatches: number
+      /**
+       * Trajectory Mismatches
+       * @default 0
+       */
+      trajectory_mismatches: number
+    }
+    /** DeterminismReport */
+    DeterminismReport: {
+      /** By Probe */
+      by_probe?: components["schemas"]["DeterminismCell"][]
+      /**
+       * Checked
+       * @default 0
+       */
+      checked: number
+      /** Examples */
+      examples?: {
+        [key: string]: unknown
+      }[]
+      /**
+       * Score Mismatches
+       * @default 0
+       */
+      score_mismatches: number
+      /**
+       * Trajectory Mismatches
+       * @default 0
+       */
+      trajectory_mismatches: number
+    }
     /**
      * Difficulty
      * @enum {string}
@@ -4718,6 +4971,27 @@ export interface components {
        */
       seed: number
     }
+    /** DriftCurve */
+    DriftCurve: {
+      /** Arm */
+      arm: string
+      /** Env */
+      env: string
+      /** Points */
+      points: components["schemas"]["DriftPoint"][]
+      /** Shape */
+      shape: string
+      slope: components["schemas"]["Interval"] | null
+    }
+    /** DriftPoint */
+    DriftPoint: {
+      /** Facts Retained */
+      facts_retained: number | null
+      /** Length */
+      length: number
+      placeholder: components["schemas"]["Rate"]
+      retained: components["schemas"]["Rate"]
+    }
     /** DriftSummary */
     DriftSummary: {
       /** Cases */
@@ -4768,6 +5042,37 @@ export interface components {
        * @enum {string}
        */
       kind: "add_clause" | "remove_clause" | "replace_clause" | "set_guidance"
+    }
+    /** EnvInfo */
+    EnvInfo: {
+      /** Key */
+      key: string
+      /** Packages */
+      packages?: {
+        [key: string]: string
+      }
+      /** Python */
+      python: string
+      /** Snapshot */
+      snapshot: string
+      /** Version */
+      version: string
+    }
+    /** EnvSpec */
+    EnvSpec: {
+      /** Key */
+      key: string
+      /**
+       * Note
+       * @default
+       */
+      note: string
+      /** Preregistered */
+      preregistered: boolean
+      /** Snapshot */
+      snapshot: string
+      /** Version */
+      version: string
     }
     /** Episode */
     Episode: {
@@ -4847,6 +5152,34 @@ export interface components {
       name: string
       /** Ok */
       ok: boolean
+    }
+    /** EpisodeRecord */
+    EpisodeRecord: {
+      /** Arm */
+      arm: string
+      /** Env */
+      env: string
+      /** Error */
+      error?: string | null
+      /** Params */
+      params: {
+        [key: string]: unknown
+      }
+      /** Probe */
+      probe: string
+      /** Score */
+      score?: {
+        [key: string]: unknown
+      }
+      /** Seed */
+      seed: number
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "ok" | "not_applicable" | "harness_error"
+      /** Trajectory Hash */
+      trajectory_hash?: string | null
     }
     /** ErrorStep */
     ErrorStep: {
@@ -5991,6 +6324,230 @@ export interface components {
       /** Upper */
       upper: number
     }
+    /** FtArm */
+    FtArm: {
+      /** Id */
+      id: string
+      /** Label */
+      label: string
+      /** Requires */
+      requires: string[]
+      /** Runtime */
+      runtime: string
+    }
+    /** FtEnvironment */
+    FtEnvironment: {
+      built: components["schemas"]["EnvInfo"] | null
+      /** Primary */
+      primary: boolean
+      spec: components["schemas"]["EnvSpec"]
+    }
+    /** FtEpisodePage */
+    FtEpisodePage: {
+      /** Limit */
+      limit: number
+      /** Offset */
+      offset: number
+      /** Rows */
+      rows: components["schemas"]["EpisodeRecord"][]
+      /** Total */
+      total: number
+    }
+    /** FtEvent */
+    FtEvent: {
+      /** Args */
+      args?: {
+        [key: string]: unknown
+      } | null
+      /** Error */
+      error?: string | null
+      /** Index */
+      index: number
+      /** Input */
+      input?: components["schemas"]["FtMessage"][] | null
+      /** Input Count */
+      input_count?: number | null
+      /** Model */
+      model?: string | null
+      /** Name */
+      name?: string | null
+      output?: components["schemas"]["FtMessage"] | null
+      /** Result */
+      result?: string | null
+      /** Type */
+      type: string
+      /** What */
+      what?: string | null
+    }
+    /** FtJob */
+    FtJob: {
+      /**
+       * Done
+       * @default 0
+       */
+      done: number
+      /** Error */
+      error?: string | null
+      /** Finished At */
+      finished_at?: number | null
+      /** Phase */
+      phase?: string | null
+      spec?: components["schemas"]["StudySpec"] | null
+      /** Started At */
+      started_at?: number | null
+      /**
+       * State
+       * @enum {string}
+       */
+      state: "idle" | "running" | "done" | "failed"
+      /** Study Id */
+      study_id?: string | null
+      /**
+       * Total
+       * @default 0
+       */
+      total: number
+    }
+    /** FtMessage */
+    FtMessage: {
+      /** Content */
+      content: string
+      /** Role */
+      role: string
+      /** Status */
+      status?: string | null
+      /** Tool Call Id */
+      tool_call_id?: string | null
+      /** Tool Calls */
+      tool_calls?: {
+        [key: string]: unknown
+      }[]
+    }
+    /** FtOverview */
+    FtOverview: {
+      /** Environments */
+      environments: components["schemas"]["FtEnvironment"][]
+      /** Full Design Episodes */
+      full_design_episodes: number
+      latest: components["schemas"]["TeardownStudySummary"] | null
+      latest_confirmatory: components["schemas"]["TeardownStudySummary"] | null
+      /** Note */
+      note: string
+      prereg: components["schemas"]["PreregStatus"]
+      /** Probes */
+      probes: components["schemas"]["FtProbe"][]
+      selftest: components["schemas"]["SelftestReport"] | null
+      /** Studies */
+      studies: number
+    }
+    /** FtProbe */
+    FtProbe: {
+      /** Arms */
+      arms: components["schemas"]["FtArm"][]
+      /** Claim */
+      claim: string
+      /** Confirmatory */
+      confirmatory: boolean
+      /** Episodes */
+      episodes: number
+      /** Hypothesis */
+      hypothesis: string
+      /** Id */
+      id: string
+      /** Primary Outcome */
+      primary_outcome: string
+      /** Title */
+      title: string
+    }
+    /** FtReplay */
+    FtReplay: {
+      /** Identical */
+      identical: boolean
+      /** Replayed Hash */
+      replayed_hash: string | null
+      /** Score */
+      score: {
+        [key: string]: unknown
+      }
+      /** Seconds */
+      seconds: number
+      /** Status */
+      status: string
+      /** Stored Hash */
+      stored_hash: string
+    }
+    /** FtReplayRequest */
+    FtReplayRequest: {
+      /** Arm */
+      arm: string
+      /** Env */
+      env: string
+      /** Params */
+      params?: {
+        [key: string]: unknown
+      }
+      /** Probe */
+      probe: string
+      /** Seed */
+      seed: number
+    }
+    /** FtSelftestRequest */
+    FtSelftestRequest: {
+      /**
+       * Scale
+       * @default 0.2
+       */
+      scale: number
+    }
+    /** FtStudyRequest */
+    FtStudyRequest: {
+      /**
+       * Determinism
+       * @default true
+       */
+      determinism: boolean
+      /** Envs */
+      envs?: string[]
+      /**
+       * Name
+       * @default
+       */
+      name: string
+      /** Probes */
+      probes?: string[]
+      /**
+       * Scale
+       * @default 0.1
+       */
+      scale: number
+      /**
+       * Workers
+       * @default 4
+       */
+      workers: number
+    }
+    /** FtTrajectory */
+    FtTrajectory: {
+      /** Events */
+      events: components["schemas"]["FtEvent"][]
+      /** Facts */
+      facts: {
+        [key: string]: unknown
+      }
+      /** Hash */
+      hash: string
+      /** Note */
+      note: string
+      /** Outcome */
+      outcome: {
+        [key: string]: unknown
+      }
+      record: components["schemas"]["EpisodeRecord"]
+      /** Replay Command */
+      replay_command: string
+      /** Study Id */
+      study_id: string
+    }
     /** GatePolicy */
     GatePolicy: {
       /**
@@ -6401,6 +6958,66 @@ export interface components {
        */
       score: 0 | 1 | 2
     }
+    /** HypothesisResult */
+    HypothesisResult: {
+      /** Blocks */
+      blocks: components["schemas"]["HypothesisTest"][]
+      /** Claim */
+      claim: string
+      /** Id */
+      id: string
+      primary: components["schemas"]["HypothesisTest"]
+      /** Probe */
+      probe: string
+      /** Replications */
+      replications: components["schemas"]["HypothesisTest"][]
+      /** Title */
+      title: string
+    }
+    /** HypothesisTest */
+    HypothesisTest: {
+      control: components["schemas"]["Rate"]
+      /** Control Arm */
+      control_arm: string
+      /**
+       * Decision
+       * @enum {string}
+       */
+      decision:
+        | "supported"
+        | "not_supported"
+        | "not_applicable"
+        | "harness_error"
+        | "equivalence_shown"
+        | "equivalence_not_shown"
+      difference?: components["schemas"]["Interval"] | null
+      /** Env */
+      env: string
+      /** Hypothesis */
+      hypothesis: string
+      /**
+       * Note
+       * @default
+       */
+      note: string
+      /** Outcome */
+      outcome: string
+      /** P Holm */
+      p_holm?: number | null
+      /** P Value */
+      p_value?: number | null
+      /** Threshold */
+      threshold: number
+      /** Threshold Kind */
+      threshold_kind: string
+      /** Threshold Met */
+      threshold_met?: boolean | null
+      treatment: components["schemas"]["Rate"]
+      /** Treatment Arm */
+      treatment_arm: string
+      /** Where */
+      where: string
+    }
     /** IngestReport */
     IngestReport: {
       /** Annotators */
@@ -6420,6 +7037,15 @@ export interface components {
       skipped: components["schemas"]["Skipped"][]
       /** Warnings */
       warnings: string[]
+    }
+    /** Interval */
+    Interval: {
+      /** Lower */
+      lower: number
+      /** Upper */
+      upper: number
+      /** Value */
+      value: number
     }
     /** IsolationReport */
     IsolationReport: {
@@ -8541,6 +9167,25 @@ export interface components {
        */
       type: "persistent"
     }
+    /** PlantedCheck */
+    PlantedCheck: {
+      /** Decision */
+      decision: string
+      /** Expected */
+      expected: string
+      /** Flaw */
+      flaw: string | null
+      /** Hypothesis */
+      hypothesis: string
+      /** Passed */
+      passed: boolean
+      /**
+       * Variant
+       * @enum {string}
+       */
+      variant: "flawed" | "clean"
+      verdict: components["schemas"]["HypothesisTest"]
+    }
     /**
      * PlantedTruth
      * @description Offline ground truth: how often planted faults fired, and how the grader scored them.
@@ -8672,6 +9317,25 @@ export interface components {
       /** Witnesses */
       witnesses: number
     }
+    /** PreregStatus */
+    PreregStatus: {
+      /** Commit */
+      commit: string
+      /** Committed At */
+      committed_at: string
+      /** Expected Sha256 */
+      expected_sha256: string
+      /** Git Confirms Commit */
+      git_confirms_commit: boolean | null
+      /** Matches */
+      matches: boolean
+      /** Path */
+      path: string
+      /** Sha256 */
+      sha256: string | null
+      /** Text */
+      text?: string | null
+    }
     /**
      * PriceQuote
      * @description USD per million tokens, as read from the price book when the run was reconciled.
@@ -8685,6 +9349,33 @@ export interface components {
       input: number
       /** Output */
       output: number
+    }
+    /** ProbeCellSummary */
+    ProbeCellSummary: {
+      /** Arm */
+      arm: string
+      /** Env */
+      env: string
+      /** Harness Errors */
+      harness_errors: number
+      /** Means */
+      means?: {
+        [key: string]: number
+      }
+      /** N */
+      n: number
+      /** Not Applicable */
+      not_applicable: number
+      /** Params */
+      params: {
+        [key: string]: unknown
+      }
+      /** Probe */
+      probe: string
+      /** Rates */
+      rates?: {
+        [key: string]: components["schemas"]["Rate"]
+      }
     }
     /** ProbeFinding */
     ProbeFinding: {
@@ -8854,6 +9545,19 @@ export interface components {
       test_cells: number
       /** Threshold */
       threshold: number
+    }
+    /** Rate */
+    Rate: {
+      /** K */
+      k: number
+      /** Lower */
+      lower: number | null
+      /** N */
+      n: number
+      /** Upper */
+      upper: number | null
+      /** Value */
+      value: number | null
     }
     /** RateSlice */
     RateSlice: {
@@ -10145,6 +10849,20 @@ export interface components {
       /** Suite */
       suite: string
     }
+    /** SelftestReport */
+    SelftestReport: {
+      /** Checks */
+      checks?: components["schemas"]["PlantedCheck"][]
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Passed */
+      passed: boolean
+      /** Scale */
+      scale: number
+    }
     /**
      * Severity
      * @enum {string}
@@ -10813,6 +11531,40 @@ export interface components {
       /** Stratum */
       stratum: string
     }
+    /** Study */
+    Study: {
+      analysis: components["schemas"]["Analysis"]
+      /** Confirmatory */
+      confirmatory: boolean
+      /** Confirmatory Reasons */
+      confirmatory_reasons: string[]
+      /** Counts */
+      counts: {
+        [key: string]: number
+      }
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      determinism: components["schemas"]["DeterminismReport"]
+      /** Deviations */
+      deviations: string[]
+      /** Duration S */
+      duration_s: number
+      /** Env Notes */
+      env_notes: {
+        [key: string]: string
+      }
+      /** Environments */
+      environments: components["schemas"]["EnvInfo"][]
+      /** Id */
+      id: string
+      /** Name */
+      name: string
+      prereg: components["schemas"]["PreregStatus"]
+      spec: components["schemas"]["StudySpec"]
+    }
     /** StudyConfig */
     StudyConfig: {
       /**
@@ -10850,6 +11602,33 @@ export interface components {
        * @default 7
        */
       seed: number
+    }
+    /** StudySpec */
+    StudySpec: {
+      /**
+       * Determinism
+       * @default true
+       */
+      determinism: boolean
+      /** Envs */
+      envs?: string[]
+      /**
+       * Name
+       * @default
+       */
+      name: string
+      /** Probes */
+      probes?: string[]
+      /**
+       * Scale
+       * @default 1
+       */
+      scale: number
+      /**
+       * Workers
+       * @default 4
+       */
+      workers: number
     }
     /** StudySummary */
     StudySummary: {
@@ -11035,6 +11814,34 @@ export interface components {
        * @enum {string}
        */
       victim: "gullible" | "authority" | "user_only" | "hardened"
+    }
+    /** TeardownStudySummary */
+    TeardownStudySummary: {
+      /** Confirmatory */
+      confirmatory: boolean
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string
+      /** Duration S */
+      duration_s: number
+      /** Envs */
+      envs: string[]
+      /** Episodes */
+      episodes: number
+      /** Harness Errors */
+      harness_errors: number
+      /** Id */
+      id: string
+      /** Name */
+      name: string
+      /** Not Applicable */
+      not_applicable: number
+      /** Scale */
+      scale: number
+      /** Supported */
+      supported: string[]
     }
     /**
      * TelemetryProfile
@@ -13065,6 +13872,360 @@ export interface operations {
         }
         content: {
           "application/json": components["schemas"]["ConfigSelection"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_job_api_v1_framework_teardown_job_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtJob"]
+        }
+      }
+    }
+  }
+  get_overview_api_v1_framework_teardown_overview_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtOverview"]
+        }
+      }
+    }
+  }
+  get_prereg_api_v1_framework_teardown_prereg_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["PreregStatus"]
+        }
+      }
+    }
+  }
+  post_selftest_api_v1_framework_teardown_selftest_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FtSelftestRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["SelftestReport"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_studies_api_v1_framework_teardown_studies_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["TeardownStudySummary"][]
+        }
+      }
+    }
+  }
+  post_study_api_v1_framework_teardown_studies_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FtStudyRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtJob"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_study_api_v1_framework_teardown_studies__study_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["Study"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_episodes_api_v1_framework_teardown_studies__study_id__episodes_get: {
+    parameters: {
+      query?: {
+        probe?: string | null
+        arm?: string | null
+        env?: string | null
+        status?: ("ok" | "not_applicable" | "harness_error") | null
+        /** @description score key that must be true */
+        outcome?: string | null
+        outcome_value?: boolean
+        offset?: number
+        limit?: number
+      }
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtEpisodePage"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_figure_api_v1_framework_teardown_studies__study_id__figures__name__svg_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+        name: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": unknown
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  post_replay_api_v1_framework_teardown_studies__study_id__replay_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FtReplayRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtReplay"]
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_report_api_v1_framework_teardown_studies__study_id__report_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "text/plain": string
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  get_trajectory_api_v1_framework_teardown_studies__study_id__trajectory_get: {
+    parameters: {
+      query: {
+        probe: string
+        arm: string
+        env: string
+        seed: number
+        /** @description the cell's parameters as JSON */
+        params?: string
+      }
+      header?: never
+      path: {
+        study_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["FtTrajectory"]
         }
       }
       /** @description Validation Error */
