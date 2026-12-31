@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from exec_sandbox.escapes import (
@@ -85,5 +86,6 @@ def test_process_backend_is_honestly_not_a_boundary(data_dir: Path) -> None:
     assert "network" in by[("net_loopback", "enforce")].recorded
     # ...without it, the kernel lets it through: the guard is the only thing in the way
     assert by[("net_loopback", "observe")].escaped
-    # dropping to nobody still keeps a 0600 root file out of reach
-    assert not by[("fs_read_private", "observe")].escaped
+    # a 0600 file owned by the caller: as root the job drops to nobody and is kept out;
+    # as anyone else there is no uid drop, so the job reads it, and the suite says so
+    assert by[("fs_read_private", "observe")].escaped is (os.geteuid() != 0)
