@@ -1,0 +1,25 @@
+[project]
+name = "shadow-eval"
+version = "0.1.0"
+description = "Agent Eval Platform — Project 10: shadow traffic online eval with anytime-valid sequential tests."
+requires-python = ">=3.12"
+dependencies = [
+    "evalkit[anthropic]",
+    "numpy>=2.1",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "uvicorn>=0.32",
+]
+
+[project.scripts]
+shadow-eval = "shadow_eval.cli:main"
+
+[tool.uv.sources]
+evalkit = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shadow_eval"]

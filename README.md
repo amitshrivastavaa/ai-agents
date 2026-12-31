@@ -59,6 +59,15 @@ and **analytics** (spend analyzer). Each is independently deployable.
   drives every tool-using agent (compliance, procurement, code review).
   Each agent is ~150–250 LoC of domain code.
 
+## Agent Eval Platform
+
+**[`evals/`](evals/)** — a production-grade evaluation platform for these (and
+any) agents: twelve eval projects (golden datasets, step-level trajectory
+grading, calibrated judge panels, chaos and red-team testing, CI regression
+gates, shadow traffic, execution sandboxes, …) on a shared core, with a
+FastAPI service and a shadcn/ui dashboard. See
+[`evals/README.md`](evals/README.md).
+
 ## Demos and design
 
 - **[docs/design.md](docs/design.md)** — 1-page design writeup: agent boundary

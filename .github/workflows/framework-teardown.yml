@@ -1,0 +1,100 @@
+name: framework-teardown
+
+# Project 12: a pre-registered teardown of LangChain's create_agent runtime.
+#
+# 1. Plan + self-test (offline): the plan still matches its committed hash, and the
+#    planted-flaw self-test flags every flawed reference loop and clears the clean one.
+# 2. Real framework: install every langchain version from PyPI, each resolved as of its
+#    pinned date; run the worker tests against 1.7.1, then a small exploratory study
+#    and its report.
+#    The model is scripted, so no API key is needed or used; the framework is real.
+#
+# The full confirmatory study (11,280 episodes per pass, two passes) takes hours and is
+# run by hand: `uv run framework-teardown reproduce`.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p12-framework-teardown/**"
+      - ".github/workflows/framework-teardown.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: framework-teardown-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Pre-registration + planted-flaw self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/framework-teardown
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the plan's commit must be in history for git to confirm it
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Plan matches its committed hash
+        run: uv run framework-teardown prereg
+      - name: Self-test (10 planted-flaw checks)
+        run: uv run framework-teardown selftest --scale 0.5
+      - name: Unit tests (offline)
+        run: uv run pytest projects/p12-framework-teardown -q
+
+  framework:
+    name: Real framework (langchain 1.0–1.7)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/framework-teardown
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Install the six langchain environments (pinned snapshots)
+        run: |
+          uv run framework-teardown versions --build
+          uv run framework-teardown versions
+      - name: Worker tests against the real package
+        run: |
+          export FRAMEWORK_TEARDOWN_PYTHON="$EVALKIT_DATA_DIR/framework-teardown/envs/langchain-1.7.1/bin/python"
+          uv run pytest projects/p12-framework-teardown/tests/test_worker.py -q
+      - name: Exploratory study (5%, all probes) and report
+        run: |
+          uv run framework-teardown run --env 1.7.1 --scale 0.05 --name ci
+          id=$(ls "$EVALKIT_DATA_DIR/framework-teardown/studies" | head -n 1)
+          uv run framework-teardown report "$id" --out "$RUNNER_TEMP/report"
+          {
+            echo "## Framework teardown — exploratory 5% run on langchain 1.7.1"
+            echo "Not confirmatory: exploratory seeds, one version, 5% of each cell."
+            echo '```'
+            uv run framework-teardown show "$id"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: framework-teardown-report
+          path: ${{ runner.temp }}/report
+          if-no-files-found: ignore

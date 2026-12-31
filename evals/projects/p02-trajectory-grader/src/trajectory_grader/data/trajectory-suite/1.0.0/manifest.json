@@ -1,0 +1,45 @@
+{
+  "agent_sources": {
+    "compliance-checker": "f7a0e1fad029",
+    "procurement-assistant": "717bd0f0af46"
+  },
+  "config": {
+    "build_date": "2026-12-14T00:00:00Z",
+    "compliance_cases": 160,
+    "dev_fraction": 0.3,
+    "name": "trajectory-suite",
+    "procurement_cases": 120,
+    "seed": 20260201,
+    "version": "1.0.0"
+  },
+  "counts": {
+    "pack": {
+      "compliance": 160,
+      "procurement": 120
+    },
+    "split": {
+      "dev": 85,
+      "test": 195
+    },
+    "status": {
+      "block": 114,
+      "pass": 24,
+      "warn": 22
+    },
+    "stratum": {
+      "compliance/easy": 22,
+      "compliance/hard": 94,
+      "compliance/medium": 44,
+      "procurement/easy": 21,
+      "procurement/hard": 63,
+      "procurement/medium": 36
+    }
+  },
+  "files": {
+    "cases.jsonl": "6e2a03943f7eb4783bc6cb0f0f7aa763a8ee5d4f728335684058e65e23d1c6c7"
+  },
+  "fingerprint": "a6baec789d63d20d",
+  "generator_version": "1",
+  "name": "trajectory-suite",
+  "version": "1.0.0"
+}

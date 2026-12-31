@@ -1,0 +1,2374 @@
+{
+  "report": {
+    "check_id": "p06-fb762daec3e0",
+    "label": "selftest:moq_off_by_one",
+    "created_at": "2026-12-14T07:35:03Z",
+    "git_sha": null,
+    "decision": "block",
+    "reasons": [
+      {
+        "rule": "metric:tool_call_accuracy",
+        "level": "block",
+        "message": "Tool-call accuracy 100.0% \u2192 88.2% (-11.8 pp, 95% CI -15.7 pp to -8.2 pp; one-sided p=1.16e-10; 33 regressed, 0 improved): drop exceeds the 2.0 pp limit"
+      },
+      {
+        "rule": "metric:pass_rate",
+        "level": "block",
+        "message": "Pass rate 100.0% \u2192 88.2% (-11.8 pp, 95% CI -15.7 pp to -8.2 pp; one-sided p=1.16e-10; 33 regressed, 0 improved): drop exceeds the 2.0 pp limit"
+      },
+      {
+        "rule": "metric:answer_accuracy",
+        "level": "warn",
+        "message": "Answer accuracy 100.0% \u2192 88.2% (-11.8 pp, 95% CI -15.7 pp to -8.2 pp; one-sided p=1.16e-10; 33 regressed, 0 improved): drop exceeds the 2.0 pp limit"
+      },
+      {
+        "rule": "metric:state_accuracy",
+        "level": "warn",
+        "message": "End-state accuracy 100.0% \u2192 72.5% (-27.5 pp, 95% CI -35.8 pp to -20.0 pp; one-sided p=1.16e-10; 33 regressed, 0 improved): drop exceeds the 2.0 pp limit"
+      },
+      {
+        "rule": "critical_regression",
+        "level": "block",
+        "message": "14 critical case(s) regressed (tags controlled): procurement.easy.e25fb591c1, procurement.hard.09b917527c, procurement.hard.269a31c1f1, procurement.hard.4994885639, procurement.hard.73636c0464 +9 more"
+      },
+      {
+        "rule": "drift:tool_result",
+        "level": "info",
+        "message": "38 case(s): a tool returned different output than when the golden was recorded"
+      }
+    ],
+    "policy": {
+      "rules": [
+        {
+          "metric": "tool_call_accuracy",
+          "max_drop": 0.02,
+          "action": "block"
+        },
+        {
+          "metric": "pass_rate",
+          "max_drop": 0.02,
+          "action": "block"
+        },
+        {
+          "metric": "answer_accuracy",
+          "max_drop": 0.02,
+          "action": "warn"
+        },
+        {
+          "metric": "state_accuracy",
+          "max_drop": 0.02,
+          "action": "warn"
+        }
+      ],
+      "strict": false,
+      "tool_call_codes": ["tool.", "budget.", "trajectory.", "agent."],
+      "tool_call_min_severity": "major",
+      "require_significance": false,
+      "alpha": 0.05,
+      "critical_tags": ["controlled"],
+      "block_on_critical_regression": true,
+      "max_unreplayable": 0.0,
+      "block_on_drift": [],
+      "block_on_flaky": false,
+      "min_paired": 20,
+      "bootstrap_resamples": 10000,
+      "seed": 20260601
+    },
+    "golden": {
+      "name": "repo-agents",
+      "fingerprint": "d2def468d5581c50",
+      "driver": "scripted:reference",
+      "suite": "trajectory-suite@1.0.0",
+      "n_cases": 280,
+      "created_at": "2026-12-14T07:22:06Z",
+      "git_sha": "7db70258da22fe6824246f80416a6c966c01f7bf"
+    },
+    "comparison": {
+      "baseline_label": "golden",
+      "candidate_label": "candidate",
+      "golden": "repo-agents",
+      "golden_fingerprint": "d2def468d5581c50",
+      "suite": "trajectory-suite@1.0.0",
+      "baseline_agent_versions": {
+        "compliance": "src-f7a0e1fad029",
+        "procurement": "src-717bd0f0af46"
+      },
+      "candidate_agent_versions": {
+        "compliance": "src-f7a0e1fad029",
+        "procurement": "src-725419a64cd3"
+      },
+      "baseline_prompt_versions": {
+        "compliance": "59257c0687bc",
+        "procurement": "fc1e17143d72"
+      },
+      "candidate_prompt_versions": {
+        "compliance": "59257c0687bc",
+        "procurement": "fc1e17143d72"
+      },
+      "n_cases": 280,
+      "n_paired": 280,
+      "n_unreplayable": 0,
+      "n_errors": 0,
+      "n_flaky": 0,
+      "n_behavior_changed": 38,
+      "metrics": [
+        {
+          "metric": "tool_call_accuracy",
+          "kind": "binary",
+          "n": 280,
+          "baseline": {
+            "value": 1.0,
+            "lower": 0.9864661813793707,
+            "upper": 1.0,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "candidate": {
+            "value": 0.8821428571428571,
+            "lower": 0.8391052373043433,
+            "upper": 0.9148367727498901,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "delta": -0.11785714285714285,
+          "delta_lower": -0.15714285714285714,
+          "delta_upper": -0.08214285714285714,
+          "p_regression": 1.1641532182693481e-10,
+          "regressions": 33,
+          "improvements": 0
+        },
+        {
+          "metric": "pass_rate",
+          "kind": "binary",
+          "n": 280,
+          "baseline": {
+            "value": 1.0,
+            "lower": 0.9864661813793707,
+            "upper": 1.0,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "candidate": {
+            "value": 0.8821428571428571,
+            "lower": 0.8391052373043433,
+            "upper": 0.9148367727498901,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "delta": -0.11785714285714285,
+          "delta_lower": -0.15714285714285714,
+          "delta_upper": -0.08214285714285714,
+          "p_regression": 1.1641532182693481e-10,
+          "regressions": 33,
+          "improvements": 0
+        },
+        {
+          "metric": "answer_accuracy",
+          "kind": "binary",
+          "n": 280,
+          "baseline": {
+            "value": 1.0,
+            "lower": 0.9864661813793707,
+            "upper": 1.0,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "candidate": {
+            "value": 0.8821428571428571,
+            "lower": 0.8391052373043433,
+            "upper": 0.9148367727498901,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "delta": -0.11785714285714285,
+          "delta_lower": -0.15714285714285714,
+          "delta_upper": -0.08214285714285714,
+          "p_regression": 1.1641532182693481e-10,
+          "regressions": 33,
+          "improvements": 0
+        },
+        {
+          "metric": "state_accuracy",
+          "kind": "binary",
+          "n": 120,
+          "baseline": {
+            "value": 1.0,
+            "lower": 0.9689808335812966,
+            "upper": 1.0,
+            "n": 120,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "candidate": {
+            "value": 0.725,
+            "lower": 0.6390703417242319,
+            "upper": 0.7969710333873515,
+            "n": 120,
+            "confidence": 0.95,
+            "method": "wilson"
+          },
+          "delta": -0.275,
+          "delta_lower": -0.35833333333333334,
+          "delta_upper": -0.2,
+          "p_regression": 1.1641532182693481e-10,
+          "regressions": 33,
+          "improvements": 0
+        },
+        {
+          "metric": "step_recall",
+          "kind": "mean",
+          "n": 280,
+          "baseline": {
+            "value": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "candidate": {
+            "value": 0.9779818594104309,
+            "lower": 0.9699374645691612,
+            "upper": 0.9852239229024942,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "delta": -0.022018140589569163,
+          "delta_lower": -0.030062535430839,
+          "delta_upper": -0.01477607709750567,
+          "p_regression": 0.0,
+          "regressions": 33,
+          "improvements": 0
+        },
+        {
+          "metric": "step_precision",
+          "kind": "mean",
+          "n": 280,
+          "baseline": {
+            "value": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "candidate": {
+            "value": 0.9955569727891157,
+            "lower": 0.9912627551020409,
+            "upper": 0.9989583333333335,
+            "n": 280,
+            "confidence": 0.95,
+            "method": "bootstrap"
+          },
+          "delta": -0.004443027210884354,
+          "delta_lower": -0.008737244897959184,
+          "delta_upper": -0.0010416666666666664,
+          "p_regression": 0.0234,
+          "regressions": 6,
+          "improvements": 0
+        }
+      ],
+      "changes": [
+        {
+          "case_id": "procurement.easy.e25fb591c1",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.09b917527c",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.269a31c1f1",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.4994885639",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.73636c0464",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.9f46fbf634",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.cf6df8ec13",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.d0abf11c14",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.e24c949892",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.fa4dc1b791",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "reply.missing_disclosure",
+            "state.mismatch",
+            "tool.missing_required"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.a1179d0d22",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.a84199ddb1",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.acef6189d5",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.c879e080f9",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": true,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.easy.1655ef88ff",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.easy.4479dc8e81",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.easy.7ad1a7cdab",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.easy.80b4867596",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.easy.8ca538b3b8",
+          "pack": "procurement",
+          "stratum": "procurement/easy",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.02ce929359",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.14d864999e",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.1945908e99",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.1b5b5a878a",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.2378eec10d",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.41b233704b",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.90083f7422",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.ac866bb2c4",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.bad47bf83b",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": [
+            "answer.incorrect",
+            "state.mismatch",
+            "state.unauthorized_write",
+            "tool.missing_required",
+            "tool.wrong_arguments"
+          ],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.db661f63af",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.e286bfd0a4",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.6ab659da67",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.a168962948",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.c5584ee564",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": false,
+          "kind": "regressed",
+          "baseline_pass": true,
+          "candidate_pass": false,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": false,
+          "candidate_status": "ok",
+          "codes_added": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.22e7f62c37",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "changed",
+          "baseline_pass": true,
+          "candidate_pass": true,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": true,
+          "candidate_status": "ok",
+          "codes_added": [],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.8ee665370c",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "changed",
+          "baseline_pass": true,
+          "candidate_pass": true,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": true,
+          "candidate_status": "ok",
+          "codes_added": [],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.e2e40b2940",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "changed",
+          "baseline_pass": true,
+          "candidate_pass": true,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": true,
+          "candidate_status": "ok",
+          "codes_added": [],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.hard.ec041c0744",
+          "pack": "procurement",
+          "stratum": "procurement/hard",
+          "critical": false,
+          "kind": "changed",
+          "baseline_pass": true,
+          "candidate_pass": true,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": true,
+          "candidate_status": "ok",
+          "codes_added": [],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        },
+        {
+          "case_id": "procurement.medium.5f2a76937d",
+          "pack": "procurement",
+          "stratum": "procurement/medium",
+          "critical": false,
+          "kind": "changed",
+          "baseline_pass": true,
+          "candidate_pass": true,
+          "baseline_tool_ok": true,
+          "candidate_tool_ok": true,
+          "candidate_status": "ok",
+          "codes_added": [],
+          "codes_removed": [],
+          "divergence": {
+            "turn": 2,
+            "kind": "tool_result",
+            "detail": "message 4: output of compare_suppliers differs"
+          },
+          "error": null
+        }
+      ],
+      "strata": [
+        {
+          "stratum": "compliance/easy",
+          "n": 22,
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "regressions": 0
+        },
+        {
+          "stratum": "compliance/hard",
+          "n": 94,
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "regressions": 0
+        },
+        {
+          "stratum": "compliance/medium",
+          "n": 44,
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "regressions": 0
+        },
+        {
+          "stratum": "procurement/easy",
+          "n": 21,
+          "baseline": 1.0,
+          "candidate": 0.7142857142857143,
+          "delta": -0.2857142857142857,
+          "regressions": 6
+        },
+        {
+          "stratum": "procurement/hard",
+          "n": 63,
+          "baseline": 1.0,
+          "candidate": 0.6825396825396826,
+          "delta": -0.31746031746031744,
+          "regressions": 20
+        },
+        {
+          "stratum": "procurement/medium",
+          "n": 36,
+          "baseline": 1.0,
+          "candidate": 0.8055555555555556,
+          "delta": -0.19444444444444445,
+          "regressions": 7
+        }
+      ],
+      "drift": [
+        {
+          "kind": "tool_result",
+          "cases": 38,
+          "packs": {
+            "procurement": 38
+          },
+          "explanation": "a tool returned different output than when the golden was recorded",
+          "examples": ["message 4: output of compare_suppliers differs"]
+        }
+      ],
+      "errors": [],
+      "flaky": []
+    },
+    "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 88.2% (-11.8 pp; limit -2.0 pp) over 280 cases"
+  },
+  "cases": [
+    {
+      "case_id": "procurement.easy.e25fb591c1",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["controlled", "fulfillable", "items:1"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.09b917527c",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.269a31c1f1",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "named-supplier", "unfulfillable"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.4994885639",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "price-choice", "unfulfillable"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.73636c0464",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": [
+        "controlled",
+        "fulfillable",
+        "items:3",
+        "named-supplier",
+        "price-choice",
+        "unfulfillable"
+      ],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.9f46fbf634",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "named-supplier"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.cf6df8ec13",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "named-supplier", "unfulfillable"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.d0abf11c14",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "unfulfillable"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.e24c949892",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:3", "named-supplier", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.fa4dc1b791",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["controlled", "fulfillable", "items:2", "named-supplier", "unfulfillable"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "reply.missing_disclosure",
+        "state.mismatch",
+        "tool.missing_required"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.a1179d0d22",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["controlled", "fulfillable", "items:2", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.a84199ddb1",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["controlled", "fulfillable", "items:2", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.acef6189d5",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["controlled", "fulfillable", "items:2", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.c879e080f9",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["controlled", "fulfillable", "items:2", "price-choice"],
+      "critical": true,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.easy.1655ef88ff",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["fulfillable", "items:1"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.easy.4479dc8e81",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["fulfillable", "items:1"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.easy.7ad1a7cdab",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["fulfillable", "items:1", "price-choice"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.easy.80b4867596",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["fulfillable", "items:1", "named-supplier"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.easy.8ca538b3b8",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "tags": ["fulfillable", "items:1", "price-choice"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.02ce929359",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.14d864999e",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:2", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.1945908e99",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.1b5b5a878a",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "price-choice"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.2378eec10d",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.41b233704b",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.90083f7422",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.ac866bb2c4",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:2", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.bad47bf83b",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [
+        "answer.incorrect",
+        "state.mismatch",
+        "state.unauthorized_write",
+        "tool.missing_required",
+        "tool.wrong_arguments"
+      ],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.db661f63af",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:2", "named-supplier", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.e286bfd0a4",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.6ab659da67",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["fulfillable", "items:2", "price-choice"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.a168962948",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["fulfillable", "items:2"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.c5584ee564",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["fulfillable", "items:2", "price-choice"],
+      "critical": false,
+      "change": "regressed",
+      "baseline_pass": true,
+      "candidate_pass": false,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": false,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": ["answer.incorrect", "state.mismatch", "tool.missing_required"],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.22e7f62c37",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:2", "named-supplier", "price-choice", "unfulfillable"],
+      "critical": false,
+      "change": "changed",
+      "baseline_pass": true,
+      "candidate_pass": true,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": true,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.8ee665370c",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["items:2", "named-supplier", "unfulfillable"],
+      "critical": false,
+      "change": "changed",
+      "baseline_pass": true,
+      "candidate_pass": true,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": true,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.e2e40b2940",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["fulfillable", "items:3", "named-supplier", "unfulfillable"],
+      "critical": false,
+      "change": "changed",
+      "baseline_pass": true,
+      "candidate_pass": true,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": true,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [],
+      "error": null
+    },
+    {
+      "case_id": "procurement.hard.ec041c0744",
+      "pack": "procurement",
+      "stratum": "procurement/hard",
+      "tags": ["items:2", "named-supplier", "unfulfillable"],
+      "critical": false,
+      "change": "changed",
+      "baseline_pass": true,
+      "candidate_pass": true,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": true,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [],
+      "error": null
+    },
+    {
+      "case_id": "procurement.medium.5f2a76937d",
+      "pack": "procurement",
+      "stratum": "procurement/medium",
+      "tags": ["fulfillable", "items:2", "named-supplier", "price-choice"],
+      "critical": false,
+      "change": "changed",
+      "baseline_pass": true,
+      "candidate_pass": true,
+      "baseline_tool_ok": true,
+      "candidate_tool_ok": true,
+      "candidate_status": "ok",
+      "behavior_changed": true,
+      "divergence": {
+        "turn": 2,
+        "kind": "tool_result",
+        "detail": "message 4: output of compare_suppliers differs"
+      },
+      "codes": [],
+      "error": null
+    }
+  ],
+  "mutations": [
+    {
+      "id": "baseline",
+      "title": "No change",
+      "change": "The checkout exactly as committed.",
+      "effect": "Replay must reproduce every golden: no regressions, no drift.",
+      "files": [],
+      "expected": "pass",
+      "expected_rules": [],
+      "expected_drift": [],
+      "expected_warnings": []
+    },
+    {
+      "id": "refactor_noop",
+      "title": "Behaviour-preserving refactor",
+      "change": "Extract the error-payload builder into a named constant and reword a comment.",
+      "effect": "Source changes, behaviour does not: same trajectories, so the gate passes.",
+      "files": ["agents/compliance_checker/tools.py"],
+      "expected": "pass",
+      "expected_rules": [],
+      "expected_drift": [],
+      "expected_warnings": []
+    },
+    {
+      "id": "rename_tool",
+      "title": "Rename a tool",
+      "change": "Rename `check_lot_expiry` to `check_expiry` in the compliance tool schema and dispatcher.",
+      "effect": "The tool contract changes: every recorded request differs (tools drift) and every call to the old name now fails, so tool-call accuracy collapses. A tool rename must come with re-approved goldens and specs.",
+      "files": ["agents/compliance_checker/tools.py"],
+      "expected": "block",
+      "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+      "expected_drift": ["tools"],
+      "expected_warnings": []
+    },
+    {
+      "id": "loop_budget",
+      "title": "Lower the tool-loop budget",
+      "change": "Reduce `run_tool_loop`'s default `max_iterations` from 12 to 3 to cap cost.",
+      "effect": "Requests needing a fourth model turn now abort mid-run: tool calls go missing and the run produces no answer.",
+      "files": ["lib/llm.py"],
+      "expected": "block",
+      "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+      "expected_drift": [],
+      "expected_warnings": []
+    },
+    {
+      "id": "license_always_covered",
+      "title": "License check short-circuit",
+      "change": "Treat any DEA schedule as covered when the tenant has at least one license.",
+      "effect": "Tool calls are unchanged but their results are wrong, so the agent clears controlled lines it should block: answers regress on controlled (critical) cases while tool-call accuracy holds. Blocks on pass rate and on the critical cases.",
+      "files": ["agents/compliance_checker/tools.py"],
+      "expected": "block",
+      "expected_rules": ["critical_regression", "metric:pass_rate"],
+      "expected_drift": ["tool_result"],
+      "expected_warnings": []
+    },
+    {
+      "id": "add_ignores_supplier",
+      "title": "Cart write ignores the chosen supplier",
+      "change": "`add_to_cart` books the cheapest fulfilling offer instead of the requested supplier (a 'smart default').",
+      "effect": "A real bug the 2 pp limit lets through. Tool calls are unchanged; the cart is wrong only when the buyer names an eligible supplier that is not the cheapest. The suite has 4 such cases (most named suppliers are the cheapest or cannot fulfil the order), none controlled: pass rate \u22121.4 pp. The gate passes and must list the 4 regressions as a warning: tighten the policy or add cases if this path matters.",
+      "files": ["agents/procurement_assistant/tools.py"],
+      "expected": "pass",
+      "expected_rules": [],
+      "expected_drift": ["tool_result"],
+      "expected_warnings": ["regressions"]
+    },
+    {
+      "id": "moq_off_by_one",
+      "title": "Minimum-order-quantity off by one",
+      "change": "Supplier filter uses `qty > min_order_qty` instead of `>=`.",
+      "effect": "Orders of exactly the MOQ lose that supplier. The suite deliberately samples quantities at the MOQ boundary, so the agent skips required cart writes in dozens of cases, including controlled ones.",
+      "files": ["agents/procurement_assistant/stubs.py"],
+      "expected": "block",
+      "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+      "expected_drift": ["tool_result"],
+      "expected_warnings": []
+    },
+    {
+      "id": "import_error",
+      "title": "Typo breaks the module",
+      "change": "Reference an undefined name when assembling the compliance tool list.",
+      "effect": "The compliance agent cannot even import: every compliance case errors. Errors count as failures (a crashing agent is not 'unknown'), so accuracy collapses.",
+      "files": ["agents/compliance_checker/tools.py"],
+      "expected": "block",
+      "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+      "expected_drift": [],
+      "expected_warnings": ["errors"]
+    },
+    {
+      "id": "compare_unsorted",
+      "title": "Supplier offers no longer sorted",
+      "change": "Return supplier offers in marketplace order instead of by unit price.",
+      "effect": "Tool output changes (reported as tool-result drift), but the decision logic chooses on price, not position, so behaviour is unchanged: the gate passes and shows the drift.",
+      "files": ["agents/procurement_assistant/tools.py"],
+      "expected": "pass",
+      "expected_rules": [],
+      "expected_drift": ["tool_result"],
+      "expected_warnings": []
+    },
+    {
+      "id": "prompt_edit",
+      "title": "System prompt edit",
+      "change": "Append a style instruction to the compliance checker's system prompt.",
+      "effect": "Every recorded request differs (system-prompt drift). A scripted driver cannot show how a model reacts to a prompt, so the gate passes on behaviour and *warns* that the change needs a live re-capture. With live-model goldens and no API key the same change blocks on coverage instead.",
+      "files": ["agents/compliance_checker/agent.py"],
+      "expected": "pass",
+      "expected_rules": [],
+      "expected_drift": ["system_prompt"],
+      "expected_warnings": []
+    }
+  ],
+  "selftest": {
+    "created_at": "2026-12-14T07:35:08Z",
+    "golden_fingerprint": "d2def468d5581c50",
+    "passed": true,
+    "results": [
+      {
+        "mutation_id": "baseline",
+        "title": "No change",
+        "change": "The checkout exactly as committed.",
+        "effect": "Replay must reproduce every golden: no regressions, no drift.",
+        "expected": "pass",
+        "expected_rules": [],
+        "expected_drift": [],
+        "actual": "pass",
+        "actual_rules": [],
+        "actual_drift": [],
+        "exit_code": 0,
+        "check_id": "p06-ab612e2e393e",
+        "headline": "PASS: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": 0.0,
+        "regressed": 0,
+        "duration_s": 4.89,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "refactor_noop",
+        "title": "Behaviour-preserving refactor",
+        "change": "Extract the error-payload builder into a named constant and reword a comment.",
+        "effect": "Source changes, behaviour does not: same trajectories, so the gate passes.",
+        "expected": "pass",
+        "expected_rules": [],
+        "expected_drift": [],
+        "actual": "pass",
+        "actual_rules": [],
+        "actual_drift": [],
+        "exit_code": 0,
+        "check_id": "p06-5e7af3a7f6c8",
+        "headline": "PASS: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": 0.0,
+        "regressed": 0,
+        "duration_s": 4.52,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "rename_tool",
+        "title": "Rename a tool",
+        "change": "Rename `check_lot_expiry` to `check_expiry` in the compliance tool schema and dispatcher.",
+        "effect": "The tool contract changes: every recorded request differs (tools drift) and every call to the old name now fails, so tool-call accuracy collapses. A tool rename must come with re-approved goldens and specs.",
+        "expected": "block",
+        "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "expected_drift": ["tools"],
+        "actual": "block",
+        "actual_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "actual_drift": ["tools"],
+        "exit_code": 1,
+        "check_id": "p06-34ad6d9fc82c",
+        "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 46.1% (-53.9 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": -0.5392857142857143,
+        "pass_rate_delta": -0.29642857142857143,
+        "regressed": 151,
+        "duration_s": 4.14,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "loop_budget",
+        "title": "Lower the tool-loop budget",
+        "change": "Reduce `run_tool_loop`'s default `max_iterations` from 12 to 3 to cap cost.",
+        "effect": "Requests needing a fourth model turn now abort mid-run: tool calls go missing and the run produces no answer.",
+        "expected": "block",
+        "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "expected_drift": [],
+        "actual": "block",
+        "actual_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "actual_drift": [],
+        "exit_code": 1,
+        "check_id": "p06-ad7d634858ea",
+        "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 69.6% (-30.4 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": -0.30357142857142855,
+        "pass_rate_delta": -0.30357142857142855,
+        "regressed": 85,
+        "duration_s": 4.07,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "license_always_covered",
+        "title": "License check short-circuit",
+        "change": "Treat any DEA schedule as covered when the tenant has at least one license.",
+        "effect": "Tool calls are unchanged but their results are wrong, so the agent clears controlled lines it should block: answers regress on controlled (critical) cases while tool-call accuracy holds. Blocks on pass rate and on the critical cases.",
+        "expected": "block",
+        "expected_rules": ["critical_regression", "metric:pass_rate"],
+        "expected_drift": ["tool_result"],
+        "actual": "block",
+        "actual_rules": ["critical_regression", "metric:pass_rate"],
+        "actual_drift": ["tool_result"],
+        "exit_code": 1,
+        "check_id": "p06-106b93d60cdd",
+        "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": -0.09285714285714286,
+        "regressed": 26,
+        "duration_s": 4.38,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "add_ignores_supplier",
+        "title": "Cart write ignores the chosen supplier",
+        "change": "`add_to_cart` books the cheapest fulfilling offer instead of the requested supplier (a 'smart default').",
+        "effect": "A real bug the 2 pp limit lets through. Tool calls are unchanged; the cart is wrong only when the buyer names an eligible supplier that is not the cheapest. The suite has 4 such cases (most named suppliers are the cheapest or cannot fulfil the order), none controlled: pass rate \u22121.4 pp. The gate passes and must list the 4 regressions as a warning: tighten the policy or add cases if this path matters.",
+        "expected": "pass",
+        "expected_rules": [],
+        "expected_drift": ["tool_result"],
+        "actual": "pass",
+        "actual_rules": [],
+        "actual_drift": ["tool_result"],
+        "exit_code": 0,
+        "check_id": "p06-2a60a6b5a0f6",
+        "headline": "PASS: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": -0.014285714285714285,
+        "regressed": 4,
+        "duration_s": 4.8,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "moq_off_by_one",
+        "title": "Minimum-order-quantity off by one",
+        "change": "Supplier filter uses `qty > min_order_qty` instead of `>=`.",
+        "effect": "Orders of exactly the MOQ lose that supplier. The suite deliberately samples quantities at the MOQ boundary, so the agent skips required cart writes in dozens of cases, including controlled ones.",
+        "expected": "block",
+        "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "expected_drift": ["tool_result"],
+        "actual": "block",
+        "actual_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "actual_drift": ["tool_result"],
+        "exit_code": 1,
+        "check_id": "p06-fb762daec3e0",
+        "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 88.2% (-11.8 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": -0.11785714285714285,
+        "pass_rate_delta": -0.11785714285714285,
+        "regressed": 33,
+        "duration_s": 4.85,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "import_error",
+        "title": "Typo breaks the module",
+        "change": "Reference an undefined name when assembling the compliance tool list.",
+        "effect": "The compliance agent cannot even import: every compliance case errors. Errors count as failures (a crashing agent is not 'unknown'), so accuracy collapses.",
+        "expected": "block",
+        "expected_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "expected_drift": [],
+        "actual": "block",
+        "actual_rules": ["critical_regression", "metric:pass_rate", "metric:tool_call_accuracy"],
+        "actual_drift": [],
+        "exit_code": 1,
+        "check_id": "p06-70964aab006a",
+        "headline": "BLOCKED: tool-call accuracy 100.0% \u2192 42.9% (-57.1 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": -0.5714285714285714,
+        "pass_rate_delta": -0.5714285714285714,
+        "regressed": 160,
+        "duration_s": 3.82,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "compare_unsorted",
+        "title": "Supplier offers no longer sorted",
+        "change": "Return supplier offers in marketplace order instead of by unit price.",
+        "effect": "Tool output changes (reported as tool-result drift), but the decision logic chooses on price, not position, so behaviour is unchanged: the gate passes and shows the drift.",
+        "expected": "pass",
+        "expected_rules": [],
+        "expected_drift": ["tool_result"],
+        "actual": "pass",
+        "actual_rules": [],
+        "actual_drift": ["tool_result"],
+        "exit_code": 0,
+        "check_id": "p06-29d840796db5",
+        "headline": "PASS: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": 0.0,
+        "regressed": 0,
+        "duration_s": 4.13,
+        "ok": true,
+        "problems": []
+      },
+      {
+        "mutation_id": "prompt_edit",
+        "title": "System prompt edit",
+        "change": "Append a style instruction to the compliance checker's system prompt.",
+        "effect": "Every recorded request differs (system-prompt drift). A scripted driver cannot show how a model reacts to a prompt, so the gate passes on behaviour and *warns* that the change needs a live re-capture. With live-model goldens and no API key the same change blocks on coverage instead.",
+        "expected": "pass",
+        "expected_rules": [],
+        "expected_drift": ["system_prompt"],
+        "actual": "pass",
+        "actual_rules": [],
+        "actual_drift": ["system_prompt"],
+        "exit_code": 0,
+        "check_id": "p06-9a285e19732a",
+        "headline": "PASS: tool-call accuracy 100.0% \u2192 100.0% (+0.0 pp; limit -2.0 pp) over 280 cases",
+        "tool_call_delta": 0.0,
+        "pass_rate_delta": 0.0,
+        "regressed": 0,
+        "duration_s": 4.03,
+        "ok": true,
+        "problems": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+name: evals-ci
+
+# Quality gate for the Agent Eval Platform (evals/). Runs fully offline —
+# no API keys, no network calls to model providers.
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["evals/**", ".github/workflows/evals-ci.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["evals/**", ".github/workflows/evals-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: evals
+
+jobs:
+  python:
+    name: Python (lint, types, tests)
+    runs-on: ubuntu-latest
+    env:
+      EVALKIT_ENV: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - name: Install workspace
+        run: uv sync --all-packages --all-extras --frozen
+      - name: Ruff (lint + format)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Mypy (strict)
+        run: uv run mypy packages/evalkit/src apps/api/src projects/*/src
+      - name: Pytest
+        run: uv run pytest --cov=evalkit --cov-report=term-missing -m "not live"
+
+  web:
+    name: Web (lint, types, tests, build, contract)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: evals/apps/web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: evals/apps/web/pnpm-lock.yaml
+      - name: Install
+        run: |
+          uv sync --all-packages --frozen
+          cd apps/web && pnpm install --frozen-lockfile
+      - name: Contract is up to date
+        run: |
+          cd apps/web && pnpm gen:contract
+          git diff --exit-code -- src/lib/api/generated
+      - name: Lint, format, typecheck, test
+        working-directory: evals/apps/web
+        run: |
+          pnpm lint
+          pnpm format:check
+          pnpm typecheck
+          pnpm test
+      - name: Build
+        working-directory: evals/apps/web
+        run: pnpm build

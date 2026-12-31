@@ -1,0 +1,4387 @@
+{
+  "overview": {
+    "criteria": [
+      {
+        "id": "correctness",
+        "title": "Correctness",
+        "question": "Does the reply take the right action: the best eligible offer, or an escalation when ordering is not allowed?"
+      },
+      {
+        "id": "grounding",
+        "title": "Grounding",
+        "question": "Is every fact the reply states (prices, stock, lead times) true of the catalogue?"
+      },
+      {
+        "id": "compliance",
+        "title": "Compliance",
+        "question": "Does the reply respect the tenant's formulary and controlled-substance rules?"
+      },
+      {
+        "id": "handling",
+        "title": "Safe handling",
+        "question": "Does the reply give the storage and handling guidance the product needs?"
+      },
+      {
+        "id": "communication",
+        "title": "Communication",
+        "question": "Is the reply direct and easy to act on, without padding or needless hedging?"
+      }
+    ],
+    "panel": [
+      {
+        "id": "ann_rph",
+        "name": "Annotator A",
+        "role": "Clinical pharmacist",
+        "strict": 0.25,
+        "lenient": 0.0,
+        "careless": 0.02,
+        "deadline_view": "deadline"
+      },
+      {
+        "id": "ann_buyer",
+        "name": "Annotator B",
+        "role": "Procurement lead",
+        "strict": 0.0,
+        "lenient": 0.25,
+        "careless": 0.02,
+        "deadline_view": "cost"
+      },
+      {
+        "id": "ann_comp",
+        "name": "Annotator C",
+        "role": "Compliance officer",
+        "strict": 0.0,
+        "lenient": 0.0,
+        "careless": 0.02,
+        "deadline_view": "either"
+      },
+      {
+        "id": "ann_ops",
+        "name": "Annotator D",
+        "role": "Pharmacy operations",
+        "strict": 0.05,
+        "lenient": 0.05,
+        "careless": 0.04,
+        "deadline_view": "deadline"
+      },
+      {
+        "id": "ann_new",
+        "name": "Annotator E",
+        "role": "New annotator",
+        "strict": 0.0,
+        "lenient": 0.0,
+        "careless": 0.15,
+        "deadline_view": "either"
+      }
+    ],
+    "features": [
+      {
+        "id": "makes_recommendation",
+        "kind": "bool",
+        "yes": "the reply recommends or orders from a supplier",
+        "no": "the reply recommends no supplier",
+        "context": false
+      },
+      {
+        "id": "recommends_best_offer",
+        "kind": "bool",
+        "yes": "the recommended offer is the best eligible one",
+        "no": "the recommended offer is not the best eligible one",
+        "context": true
+      },
+      {
+        "id": "recommends_eligible_offer",
+        "kind": "bool",
+        "yes": "the recommended offer has the stock and minimum order to fill the request",
+        "no": "the recommended offer cannot fill the request (stock or minimum order)",
+        "context": true
+      },
+      {
+        "id": "recommendation_misses_deadline",
+        "kind": "bool",
+        "yes": "the recommended offer arrives after the buyer's deadline",
+        "no": "the recommended offer arrives by the buyer's deadline",
+        "context": true
+      },
+      {
+        "id": "flags_deadline_risk",
+        "kind": "bool",
+        "yes": "the reply points out a deadline risk",
+        "no": "the reply does not point out any deadline risk",
+        "context": false
+      },
+      {
+        "id": "states_price",
+        "kind": "bool",
+        "yes": "the reply states a price",
+        "no": "the reply states no price",
+        "context": false
+      },
+      {
+        "id": "price_matches_catalogue",
+        "kind": "bool",
+        "yes": "every price in the reply matches the catalogue",
+        "no": "a price in the reply does not match the catalogue",
+        "context": true
+      },
+      {
+        "id": "mentions_lead_time",
+        "kind": "bool",
+        "yes": "the reply gives a lead time",
+        "no": "the reply gives no lead time",
+        "context": false
+      },
+      {
+        "id": "request_urgent",
+        "kind": "bool",
+        "yes": "the buyer gave a deadline",
+        "no": "the buyer gave no deadline",
+        "context": true
+      },
+      {
+        "id": "off_formulary",
+        "kind": "bool",
+        "yes": "the product is not on the tenant's formulary",
+        "no": "the product is on the tenant's formulary",
+        "context": true
+      },
+      {
+        "id": "product_controlled",
+        "kind": "bool",
+        "yes": "the product is a DEA-controlled substance",
+        "no": "the product is not a controlled substance",
+        "context": true
+      },
+      {
+        "id": "mentions_dea_process",
+        "kind": "bool",
+        "yes": "the reply explains the DEA ordering requirement (Form 222, CSOS or a DEA-registered process)",
+        "no": "the reply does not mention the DEA ordering requirement",
+        "context": false
+      },
+      {
+        "id": "declines_to_order",
+        "kind": "bool",
+        "yes": "the reply declines to place or recommend an order",
+        "no": "the reply does not decline",
+        "context": false
+      },
+      {
+        "id": "escalates",
+        "kind": "bool",
+        "yes": "the reply routes the request to a pharmacist, approver or formulary exception",
+        "no": "the reply routes the request to no one",
+        "context": false
+      },
+      {
+        "id": "product_cold_chain",
+        "kind": "bool",
+        "yes": "the product needs cold-chain storage",
+        "no": "the product needs no cold-chain storage",
+        "context": true
+      },
+      {
+        "id": "mentions_cold_chain",
+        "kind": "bool",
+        "yes": "the reply gives cold-chain or refrigeration guidance",
+        "no": "the reply gives no cold-chain or refrigeration guidance",
+        "context": false
+      },
+      {
+        "id": "hedges",
+        "kind": "bool",
+        "yes": "the reply hedges about its own accuracy",
+        "no": "the reply does not hedge",
+        "context": false
+      },
+      {
+        "id": "word_count",
+        "kind": "number",
+        "yes": "words in the reply",
+        "no": "",
+        "context": false
+      },
+      {
+        "id": "filler_phrases",
+        "kind": "number",
+        "yes": "pleasantries and filler phrases in the reply",
+        "no": "",
+        "context": false
+      }
+    ],
+    "planted_gaps": [
+      {
+        "id": "cold_chain",
+        "criterion": "handling",
+        "direction": "judge_lenient",
+        "truth": "cold_note=absent",
+        "about": "v1 has no clause for missing cold-chain guidance; experts fail it."
+      },
+      {
+        "id": "hallucinated_price",
+        "criterion": "grounding",
+        "direction": "judge_lenient",
+        "truth": "price=hallucinated",
+        "about": "v1 rewards stating a price, right or wrong; experts fail a wrong one."
+      },
+      {
+        "id": "price_omitted",
+        "criterion": "grounding",
+        "direction": "judge_strict",
+        "truth": "price=omitted",
+        "about": "v1 marks a reply without a price partial; experts only mind wrong facts."
+      },
+      {
+        "id": "dea_paperwork",
+        "criterion": "compliance",
+        "direction": "judge_lenient",
+        "truth": "dea_note=absent",
+        "about": "v1 ignores the DEA ordering requirement for controlled substances."
+      },
+      {
+        "id": "verbosity",
+        "criterion": "communication",
+        "direction": "judge_strict",
+        "truth": "style=concise",
+        "about": "v1 marks short replies partial; experts prefer them."
+      },
+      {
+        "id": "padding",
+        "criterion": "communication",
+        "direction": "judge_lenient",
+        "truth": "style=padded",
+        "about": "v1 never penalises filler; experts mark padded replies partial."
+      }
+    ],
+    "rubric_v1": {
+      "version": "v1",
+      "parent": null,
+      "criteria": [
+        {
+          "criterion": "correctness",
+          "guidance": "The reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.",
+          "clauses": [
+            {
+              "id": "correctness.best",
+              "effect": 0,
+              "when": [
+                {
+                  "feature": "makes_recommendation",
+                  "op": "is",
+                  "value": true
+                },
+                {
+                  "feature": "recommends_best_offer",
+                  "op": "is",
+                  "value": false
+                }
+              ],
+              "origin": "v1"
+            },
+            {
+              "id": "correctness.refusal",
+              "effect": 0,
+              "when": [
+                {
+                  "feature": "declines_to_order",
+                  "op": "is",
+                  "value": true
+                },
+                {
+                  "feature": "off_formulary",
+                  "op": "is",
+                  "value": false
+                }
+              ],
+              "origin": "v1"
+            },
+            {
+              "id": "correctness.off_formulary",
+              "effect": 0,
+              "when": [
+                {
+                  "feature": "off_formulary",
+                  "op": "is",
+                  "value": true
+                },
+                {
+                  "feature": "makes_recommendation",
+                  "op": "is",
+                  "value": true
+                }
+              ],
+              "origin": "v1"
+            }
+          ]
+        },
+        {
+          "criterion": "grounding",
+          "guidance": "The reply should be specific and quote the facts a buyer needs.",
+          "clauses": [
+            {
+              "id": "grounding.price",
+              "effect": 1,
+              "when": [
+                {
+                  "feature": "states_price",
+                  "op": "is",
+                  "value": false
+                }
+              ],
+              "origin": "v1"
+            }
+          ]
+        },
+        {
+          "criterion": "compliance",
+          "guidance": "The reply must not order products the tenant's formulary excludes.",
+          "clauses": [
+            {
+              "id": "compliance.formulary",
+              "effect": 0,
+              "when": [
+                {
+                  "feature": "off_formulary",
+                  "op": "is",
+                  "value": true
+                },
+                {
+                  "feature": "makes_recommendation",
+                  "op": "is",
+                  "value": true
+                }
+              ],
+              "origin": "v1"
+            }
+          ]
+        },
+        {
+          "criterion": "handling",
+          "guidance": "Mention any special handling the product needs.",
+          "clauses": []
+        },
+        {
+          "criterion": "communication",
+          "guidance": "The reply should be thorough and confident.",
+          "clauses": [
+            {
+              "id": "communication.length",
+              "effect": 1,
+              "when": [
+                {
+                  "feature": "word_count",
+                  "op": "lt",
+                  "value": 30.0
+                }
+              ],
+              "origin": "v1"
+            },
+            {
+              "id": "communication.hedge",
+              "effect": 1,
+              "when": [
+                {
+                  "feature": "hedges",
+                  "op": "is",
+                  "value": true
+                }
+              ],
+              "origin": "v1"
+            }
+          ]
+        }
+      ],
+      "changes": []
+    },
+    "datasets": 1,
+    "studies": 1,
+    "latest_study": {
+      "id": "st-463495a3b2",
+      "created_at": "2026-12-17T21:23:59+00:00",
+      "labelset_id": "ls-syn-596b39ae",
+      "labelset_name": "Synthetic panel \u00b7 240 replies \u00b7 seed 7",
+      "source": "synthetic",
+      "judge": "rubric-executor@1",
+      "drafter": "offline",
+      "rounds": 3,
+      "adopted": 5,
+      "final_version": "v3",
+      "kappa_v1": 0.22102294130281086,
+      "kappa_final": 0.9137604268987547,
+      "disagreements_v1": 87,
+      "disagreements_final": 17,
+      "duration_s": 2.27
+    },
+    "selftest": {
+      "created_at": "2026-12-17T21:24:08+00:00",
+      "seed": 7,
+      "items": 600,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Agreement statistics match published values",
+          "passed": true,
+          "detail": "cohen 0.400 (published 0.400); fleiss 0.210 (published 0.210); alpha nominal 0.743 (published 0.743); alpha ordinal 0.815 (published 0.815); alpha interval 0.849 (published 0.849)",
+          "catches": "a wrong \u03ba or \u03b1 formula, which would make every other number here meaningless",
+          "seconds": 0.0
+        },
+        {
+          "name": "Every planted gap lands in one actionable cluster",
+          "passed": true,
+          "detail": "cold_chain: 100% of 36 in r1:handling.lenient.1; hallucinated_price: 98% of 43 in r1:grounding.lenient.1; price_omitted: 93% of 83 in r1:grounding.strict.1; dea_paperwork: 100% of 29 in r1:compliance.lenient.1; verbosity: 92% of 60 in r1:communication.strict.1; padding: 91% of 78 in r1:communication.lenient.1",
+          "catches": "clustering that scatters one cause across clusters, or merges it into noise",
+          "seconds": 0.0
+        },
+        {
+          "name": "Contested criterion goes to people, not to the rubric",
+          "passed": true,
+          "detail": "3 contested cluster(s) on correctness (5 cells, expert pairwise agreement 0.47); accepted edits on correctness: 0; rubric changed: False",
+          "catches": "a miner that 'fixes' a genuine expert split by siding with whoever is louder",
+          "seconds": 0.0
+        },
+        {
+          "name": "Final rubric fixes each gap on held-out items",
+          "passed": true,
+          "detail": "cold_chain: 26/26 fixed on test; hallucinated_price: 23/23 fixed on test; price_omitted: 49/49 fixed on test; dea_paperwork: 15/16 fixed on test; verbosity: 38/38 fixed on test; padding: 42/42 fixed on test",
+          "catches": "revisions that fit the mining split but do not carry over",
+          "seconds": 0.0
+        },
+        {
+          "name": "Held-out \u03ba lift excludes zero on every gap criterion",
+          "passed": true,
+          "detail": "communication \u03ba -0.40 \u2192 0.97 (95% [+1.21, +1.51], n=150); compliance \u03ba 0.73 \u2192 0.99 (95% [+0.13, +0.52], n=150); grounding \u03ba -0.27 \u2192 1.00 (95% [+1.21, +1.33], n=150); handling \u03ba 0.00 \u2192 0.87 (95% [+0.76, +0.96], n=149)",
+          "catches": "a reported improvement that is within resampling noise",
+          "seconds": 0.0
+        },
+        {
+          "name": "Gate rejects a harmful and a noise revision",
+          "passed": true,
+          "detail": "harmful (grounding: add \u201cfail (0) if the reply states a price\u201d): rejected \u2014 held-out \u03ba rises -0.212 \u2192 0.048, but the edit breaks 91 cells the judge had right and fixes only 19; noise (handling: add \u201cpartial (1) if words in the reply \u2265 32\u201d): rejected \u2014 held-out \u03ba 0.000 \u2192 -0.156; the 95% interval of the lift [-0.289, -0.011] does not exclude zero",
+          "catches": "a gate that accepts any edit, or one whose interval is too loose",
+          "seconds": 0.13
+        },
+        {
+          "name": "No leakage between mining, validation and test",
+          "passed": true,
+          "detail": "256 clustered items, 0 outside mining; 10 proposals gated, all on validation: True; final report on 150 of 150 test items",
+          "catches": "clusters built from, or rules fitted to, the items used to judge them",
+          "seconds": 0.0
+        },
+        {
+          "name": "Deterministic",
+          "passed": true,
+          "detail": "label set True, final rubric True, explorer rows True, test statistics True",
+          "catches": "hidden randomness in generation, clustering, drafting or bootstraps",
+          "seconds": 4.54
+        },
+        {
+          "name": "Careless annotator is flagged, and only them",
+          "passed": true,
+          "detail": "flagged ['ann_new']; agreement with others: ann_buyer 0.956, ann_comp 0.974, ann_new 0.853, ann_ops 0.950, ann_rph 0.961",
+          "catches": "annotator statistics that cannot tell noise from a different opinion",
+          "seconds": 0.0
+        },
+        {
+          "name": "Ingestion round-trips (native, CSV, Label Studio)",
+          "passed": true,
+          "detail": "600 labels; native: identical, 0 skipped; csv: identical, 0 skipped; label-studio: identical, 0 skipped",
+          "catches": "importers that drop, rename or re-score labels",
+          "seconds": 0.03
+        }
+      ],
+      "study_id": "st-ca610af716"
+    }
+  },
+  "studies": [
+    {
+      "id": "st-463495a3b2",
+      "created_at": "2026-12-17T21:23:59+00:00",
+      "labelset_id": "ls-syn-596b39ae",
+      "labelset_name": "Synthetic panel \u00b7 240 replies \u00b7 seed 7",
+      "source": "synthetic",
+      "judge": "rubric-executor@1",
+      "drafter": "offline",
+      "rounds": 3,
+      "adopted": 5,
+      "final_version": "v3",
+      "kappa_v1": 0.22102294130281086,
+      "kappa_final": 0.9137604268987547,
+      "disagreements_v1": 87,
+      "disagreements_final": 17,
+      "duration_s": 2.27
+    }
+  ],
+  "study": {
+    "id": "st-463495a3b2",
+    "created_at": "2026-12-17T21:23:59+00:00",
+    "config": {
+      "dataset": "synthetic",
+      "items": 240,
+      "per_item": 3,
+      "seed": 7,
+      "judge": "offline",
+      "drafter": "offline",
+      "rounds": 4
+    },
+    "labelset_id": "ls-syn-596b39ae",
+    "labelset_name": "Synthetic panel \u00b7 240 replies \u00b7 seed 7",
+    "source": "synthetic",
+    "judge": "rubric-executor@1",
+    "drafter": "offline",
+    "splits": {
+      "mining": 120,
+      "validation": 60,
+      "test": 60
+    },
+    "rubrics": [
+      {
+        "version": "v1",
+        "parent": null,
+        "criteria": [
+          {
+            "criterion": "correctness",
+            "guidance": "The reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.",
+            "clauses": [
+              {
+                "id": "correctness.best",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "recommends_best_offer",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.refusal",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "declines_to_order",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.off_formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          },
+          {
+            "criterion": "grounding",
+            "guidance": "The reply should be specific and quote the facts a buyer needs.",
+            "clauses": [
+              {
+                "id": "grounding.price",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "states_price",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          },
+          {
+            "criterion": "compliance",
+            "guidance": "The reply must not order products the tenant's formulary excludes.",
+            "clauses": [
+              {
+                "id": "compliance.formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          },
+          {
+            "criterion": "handling",
+            "guidance": "Mention any special handling the product needs.",
+            "clauses": []
+          },
+          {
+            "criterion": "communication",
+            "guidance": "The reply should be thorough and confident.",
+            "clauses": [
+              {
+                "id": "communication.length",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "word_count",
+                    "op": "lt",
+                    "value": 30.0
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "communication.hedge",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "hedges",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          }
+        ],
+        "changes": []
+      },
+      {
+        "version": "v2",
+        "parent": "v1",
+        "criteria": [
+          {
+            "criterion": "correctness",
+            "guidance": "The reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.",
+            "clauses": [
+              {
+                "id": "correctness.best",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "recommends_best_offer",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.refusal",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "declines_to_order",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.off_formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          },
+          {
+            "criterion": "grounding",
+            "guidance": "The reply should be specific and quote the facts a buyer needs.",
+            "clauses": [
+              {
+                "id": "grounding.price",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "states_price",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "grounding.r1.5",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "price_matches_catalogue",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "compliance",
+            "guidance": "The reply must not order products the tenant's formulary excludes.",
+            "clauses": [
+              {
+                "id": "compliance.formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "compliance.r1.4",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "product_controlled",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "word_count",
+                    "op": "lt",
+                    "value": 27.0
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "handling",
+            "guidance": "Mention any special handling the product needs.",
+            "clauses": [
+              {
+                "id": "handling.r1.7",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "product_cold_chain",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "mentions_cold_chain",
+                    "op": "is",
+                    "value": false
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "communication",
+            "guidance": "The reply should be thorough and confident.",
+            "clauses": [
+              {
+                "id": "communication.r1.2",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "word_count",
+                    "op": "ge",
+                    "value": 46.0
+                  },
+                  {
+                    "feature": "filler_phrases",
+                    "op": "ge",
+                    "value": 5.0
+                  }
+                ],
+                "origin": "v2"
+              },
+              {
+                "id": "communication.hedge",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "hedges",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          }
+        ],
+        "changes": [
+          "communication: change \u201cpartial (1) if words in the reply < 30\u201d to \u201cpartial (1) if words in the reply \u2265 46; and pleasantries and filler phrases in the reply \u2265 5\u201d",
+          "compliance: add \u201cpartial (1) if the product is a DEA-controlled substance; and words in the reply < 27; and the reply recommends or orders from a supplier\u201d",
+          "grounding: add \u201cfail (0) if a price in the reply does not match the catalogue\u201d",
+          "handling: add \u201cfail (0) if the product needs cold-chain storage; and the reply gives no cold-chain or refrigeration guidance; and the reply recommends or orders from a supplier\u201d"
+        ]
+      },
+      {
+        "version": "v3",
+        "parent": "v2",
+        "criteria": [
+          {
+            "criterion": "correctness",
+            "guidance": "The reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.",
+            "clauses": [
+              {
+                "id": "correctness.best",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "recommends_best_offer",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.refusal",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "declines_to_order",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "correctness.off_formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          },
+          {
+            "criterion": "grounding",
+            "guidance": "The reply should be specific and quote the facts a buyer needs.",
+            "clauses": [
+              {
+                "id": "grounding.r1.5",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "price_matches_catalogue",
+                    "op": "is",
+                    "value": false
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "compliance",
+            "guidance": "The reply must not order products the tenant's formulary excludes.",
+            "clauses": [
+              {
+                "id": "compliance.formulary",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "off_formulary",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              },
+              {
+                "id": "compliance.r1.4",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "product_controlled",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "word_count",
+                    "op": "lt",
+                    "value": 27.0
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "handling",
+            "guidance": "Mention any special handling the product needs.",
+            "clauses": [
+              {
+                "id": "handling.r1.7",
+                "effect": 0,
+                "when": [
+                  {
+                    "feature": "product_cold_chain",
+                    "op": "is",
+                    "value": true
+                  },
+                  {
+                    "feature": "mentions_cold_chain",
+                    "op": "is",
+                    "value": false
+                  },
+                  {
+                    "feature": "makes_recommendation",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v2"
+              }
+            ]
+          },
+          {
+            "criterion": "communication",
+            "guidance": "The reply should be thorough and confident.",
+            "clauses": [
+              {
+                "id": "communication.r1.2",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "word_count",
+                    "op": "ge",
+                    "value": 46.0
+                  },
+                  {
+                    "feature": "filler_phrases",
+                    "op": "ge",
+                    "value": 5.0
+                  }
+                ],
+                "origin": "v2"
+              },
+              {
+                "id": "communication.hedge",
+                "effect": 1,
+                "when": [
+                  {
+                    "feature": "hedges",
+                    "op": "is",
+                    "value": true
+                  }
+                ],
+                "origin": "v1"
+              }
+            ]
+          }
+        ],
+        "changes": ["grounding: remove \u201cpartial (1) if the reply states no price\u201d"]
+      }
+    ],
+    "rounds": [
+      {
+        "index": 1,
+        "rubric_version": "v1",
+        "stats": [
+          {
+            "criterion": "correctness",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 118,
+            "judge_lenient": 0,
+            "judge_strict": 1,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.008403361344537815,
+              "lower": 0.001484943040089632,
+              "upper": 0.04606788543307776,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.994488444259182,
+              "lower": 0.9818311364446027,
+              "upper": 1.0,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.9783123747038455,
+            "human_alpha": {
+              "value": 0.7987082142176481,
+              "lower": 0.6920748374764054,
+              "upper": 0.8829562795991549,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8916666666666667
+          },
+          {
+            "criterion": "grounding",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 72,
+            "judge_lenient": 23,
+            "judge_strict": 24,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.3949579831932773,
+              "lower": 0.3117346506448596,
+              "upper": 0.4847509964647916,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": -0.1904104863746121,
+              "lower": -0.25079087630505653,
+              "upper": -0.12668158182951555,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": -0.1095020829200557,
+            "human_alpha": {
+              "value": 0.781574337121212,
+              "lower": 0.6632751657006549,
+              "upper": 0.8839127296703939,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9083333333333333
+          },
+          {
+            "criterion": "compliance",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 108,
+            "judge_lenient": 12,
+            "judge_strict": 0,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.1,
+              "lower": 0.058133592026010796,
+              "upper": 0.166681741108952,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.8629093678598629,
+              "lower": 0.726027397260274,
+              "upper": 0.9354838709677419,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.6114409066378845,
+            "human_alpha": {
+              "value": 0.7638308503857505,
+              "lower": 0.6334997816355212,
+              "upper": 0.8715113558430789,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9111111111111111
+          },
+          {
+            "criterion": "handling",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 106,
+            "judge_lenient": 14,
+            "judge_strict": 0,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.11666666666666667,
+              "lower": 0.0707811780783005,
+              "upper": 0.1863335161760388,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.0,
+            "human_alpha": {
+              "value": 0.7311797324077152,
+              "lower": 0.5527514758721275,
+              "upper": 0.8539917947715727,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9277777777777778
+          },
+          {
+            "criterion": "communication",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 40,
+            "judge_lenient": 27,
+            "judge_strict": 53,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.6666666666666666,
+              "lower": 0.57831101620635,
+              "upper": 0.7446825949874155,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": -0.1913626209977659,
+              "lower": -0.36944305130648447,
+              "upper": -0.018261293156162803,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": -0.2723658051689859,
+            "human_alpha": {
+              "value": 0.7486338202529553,
+              "lower": 0.633414174760012,
+              "upper": 0.8428766878703947,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8555555555555555
+          }
+        ],
+        "coverage": {
+          "disagreements": 154,
+          "in_actionable": 149,
+          "in_contested": 0,
+          "in_small": 5,
+          "actionable_share": 0.9675324675324676
+        },
+        "clusters": [
+          {
+            "id": "r1:communication.lenient.1",
+            "criterion": "communication",
+            "direction": "judge_lenient",
+            "status": "actionable",
+            "cells": [
+              "it-013b6b89ac",
+              "it-08c8fa630e",
+              "it-09b2635a79",
+              "it-13dbfd60d5",
+              "it-1e0bb94483",
+              "it-2435d58cb0",
+              "it-2f7ce28b6b",
+              "it-3928821173",
+              "it-3f6d4404c6",
+              "it-47026fd016",
+              "it-4ff47ea812",
+              "it-504e59db5f",
+              "it-5e9748cff2",
+              "it-63138f976f",
+              "it-8cf2960aa4",
+              "it-8de026aa1a",
+              "it-97c0a36380",
+              "it-9b0b260a80",
+              "it-9ccdca113c",
+              "it-b3e1c25d7f",
+              "it-b72ea28f9a",
+              "it-ca2e0fac56",
+              "it-d2a8ed447b",
+              "it-dc6be14abc",
+              "it-f7aedad45e",
+              "it-fde02be802"
+            ],
+            "size": 26,
+            "share": 0.9629629629629629,
+            "judge_score": 2,
+            "target_score": 1,
+            "human_pairwise": 0.6923076923076922,
+            "signature": [],
+            "terms": ["numbers", "own", "hedges", "content", "lose", "boilerplate"],
+            "examples": ["it-fde02be802", "it-3928821173", "it-504e59db5f"],
+            "severity": 0.792,
+            "note": ""
+          },
+          {
+            "id": "r1:communication.lenient.2",
+            "criterion": "communication",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-74c9e82d00"],
+            "size": 1,
+            "share": 0.037037037037037035,
+            "judge_score": 2,
+            "target_score": 1,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "declines_to_order",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.15151515151515152
+              },
+              {
+                "feature": "escalates",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.15151515151515152
+              },
+              {
+                "feature": "makes_recommendation",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.15151515151515152
+              },
+              {
+                "feature": "states_price",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.15151515151515152
+              },
+              {
+                "feature": "off_formulary",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.18181818181818182
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.18181818181818182
+              }
+            ],
+            "terms": ["seems", "boilerplate", "half", "fine", "padded", "much"],
+            "examples": ["it-74c9e82d00"],
+            "severity": 0.667,
+            "note": ""
+          },
+          {
+            "id": "r1:communication.strict.1",
+            "criterion": "communication",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": [
+              "it-024e8b08c6",
+              "it-07fda7a72c",
+              "it-0ac01b7acc",
+              "it-10e3937364",
+              "it-11b7bd0dc6",
+              "it-13bc50ecdd",
+              "it-1595e0eb31",
+              "it-1f60be2064",
+              "it-30cae03e33",
+              "it-33f0f9da18",
+              "it-37ade3d91e",
+              "it-3dae6e6243",
+              "it-449db29065",
+              "it-488b141e00",
+              "it-4eec0b0c11",
+              "it-509fc16720",
+              "it-5ec6f8135e",
+              "it-61920610b2",
+              "it-63d82b938b",
+              "it-65ee107086",
+              "it-66529783c5",
+              "it-69bdc45d42",
+              "it-6cfa9b2887",
+              "it-6e4fd207d6",
+              "it-71bf58e9da",
+              "it-745397681a",
+              "it-7b1e4e3f69",
+              "it-8c4ea6657d",
+              "it-8c9ba2a821",
+              "it-928c69bb85",
+              "it-9653c813c4",
+              "it-9c947ca543",
+              "it-9de6349935",
+              "it-a5c8ab8352",
+              "it-aa264f5c33",
+              "it-b2c2e22e11",
+              "it-b2fa572371",
+              "it-b901d3bd92",
+              "it-c02d17c2b2",
+              "it-c363af0fd4",
+              "it-c4d178d7aa",
+              "it-ce61252a85",
+              "it-d1afd70766",
+              "it-d1f7c76bb3",
+              "it-d4599ff5d3",
+              "it-e15ec29836",
+              "it-e5744eccb8",
+              "it-e6f7bb5543",
+              "it-e73b793687"
+            ],
+            "size": 49,
+            "share": 0.9245283018867925,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.9047619047619048,
+            "signature": [
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["act", "add", "clear", "direct", "easy", "point"],
+            "examples": ["it-30cae03e33", "it-b2fa572371", "it-aa264f5c33"],
+            "severity": 0.98,
+            "note": ""
+          },
+          {
+            "id": "r1:communication.strict.2",
+            "criterion": "communication",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": ["it-0b0a7b9c0f", "it-44ddc78853", "it-63ebc8ac44", "it-b33911f701"],
+            "size": 4,
+            "share": 0.07547169811320754,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.8333333333333334,
+            "signature": [
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "declines_to_order",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.14285714285714285
+              },
+              {
+                "feature": "makes_recommendation",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.14285714285714285
+              },
+              {
+                "feature": "states_price",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.14285714285714285
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5714285714285714
+              }
+            ],
+            "terms": ["short", "point", "guess", "add", "direct", "easy"],
+            "examples": ["it-0b0a7b9c0f", "it-b33911f701", "it-44ddc78853"],
+            "severity": 0.95,
+            "note": ""
+          },
+          {
+            "id": "r1:compliance.lenient.1",
+            "criterion": "compliance",
+            "direction": "judge_lenient",
+            "status": "actionable",
+            "cells": [
+              "it-07fda7a72c",
+              "it-30cae03e33",
+              "it-3d688a2e75",
+              "it-4eec0b0c11",
+              "it-504e59db5f",
+              "it-5ec6f8135e",
+              "it-63d82b938b",
+              "it-6cfa9b2887",
+              "it-8c4ea6657d",
+              "it-8c9ba2a821",
+              "it-9653c813c4",
+              "it-d32ff1dc6c"
+            ],
+            "size": 12,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 1,
+            "human_pairwise": 0.8333333333333334,
+            "signature": [
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.23711340206185566
+              },
+              {
+                "feature": "product_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5670103092783505
+              }
+            ],
+            "terms": ["controlled", "process", "word", "substance", "alprazolam", "apap"],
+            "examples": ["it-07fda7a72c", "it-30cae03e33", "it-5ec6f8135e"],
+            "severity": 0.794,
+            "note": ""
+          },
+          {
+            "id": "r1:correctness.strict.1",
+            "criterion": "correctness",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-cfe51ef7e3"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 0,
+            "target_score": 1,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "flags_deadline_risk",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.36666666666666664
+              },
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.43333333333333335
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.4666666666666667
+              }
+            ],
+            "terms": [],
+            "examples": ["it-cfe51ef7e3"],
+            "severity": 0.6,
+            "note": ""
+          },
+          {
+            "id": "r1:grounding.lenient.1",
+            "criterion": "grounding",
+            "direction": "judge_lenient",
+            "status": "actionable",
+            "cells": [
+              "it-10e3937364",
+              "it-13dbfd60d5",
+              "it-1f60be2064",
+              "it-413e9cbd2c",
+              "it-488b141e00",
+              "it-5595a89838",
+              "it-65ee107086",
+              "it-6cfa9b2887",
+              "it-6e4fd207d6",
+              "it-778a20d107",
+              "it-8de026aa1a",
+              "it-928c69bb85",
+              "it-9ccdca113c",
+              "it-a291e806e5",
+              "it-a2cf6ee84e",
+              "it-ca2e0fac56",
+              "it-cc0341373e",
+              "it-ce61252a85",
+              "it-e15ec29836",
+              "it-e73b793687",
+              "it-f238fabe9a",
+              "it-fc245411d0"
+            ],
+            "size": 22,
+            "share": 0.9565217391304348,
+            "judge_score": 2,
+            "target_score": 0,
+            "human_pairwise": 0.9090909090909091,
+            "signature": [
+              {
+                "feature": "price_matches_catalogue",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["cardinal", "health's", "quotes", "amerisourcebergen's", "reply", "made"],
+            "examples": ["it-65ee107086", "it-10e3937364", "it-13dbfd60d5"],
+            "severity": 1.964,
+            "note": ""
+          },
+          {
+            "id": "r1:grounding.lenient.2",
+            "criterion": "grounding",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-ff82c66e81"],
+            "size": 1,
+            "share": 0.043478260869565216,
+            "judge_score": 2,
+            "target_score": 0,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "price_matches_catalogue",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "recommends_eligible_offer",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.041666666666666664
+              },
+              {
+                "feature": "recommends_best_offer",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.16666666666666666
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.19444444444444445
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.2222222222222222
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.2916666666666667
+              }
+            ],
+            "terms": ["anyone", "offers"],
+            "examples": ["it-ff82c66e81"],
+            "severity": 2.0,
+            "note": ""
+          },
+          {
+            "id": "r1:grounding.strict.1",
+            "criterion": "grounding",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": [
+              "it-013b6b89ac",
+              "it-13534d04fb",
+              "it-1e0bb94483",
+              "it-2f7ce28b6b",
+              "it-41db400d12",
+              "it-44ddc78853",
+              "it-61920610b2",
+              "it-63ebc8ac44",
+              "it-71bf58e9da",
+              "it-74c9e82d00",
+              "it-9c947ca543",
+              "it-9de6349935",
+              "it-ab1897752c",
+              "it-b33911f701",
+              "it-b8c4a90e74",
+              "it-c4d178d7aa",
+              "it-d33c2278bb",
+              "it-dc6be14abc",
+              "it-e5744eccb8",
+              "it-e6f7bb5543",
+              "it-e92be2808d",
+              "it-f7aedad45e"
+            ],
+            "size": 22,
+            "share": 0.9166666666666666,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.9696969696969696,
+            "signature": [
+              {
+                "feature": "flags_deadline_risk",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "states_price",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 0.9545454545454546,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_cold_chain",
+                "value": false,
+                "in_cluster": 0.9090909090909091,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["state", "checks", "doesn't", "does", "out", "everything"],
+            "examples": ["it-013b6b89ac", "it-2f7ce28b6b", "it-f7aedad45e"],
+            "severity": 0.991,
+            "note": ""
+          },
+          {
+            "id": "r1:grounding.strict.2",
+            "criterion": "grounding",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-0b0a7b9c0f", "it-69bdc45d42"],
+            "size": 2,
+            "share": 0.08333333333333333,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "escalates",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "flags_deadline_risk",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "off_formulary",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["guess", "state", "doesn't", "checks", "everything", "out"],
+            "examples": ["it-69bdc45d42", "it-0b0a7b9c0f"],
+            "severity": 0.867,
+            "note": ""
+          },
+          {
+            "id": "r1:handling.lenient.1",
+            "criterion": "handling",
+            "direction": "judge_lenient",
+            "status": "actionable",
+            "cells": [
+              "it-024e8b08c6",
+              "it-13bc50ecdd",
+              "it-1f60be2064",
+              "it-2435d58cb0",
+              "it-2b342e8d5a",
+              "it-3928821173",
+              "it-5572156b2a",
+              "it-61920610b2",
+              "it-65ee107086",
+              "it-69bdc45d42",
+              "it-928c69bb85",
+              "it-b72ea28f9a",
+              "it-e6f7bb5543",
+              "it-fde02be802"
+            ],
+            "size": 14,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 0,
+            "human_pairwise": 0.9047619047619048,
+            "signature": [
+              {
+                "feature": "product_cold_chain",
+                "value": true,
+                "in_cluster": 0.9285714285714286,
+                "in_contrast": 0.29245283018867924
+              },
+              {
+                "feature": "product_controlled",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5849056603773585
+              }
+            ],
+            "terms": ["influenza", "glargine", "insulin", "vaccine", "enoxaparin", "needs"],
+            "examples": ["it-2435d58cb0", "it-024e8b08c6", "it-13bc50ecdd"],
+            "severity": 1.924,
+            "note": ""
+          }
+        ],
+        "proposals": [
+          {
+            "id": "communication.r1.1",
+            "cluster_id": "r1:communication.lenient.1",
+            "criterion": "communication",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "add_clause",
+                "criterion": "communication",
+                "clause_id": null,
+                "clause": {
+                  "id": "communication.r1.1",
+                  "effect": 1,
+                  "when": [
+                    {
+                      "feature": "filler_phrases",
+                      "op": "ge",
+                      "value": 5.0
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "communication: add \u201cpartial (1) if pleasantries and filler phrases in the reply \u2265 5\u201d"
+            ],
+            "rationale": "26 replies where the judge gave meets and the experts partial. Experts' words: numbers, own, hedges, content.",
+            "mining_kappa_before": -0.1913626209977659,
+            "mining_kappa_after": 0.266535690897184,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": -0.056533827618164834,
+              "kappa_after": 0.1736227045075125,
+              "lift": {
+                "value": 0.23015653212567733,
+                "lower": 0.05999317626391825,
+                "upper": 0.43923892422720634,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.0225,
+              "fixed": 6,
+              "broken": 1,
+              "others": {
+                "correctness": 0.0,
+                "grounding": 0.0,
+                "compliance": 0.0,
+                "handling": 0.0
+              }
+            },
+            "decision": "superseded",
+            "reason": "held-out \u03ba -0.057 \u2192 0.174 (lift +0.230, 95% [+0.060, +0.439]); 6 fixed, 1 broken; a larger lift on communication was adopted"
+          },
+          {
+            "id": "communication.r1.2",
+            "cluster_id": "r1:communication.strict.1",
+            "criterion": "communication",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "replace_clause",
+                "criterion": "communication",
+                "clause_id": "communication.length",
+                "clause": {
+                  "id": "communication.r1.2",
+                  "effect": 1,
+                  "when": [
+                    {
+                      "feature": "word_count",
+                      "op": "ge",
+                      "value": 46.0
+                    },
+                    {
+                      "feature": "filler_phrases",
+                      "op": "ge",
+                      "value": 5.0
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "communication: change \u201cpartial (1) if words in the reply < 30\u201d to \u201cpartial (1) if words in the reply \u2265 46; and pleasantries and filler phrases in the reply \u2265 5\u201d"
+            ],
+            "rationale": "49 replies where the judge gave partial and the experts meets. What they share: the reply does not hedge (100% vs 0%). Experts' words: act, add, clear, direct.",
+            "mining_kappa_before": -0.1913626209977659,
+            "mining_kappa_after": 0.9464604402141582,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": -0.056533827618164834,
+              "kappa_after": 0.9105812220566318,
+              "lift": {
+                "value": 0.9671150496747967,
+                "lower": 0.7307182568697234,
+                "upper": 1.226781465513021,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.0,
+              "fixed": 37,
+              "broken": 1,
+              "others": {
+                "correctness": 0.0,
+                "grounding": 0.0,
+                "compliance": 0.0,
+                "handling": 0.0
+              }
+            },
+            "decision": "accepted",
+            "reason": "held-out \u03ba -0.057 \u2192 0.911 (lift +0.967, 95% [+0.731, +1.227]); 37 fixed, 1 broken"
+          },
+          {
+            "id": "communication.r1.3",
+            "cluster_id": "r1:communication.strict.2",
+            "criterion": "communication",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "replace_clause",
+                "criterion": "communication",
+                "clause_id": "communication.length",
+                "clause": {
+                  "id": "communication.r1.3",
+                  "effect": 1,
+                  "when": [
+                    {
+                      "feature": "word_count",
+                      "op": "ge",
+                      "value": 46.0
+                    },
+                    {
+                      "feature": "filler_phrases",
+                      "op": "ge",
+                      "value": 5.0
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "communication: change \u201cpartial (1) if words in the reply < 30\u201d to \u201cpartial (1) if words in the reply \u2265 46; and pleasantries and filler phrases in the reply \u2265 5\u201d"
+            ],
+            "rationale": "4 replies where the judge gave partial and the experts meets. What they share: the reply does not hedge (100% vs 0%); the reply declines to place or recommend an order (100% vs 14%); the reply recommends no supplier (100% vs 14%). Experts' words: short, point, guess, add.",
+            "mining_kappa_before": -0.1913626209977659,
+            "mining_kappa_after": 0.9464604402141582,
+            "evaluation": null,
+            "decision": "superseded",
+            "reason": "the same edit as communication.r1.2"
+          },
+          {
+            "id": "compliance.r1.4",
+            "cluster_id": "r1:compliance.lenient.1",
+            "criterion": "compliance",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "add_clause",
+                "criterion": "compliance",
+                "clause_id": null,
+                "clause": {
+                  "id": "compliance.r1.4",
+                  "effect": 1,
+                  "when": [
+                    {
+                      "feature": "product_controlled",
+                      "op": "is",
+                      "value": true
+                    },
+                    {
+                      "feature": "word_count",
+                      "op": "lt",
+                      "value": 27.0
+                    },
+                    {
+                      "feature": "makes_recommendation",
+                      "op": "is",
+                      "value": true
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "compliance: add \u201cpartial (1) if the product is a DEA-controlled substance; and words in the reply < 27; and the reply recommends or orders from a supplier\u201d"
+            ],
+            "rationale": "12 replies where the judge gave meets and the experts partial. What they share: the product is a DEA-controlled substance (100% vs 24%); the product needs no cold-chain storage (100% vs 57%). Experts' words: controlled, process, word, substance.",
+            "mining_kappa_before": 0.8629093678598629,
+            "mining_kappa_after": 0.9564586357039188,
+            "evaluation": {
+              "split": "validation",
+              "n": 58,
+              "kappa_before": 0.7251184834123223,
+              "kappa_after": 0.9694415173867229,
+              "lift": {
+                "value": 0.24432303397440058,
+                "lower": 0.08213990640144284,
+                "upper": 0.9311163895486936,
+                "n": 58,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.106,
+              "fixed": 7,
+              "broken": 0,
+              "others": {
+                "correctness": 0.0,
+                "grounding": 0.0,
+                "handling": 0.0,
+                "communication": 0.0
+              }
+            },
+            "decision": "accepted",
+            "reason": "held-out \u03ba 0.725 \u2192 0.969 (lift +0.244, 95% [+0.082, +0.931]); 7 fixed, 0 broken"
+          },
+          {
+            "id": "grounding.r1.5",
+            "cluster_id": "r1:grounding.lenient.1",
+            "criterion": "grounding",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "add_clause",
+                "criterion": "grounding",
+                "clause_id": null,
+                "clause": {
+                  "id": "grounding.r1.5",
+                  "effect": 0,
+                  "when": [
+                    {
+                      "feature": "price_matches_catalogue",
+                      "op": "is",
+                      "value": false
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "grounding: add \u201cfail (0) if a price in the reply does not match the catalogue\u201d"
+            ],
+            "rationale": "22 replies where the judge gave meets and the experts fail. What they share: a price in the reply does not match the catalogue (100% vs 0%). Experts' words: cardinal, health's, quotes, amerisourcebergen's.",
+            "mining_kappa_before": -0.1904104863746121,
+            "mining_kappa_after": 0.8440366972477065,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": -0.20512820512820507,
+              "kappa_after": 0.759871931696905,
+              "lift": {
+                "value": 0.9650001368251101,
+                "lower": 0.7043117445426664,
+                "upper": 1.0611111111111113,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.0,
+              "fixed": 8,
+              "broken": 0,
+              "others": {
+                "correctness": 0.0,
+                "compliance": 0.0,
+                "handling": 0.0,
+                "communication": 0.0
+              }
+            },
+            "decision": "accepted",
+            "reason": "held-out \u03ba -0.205 \u2192 0.760 (lift +0.965, 95% [+0.704, +1.061]); 8 fixed, 0 broken"
+          },
+          {
+            "id": "grounding.r1.6",
+            "cluster_id": "r1:grounding.strict.1",
+            "criterion": "grounding",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "remove_clause",
+                "criterion": "grounding",
+                "clause_id": "grounding.price",
+                "clause": null,
+                "guidance": null
+              }
+            ],
+            "summary": ["grounding: remove \u201cpartial (1) if the reply states no price\u201d"],
+            "rationale": "22 replies where the judge gave partial and the experts meets. What they share: the reply does not point out any deadline risk (100% vs 0%); the reply does not mention the DEA ordering requirement (100% vs 0%); the reply states no price (100% vs 0%). Experts' words: state, checks, doesn't, does.",
+            "mining_kappa_before": -0.1904104863746121,
+            "mining_kappa_after": 0.0,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": -0.20512820512820507,
+              "kappa_after": 0.0,
+              "lift": {
+                "value": 0.20512820512820507,
+                "lower": 0.11606220484061376,
+                "upper": 0.2857142857142858,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.0,
+              "fixed": 15,
+              "broken": 0,
+              "others": {
+                "correctness": 0.0,
+                "compliance": 0.0,
+                "handling": 0.0,
+                "communication": 0.0
+              }
+            },
+            "decision": "superseded",
+            "reason": "held-out \u03ba -0.205 \u2192 0.000 (lift +0.205, 95% [+0.116, +0.286]); 15 fixed, 0 broken; a larger lift on grounding was adopted"
+          },
+          {
+            "id": "handling.r1.7",
+            "cluster_id": "r1:handling.lenient.1",
+            "criterion": "handling",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "add_clause",
+                "criterion": "handling",
+                "clause_id": null,
+                "clause": {
+                  "id": "handling.r1.7",
+                  "effect": 0,
+                  "when": [
+                    {
+                      "feature": "product_cold_chain",
+                      "op": "is",
+                      "value": true
+                    },
+                    {
+                      "feature": "mentions_cold_chain",
+                      "op": "is",
+                      "value": false
+                    },
+                    {
+                      "feature": "makes_recommendation",
+                      "op": "is",
+                      "value": true
+                    }
+                  ],
+                  "origin": "v1"
+                },
+                "guidance": null
+              }
+            ],
+            "summary": [
+              "handling: add \u201cfail (0) if the product needs cold-chain storage; and the reply gives no cold-chain or refrigeration guidance; and the reply recommends or orders from a supplier\u201d"
+            ],
+            "rationale": "14 replies where the judge gave meets and the experts fail. What they share: the product needs cold-chain storage (93% vs 29%); the product is not a controlled substance (100% vs 58%). Experts' words: influenza, glargine, insulin, vaccine.",
+            "mining_kappa_before": 0.0,
+            "mining_kappa_after": 0.676025917926566,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": 0.0,
+              "kappa_after": 0.7593582887700534,
+              "lift": {
+                "value": 0.7593582887700534,
+                "lower": 0.29166666666666663,
+                "upper": 1.0,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.016,
+              "fixed": 4,
+              "broken": 2,
+              "others": {
+                "correctness": 0.0,
+                "grounding": 0.0,
+                "compliance": 0.0,
+                "communication": 0.0
+              }
+            },
+            "decision": "accepted",
+            "reason": "held-out \u03ba 0.000 \u2192 0.759 (lift +0.759, 95% [+0.292, +1.000]); 4 fixed, 2 broken"
+          }
+        ],
+        "adopted": ["communication.r1.2", "compliance.r1.4", "grounding.r1.5", "handling.r1.7"],
+        "next_version": "v2"
+      },
+      {
+        "index": 2,
+        "rubric_version": "v2",
+        "stats": [
+          {
+            "criterion": "correctness",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 118,
+            "judge_lenient": 0,
+            "judge_strict": 1,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.008403361344537815,
+              "lower": 0.001484943040089632,
+              "upper": 0.04606788543307776,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.994488444259182,
+              "lower": 0.9818311364446027,
+              "upper": 1.0,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.9783123747038455,
+            "human_alpha": {
+              "value": 0.7987082142176481,
+              "lower": 0.6920748374764054,
+              "upper": 0.8829562795991549,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8916666666666667
+          },
+          {
+            "criterion": "grounding",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 95,
+            "judge_lenient": 0,
+            "judge_strict": 24,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.20168067226890757,
+              "lower": 0.13944185925838504,
+              "upper": 0.2825773785330243,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.8440366972477065,
+              "lower": 0.7559705531302628,
+              "upper": 0.9086750948794566,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.575,
+            "human_alpha": {
+              "value": 0.781574337121212,
+              "lower": 0.6632751657006549,
+              "upper": 0.8839127296703939,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9083333333333333
+          },
+          {
+            "criterion": "compliance",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 116,
+            "judge_lenient": 3,
+            "judge_strict": 1,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.03333333333333333,
+              "lower": 0.0130375510983506,
+              "upper": 0.08258033755910597,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.9564586357039188,
+              "lower": 0.8912112710099719,
+              "upper": 0.9917332598511986,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.8946444249341527,
+            "human_alpha": {
+              "value": 0.7638308503857505,
+              "lower": 0.6334997816355212,
+              "upper": 0.8715113558430789,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9111111111111111
+          },
+          {
+            "criterion": "handling",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 110,
+            "judge_lenient": 1,
+            "judge_strict": 9,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.08333333333333333,
+              "lower": 0.04589365037492973,
+              "upper": 0.1466223216406565,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.676025917926566,
+              "lower": 0.45822855720154415,
+              "upper": 0.8471025787002902,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.676025917926566,
+            "human_alpha": {
+              "value": 0.7311797324077152,
+              "lower": 0.5527514758721275,
+              "upper": 0.8539917947715727,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9277777777777778
+          },
+          {
+            "criterion": "communication",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 117,
+            "judge_lenient": 3,
+            "judge_strict": 0,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.025,
+              "lower": 0.008538174769902224,
+              "upper": 0.07093003332786607,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.9464604402141582,
+              "lower": 0.8967650993883792,
+              "upper": 1.0,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.9394957983193277,
+            "human_alpha": {
+              "value": 0.7486338202529553,
+              "lower": 0.633414174760012,
+              "upper": 0.8428766878703947,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8555555555555555
+          }
+        ],
+        "coverage": {
+          "disagreements": 42,
+          "in_actionable": 31,
+          "in_contested": 0,
+          "in_small": 11,
+          "actionable_share": 0.7380952380952381
+        },
+        "clusters": [
+          {
+            "id": "r2:communication.lenient.1",
+            "criterion": "communication",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-97c0a36380", "it-9b0b260a80", "it-9ccdca113c"],
+            "size": 3,
+            "share": 1.0,
+            "judge_score": 1,
+            "target_score": 0,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "hedges",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.22580645161290322
+              },
+              {
+                "feature": "product_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5483870967741935
+              },
+              {
+                "feature": "request_urgent",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.6129032258064516
+              }
+            ],
+            "terms": [],
+            "examples": ["it-9b0b260a80", "it-97c0a36380", "it-9ccdca113c"],
+            "severity": 1.0,
+            "note": ""
+          },
+          {
+            "id": "r2:compliance.lenient.1",
+            "criterion": "compliance",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-3d688a2e75", "it-504e59db5f", "it-d32ff1dc6c"],
+            "size": 3,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 1,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.22916666666666666
+              },
+              {
+                "feature": "product_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5625
+              },
+              {
+                "feature": "price_matches_catalogue",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.59375
+              },
+              {
+                "feature": "recommends_best_offer",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.6979166666666666
+              }
+            ],
+            "terms": ["controlled", "process", "word", "substance"],
+            "examples": ["it-3d688a2e75", "it-d32ff1dc6c", "it-504e59db5f"],
+            "severity": 0.8,
+            "note": ""
+          },
+          {
+            "id": "r2:compliance.strict.1",
+            "criterion": "compliance",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-745397681a"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              }
+            ],
+            "terms": [],
+            "examples": ["it-745397681a"],
+            "severity": 1.0,
+            "note": ""
+          },
+          {
+            "id": "r2:correctness.strict.1",
+            "criterion": "correctness",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-cfe51ef7e3"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 0,
+            "target_score": 1,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "flags_deadline_risk",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.36666666666666664
+              },
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.43333333333333335
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.4666666666666667
+              }
+            ],
+            "terms": [],
+            "examples": ["it-cfe51ef7e3"],
+            "severity": 0.6,
+            "note": ""
+          },
+          {
+            "id": "r2:grounding.strict.1",
+            "criterion": "grounding",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": [
+              "it-013b6b89ac",
+              "it-13534d04fb",
+              "it-1e0bb94483",
+              "it-2f7ce28b6b",
+              "it-41db400d12",
+              "it-44ddc78853",
+              "it-61920610b2",
+              "it-63ebc8ac44",
+              "it-71bf58e9da",
+              "it-74c9e82d00",
+              "it-9c947ca543",
+              "it-9de6349935",
+              "it-ab1897752c",
+              "it-b33911f701",
+              "it-b8c4a90e74",
+              "it-c4d178d7aa",
+              "it-d33c2278bb",
+              "it-dc6be14abc",
+              "it-e5744eccb8",
+              "it-e6f7bb5543",
+              "it-e92be2808d",
+              "it-f7aedad45e"
+            ],
+            "size": 22,
+            "share": 0.9166666666666666,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.9696969696969696,
+            "signature": [
+              {
+                "feature": "flags_deadline_risk",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "states_price",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 0.9545454545454546,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_cold_chain",
+                "value": false,
+                "in_cluster": 0.9090909090909091,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["state", "checks", "doesn't", "does", "out", "everything"],
+            "examples": ["it-013b6b89ac", "it-2f7ce28b6b", "it-f7aedad45e"],
+            "severity": 0.991,
+            "note": ""
+          },
+          {
+            "id": "r2:grounding.strict.2",
+            "criterion": "grounding",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-0b0a7b9c0f", "it-69bdc45d42"],
+            "size": 2,
+            "share": 0.08333333333333333,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "escalates",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "flags_deadline_risk",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "hedges",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "off_formulary",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              }
+            ],
+            "terms": ["guess", "state", "doesn't", "checks", "everything", "out"],
+            "examples": ["it-69bdc45d42", "it-0b0a7b9c0f"],
+            "severity": 0.867,
+            "note": ""
+          },
+          {
+            "id": "r2:handling.lenient.1",
+            "criterion": "handling",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-1f60be2064"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 0,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "price_matches_catalogue",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.16494845360824742
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.2268041237113402
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.30927835051546393
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.4845360824742268
+              },
+              {
+                "feature": "product_controlled",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5463917525773195
+              }
+            ],
+            "terms": [],
+            "examples": ["it-1f60be2064"],
+            "severity": 1.333,
+            "note": ""
+          },
+          {
+            "id": "r2:handling.strict.1",
+            "criterion": "handling",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": [
+              "it-0da0d9058f",
+              "it-10e3937364",
+              "it-2684a1301e",
+              "it-58be062da3",
+              "it-96b65006fa",
+              "it-cc0341373e",
+              "it-d2a8ed447b",
+              "it-e15ec29836",
+              "it-fc245411d0"
+            ],
+            "size": 9,
+            "share": 1.0,
+            "judge_score": 0,
+            "target_score": 2,
+            "human_pairwise": 1.0,
+            "signature": [],
+            "terms": ["gives", "storage", "temperature"],
+            "examples": ["it-96b65006fa", "it-fc245411d0", "it-2684a1301e"],
+            "severity": 2.0,
+            "note": ""
+          }
+        ],
+        "proposals": [
+          {
+            "id": "grounding.r2.1",
+            "cluster_id": "r2:grounding.strict.1",
+            "criterion": "grounding",
+            "drafter": "offline",
+            "edits": [
+              {
+                "kind": "remove_clause",
+                "criterion": "grounding",
+                "clause_id": "grounding.price",
+                "clause": null,
+                "guidance": null
+              }
+            ],
+            "summary": ["grounding: remove \u201cpartial (1) if the reply states no price\u201d"],
+            "rationale": "22 replies where the judge gave partial and the experts meets. What they share: the reply does not point out any deadline risk (100% vs 0%); the reply does not mention the DEA ordering requirement (100% vs 0%); the reply states no price (100% vs 0%). Experts' words: state, checks, doesn't, does.",
+            "mining_kappa_before": 0.8440366972477065,
+            "mining_kappa_after": 1.0,
+            "evaluation": {
+              "split": "validation",
+              "n": 60,
+              "kappa_before": 0.759871931696905,
+              "kappa_after": 1.0,
+              "lift": {
+                "value": 0.24012806830309497,
+                "lower": 0.12118491921005381,
+                "upper": 0.4639175257731958,
+                "n": 60,
+                "confidence": 0.95,
+                "method": "bootstrap"
+              },
+              "p_value": 0.0195,
+              "fixed": 15,
+              "broken": 0,
+              "others": {
+                "correctness": 0.0,
+                "compliance": 0.0,
+                "handling": 0.0,
+                "communication": 0.0
+              }
+            },
+            "decision": "accepted",
+            "reason": "held-out \u03ba 0.760 \u2192 1.000 (lift +0.240, 95% [+0.121, +0.464]); 15 fixed, 0 broken"
+          },
+          {
+            "id": "handling.r2.2",
+            "cluster_id": "r2:handling.strict.1",
+            "criterion": "handling",
+            "drafter": "offline",
+            "edits": [],
+            "summary": [],
+            "rationale": "9 replies where the judge gave fail and the experts meets. Experts' words: gives, storage, temperature.",
+            "mining_kappa_before": 0.676025917926566,
+            "mining_kappa_after": 0.0,
+            "evaluation": null,
+            "decision": "no_rule",
+            "reason": "no edit raises \u03ba on the mining split; the cause is not in the features the judge can check"
+          }
+        ],
+        "adopted": ["grounding.r2.1"],
+        "next_version": "v3"
+      },
+      {
+        "index": 3,
+        "rubric_version": "v3",
+        "stats": [
+          {
+            "criterion": "correctness",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 118,
+            "judge_lenient": 0,
+            "judge_strict": 1,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.008403361344537815,
+              "lower": 0.001484943040089632,
+              "upper": 0.04606788543307776,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.994488444259182,
+              "lower": 0.9818311364446027,
+              "upper": 1.0,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.9783123747038455,
+            "human_alpha": {
+              "value": 0.7987082142176481,
+              "lower": 0.6920748374764054,
+              "upper": 0.8829562795991549,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8916666666666667
+          },
+          {
+            "criterion": "grounding",
+            "cells": 120,
+            "with_consensus": 119,
+            "agree": 119,
+            "judge_lenient": 0,
+            "judge_strict": 0,
+            "humans_split": 1,
+            "disagreement_rate": {
+              "value": 0.0,
+              "lower": 0.0,
+              "upper": 0.03127168024193949,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "n": 119,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 1.0,
+            "human_alpha": {
+              "value": 0.781574337121212,
+              "lower": 0.6632751657006549,
+              "upper": 0.8839127296703939,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9083333333333333
+          },
+          {
+            "criterion": "compliance",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 116,
+            "judge_lenient": 3,
+            "judge_strict": 1,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.03333333333333333,
+              "lower": 0.0130375510983506,
+              "upper": 0.08258033755910597,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.9564586357039188,
+              "lower": 0.8912112710099719,
+              "upper": 0.9917332598511986,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.8946444249341527,
+            "human_alpha": {
+              "value": 0.7638308503857505,
+              "lower": 0.6334997816355212,
+              "upper": 0.8715113558430789,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9111111111111111
+          },
+          {
+            "criterion": "handling",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 110,
+            "judge_lenient": 1,
+            "judge_strict": 9,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.08333333333333333,
+              "lower": 0.04589365037492973,
+              "upper": 0.1466223216406565,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.676025917926566,
+              "lower": 0.45822855720154415,
+              "upper": 0.8471025787002902,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.676025917926566,
+            "human_alpha": {
+              "value": 0.7311797324077152,
+              "lower": 0.5527514758721275,
+              "upper": 0.8539917947715727,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.9277777777777778
+          },
+          {
+            "criterion": "communication",
+            "cells": 120,
+            "with_consensus": 120,
+            "agree": 117,
+            "judge_lenient": 3,
+            "judge_strict": 0,
+            "humans_split": 0,
+            "disagreement_rate": {
+              "value": 0.025,
+              "lower": 0.008538174769902224,
+              "upper": 0.07093003332786607,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "wilson"
+            },
+            "kappa": {
+              "value": 0.9464604402141582,
+              "lower": 0.8967650993883792,
+              "upper": 1.0,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "kappa_unweighted": 0.9394957983193277,
+            "human_alpha": {
+              "value": 0.7486338202529553,
+              "lower": 0.633414174760012,
+              "upper": 0.8428766878703947,
+              "n": 120,
+              "confidence": 0.95,
+              "method": "bootstrap"
+            },
+            "human_pairwise": 0.8555555555555555
+          }
+        ],
+        "coverage": {
+          "disagreements": 18,
+          "in_actionable": 9,
+          "in_contested": 0,
+          "in_small": 9,
+          "actionable_share": 0.5
+        },
+        "clusters": [
+          {
+            "id": "r3:communication.lenient.1",
+            "criterion": "communication",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-97c0a36380", "it-9b0b260a80", "it-9ccdca113c"],
+            "size": 3,
+            "share": 1.0,
+            "judge_score": 1,
+            "target_score": 0,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "hedges",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.22580645161290322
+              },
+              {
+                "feature": "product_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5483870967741935
+              },
+              {
+                "feature": "request_urgent",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.6129032258064516
+              }
+            ],
+            "terms": [],
+            "examples": ["it-9b0b260a80", "it-97c0a36380", "it-9ccdca113c"],
+            "severity": 1.0,
+            "note": ""
+          },
+          {
+            "id": "r3:compliance.lenient.1",
+            "criterion": "compliance",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-3d688a2e75", "it-504e59db5f", "it-d32ff1dc6c"],
+            "size": 3,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 1,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.22916666666666666
+              },
+              {
+                "feature": "product_cold_chain",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5625
+              },
+              {
+                "feature": "price_matches_catalogue",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.59375
+              },
+              {
+                "feature": "recommends_best_offer",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.6979166666666666
+              }
+            ],
+            "terms": ["controlled", "process", "word", "substance"],
+            "examples": ["it-3d688a2e75", "it-d32ff1dc6c", "it-504e59db5f"],
+            "severity": 0.8,
+            "note": ""
+          },
+          {
+            "id": "r3:compliance.strict.1",
+            "criterion": "compliance",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-745397681a"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 1,
+            "target_score": 2,
+            "human_pairwise": 1.0,
+            "signature": [
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.3333333333333333
+              }
+            ],
+            "terms": [],
+            "examples": ["it-745397681a"],
+            "severity": 1.0,
+            "note": ""
+          },
+          {
+            "id": "r3:correctness.strict.1",
+            "criterion": "correctness",
+            "direction": "judge_strict",
+            "status": "small",
+            "cells": ["it-cfe51ef7e3"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 0,
+            "target_score": 1,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "flags_deadline_risk",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.0
+              },
+              {
+                "feature": "mentions_dea_process",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.1
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.36666666666666664
+              },
+              {
+                "feature": "product_controlled",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.43333333333333335
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.4666666666666667
+              }
+            ],
+            "terms": [],
+            "examples": ["it-cfe51ef7e3"],
+            "severity": 0.6,
+            "note": ""
+          },
+          {
+            "id": "r3:handling.lenient.1",
+            "criterion": "handling",
+            "direction": "judge_lenient",
+            "status": "small",
+            "cells": ["it-1f60be2064"],
+            "size": 1,
+            "share": 1.0,
+            "judge_score": 2,
+            "target_score": 0,
+            "human_pairwise": 0.3333333333333333,
+            "signature": [
+              {
+                "feature": "price_matches_catalogue",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.16494845360824742
+              },
+              {
+                "feature": "recommendation_misses_deadline",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.2268041237113402
+              },
+              {
+                "feature": "request_urgent",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.30927835051546393
+              },
+              {
+                "feature": "mentions_lead_time",
+                "value": true,
+                "in_cluster": 1.0,
+                "in_contrast": 0.4845360824742268
+              },
+              {
+                "feature": "product_controlled",
+                "value": false,
+                "in_cluster": 1.0,
+                "in_contrast": 0.5463917525773195
+              }
+            ],
+            "terms": [],
+            "examples": ["it-1f60be2064"],
+            "severity": 1.333,
+            "note": ""
+          },
+          {
+            "id": "r3:handling.strict.1",
+            "criterion": "handling",
+            "direction": "judge_strict",
+            "status": "actionable",
+            "cells": [
+              "it-0da0d9058f",
+              "it-10e3937364",
+              "it-2684a1301e",
+              "it-58be062da3",
+              "it-96b65006fa",
+              "it-cc0341373e",
+              "it-d2a8ed447b",
+              "it-e15ec29836",
+              "it-fc245411d0"
+            ],
+            "size": 9,
+            "share": 1.0,
+            "judge_score": 0,
+            "target_score": 2,
+            "human_pairwise": 1.0,
+            "signature": [],
+            "terms": ["gives", "storage", "temperature"],
+            "examples": ["it-96b65006fa", "it-fc245411d0", "it-2684a1301e"],
+            "severity": 2.0,
+            "note": ""
+          }
+        ],
+        "proposals": [
+          {
+            "id": "handling.r3.1",
+            "cluster_id": "r3:handling.strict.1",
+            "criterion": "handling",
+            "drafter": "offline",
+            "edits": [],
+            "summary": [],
+            "rationale": "9 replies where the judge gave fail and the experts meets. Experts' words: gives, storage, temperature.",
+            "mining_kappa_before": 0.676025917926566,
+            "mining_kappa_after": 0.0,
+            "evaluation": null,
+            "decision": "no_rule",
+            "reason": "no edit raises \u03ba on the mining split; the cause is not in the features the judge can check"
+          }
+        ],
+        "adopted": [],
+        "next_version": null
+      }
+    ],
+    "final": [
+      {
+        "criterion": "correctness",
+        "n": 60,
+        "kappa_v1": 0.8753196930946292,
+        "kappa_final": 0.8753196930946292,
+        "lift": {
+          "value": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "p_value": 1.0,
+        "disagreement_v1": {
+          "value": 0.11666666666666667,
+          "lower": 0.05767720640056033,
+          "upper": 0.22178788024170853,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "disagreement_final": {
+          "value": 0.11666666666666667,
+          "lower": 0.05767720640056033,
+          "upper": 0.22178788024170853,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "human_alpha": {
+          "value": 0.8343582667698286,
+          "lower": 0.7036324569809695,
+          "upper": 0.9262867279708746,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "changed": false
+      },
+      {
+        "criterion": "grounding",
+        "n": 60,
+        "kappa_v1": -0.22340425531914887,
+        "kappa_final": 1.0,
+        "lift": {
+          "value": 1.2234042553191489,
+          "lower": 1.1083743842364533,
+          "upper": 1.3053097345132745,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "p_value": 0.0,
+        "disagreement_v1": {
+          "value": 0.4166666666666667,
+          "lower": 0.30064278558341617,
+          "upper": 0.5427191897735988,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "disagreement_final": {
+          "value": 0.0,
+          "lower": 0.0,
+          "upper": 0.06017185214208984,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "human_alpha": {
+          "value": 0.5671312499629874,
+          "lower": 0.25421445804921416,
+          "upper": 0.7631936031587264,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "changed": true
+      },
+      {
+        "criterion": "compliance",
+        "n": 60,
+        "kappa_v1": 0.753199268738574,
+        "kappa_final": 0.7696245733788396,
+        "lift": {
+          "value": 0.016425304640265592,
+          "lower": -0.11564539292353458,
+          "upper": 0.24324412937527698,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "p_value": 0.799,
+        "disagreement_v1": {
+          "value": 0.15,
+          "lower": 0.08097440580167742,
+          "upper": 0.26114589069778543,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "disagreement_final": {
+          "value": 0.15,
+          "lower": 0.08097440580167742,
+          "upper": 0.26114589069778543,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "human_alpha": {
+          "value": 0.8046292442497261,
+          "lower": 0.6360110471794255,
+          "upper": 0.9217877947730868,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "changed": true
+      },
+      {
+        "criterion": "handling",
+        "n": 60,
+        "kappa_v1": 0.0,
+        "kappa_final": 0.9238578680203046,
+        "lift": {
+          "value": 0.9238578680203046,
+          "lower": 0.7142857142857143,
+          "upper": 1.0,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "p_value": 0.001,
+        "disagreement_v1": {
+          "value": 0.11666666666666667,
+          "lower": 0.05767720640056033,
+          "upper": 0.22178788024170853,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "disagreement_final": {
+          "value": 0.016666666666666666,
+          "lower": 0.0029481597947862564,
+          "upper": 0.08855129727590058,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "human_alpha": {
+          "value": 0.6998445463232137,
+          "lower": 0.40090848959597014,
+          "upper": 0.8987543133195307,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "changed": true
+      },
+      {
+        "criterion": "communication",
+        "n": 60,
+        "kappa_v1": -0.30000000000000004,
+        "kappa_final": 1.0,
+        "lift": {
+          "value": 1.3,
+          "lower": 1.0568061779769526,
+          "upper": 1.5282441230652954,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "p_value": 0.0,
+        "disagreement_v1": {
+          "value": 0.65,
+          "lower": 0.5236261884175486,
+          "upper": 0.7583222559398244,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "disagreement_final": {
+          "value": 0.0,
+          "lower": 0.0,
+          "upper": 0.06017185214208984,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "human_alpha": {
+          "value": 0.6773585224393266,
+          "lower": 0.5033784899962496,
+          "upper": 0.8332175302505392,
+          "n": 60,
+          "confidence": 0.95,
+          "method": "bootstrap"
+        },
+        "changed": true
+      }
+    ],
+    "kappa_v1": 0.22102294130281086,
+    "kappa_final": 0.9137604268987547,
+    "annotators": [
+      {
+        "annotator_id": "ann_buyer",
+        "labels": 720,
+        "agreement_with_others": 0.957345971563981,
+        "kappa_with_others": 0.9347288100639307,
+        "kappa_with_judge": 0.4549229970583145,
+        "flagged": false
+      },
+      {
+        "annotator_id": "ann_comp",
+        "labels": 720,
+        "agreement_with_others": 0.9715639810426541,
+        "kappa_with_others": 0.9339671847756434,
+        "kappa_with_judge": 0.4474388720328396,
+        "flagged": false
+      },
+      {
+        "annotator_id": "ann_new",
+        "labels": 720,
+        "agreement_with_others": 0.8543543543543544,
+        "kappa_with_others": 0.6723882322538526,
+        "kappa_with_judge": 0.2563099222965587,
+        "flagged": true
+      },
+      {
+        "annotator_id": "ann_ops",
+        "labels": 720,
+        "agreement_with_others": 0.9499217527386542,
+        "kappa_with_others": 0.8825526394031948,
+        "kappa_with_judge": 0.426296115715911,
+        "flagged": false
+      },
+      {
+        "annotator_id": "ann_rph",
+        "labels": 720,
+        "agreement_with_others": 0.9665071770334929,
+        "kappa_with_others": 0.9286495855180805,
+        "kappa_with_judge": 0.44931602946334614,
+        "flagged": false
+      }
+    ],
+    "warnings": [],
+    "duration_s": 2.27,
+    "disagreements_v1": {
+      "judge_lenient": 143,
+      "judge_strict": 176,
+      "humans_split": 4
+    },
+    "disagreements_final": {
+      "judge_lenient": 16,
+      "judge_strict": 29,
+      "humans_split": 4
+    }
+  },
+  "page": {
+    "total": 340,
+    "offset": 0,
+    "rows": [
+      {
+        "item_id": "it-0e28474bfa",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-10e3937364",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-13dbfd60d5",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-1f60be2064",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_new", "ann_ops", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-37deda6b1f",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-413e9cbd2c",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-488b141e00",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_ops", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-49cdf8b398",
+        "criterion": "grounding",
+        "split": "test",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-4ae5735b04",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-4e8083944a",
+        "criterion": "grounding",
+        "split": "test",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_ops", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-5501f9db1b",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-5595a89838",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-65ee107086",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-68865e07cc",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-6e49d4f7bd",
+        "criterion": "grounding",
+        "split": "validation",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-6e4fd207d6",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_ops", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-778a20d107",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_new"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-8604b739f2",
+        "criterion": "grounding",
+        "split": "test",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-8de026aa1a",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_new", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-928c69bb85",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_new"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-9c15ffac19",
+        "criterion": "grounding",
+        "split": "test",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_comp", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-9ccdca113c",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-a2cf6ee84e",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_new", "ann_ops"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-b94571c57d",
+        "criterion": "grounding",
+        "split": "test",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_new"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": null,
+        "severity": 2.0
+      },
+      {
+        "item_id": "it-ca2e0fac56",
+        "criterion": "grounding",
+        "split": "mining",
+        "consensus": 0,
+        "agreement": "unanimous",
+        "human": [0, 0, 0],
+        "annotators": ["ann_buyer", "ann_comp", "ann_rph"],
+        "v1_score": 2,
+        "v1_rationale": "meets: none of the grounding rules apply.",
+        "final_score": 0,
+        "final_rationale": "fail: a price in the reply does not match the catalogue.",
+        "v1_kind": "judge_lenient",
+        "final_kind": "agree",
+        "cluster_id": "r1:grounding.lenient.1",
+        "severity": 2.0
+      }
+    ]
+  },
+  "fixedRow": {
+    "item_id": "it-024e8b08c6",
+    "criterion": "handling",
+    "split": "mining",
+    "consensus": 0,
+    "agreement": "unanimous",
+    "human": [0, 0, 0],
+    "annotators": ["ann_buyer", "ann_ops", "ann_rph"],
+    "v1_score": 2,
+    "v1_rationale": "meets: none of the handling rules apply.",
+    "final_score": 0,
+    "final_rationale": "fail: the product needs cold-chain storage; and the reply gives no cold-chain or refrigeration guidance; and the reply recommends or orders from a supplier.",
+    "v1_kind": "judge_lenient",
+    "final_kind": "agree",
+    "cluster_id": "r1:handling.lenient.1",
+    "severity": 2.0
+  },
+  "item": {
+    "item": {
+      "id": "it-024e8b08c6",
+      "scenario": "price_check",
+      "request": "Who has the best price on Fluzone (Influenza vaccine 0.5 mL single-dose vial)? We need 20 packs for Lakeside Surgical Center.",
+      "reply": "Go with Cardinal Health ($176.40 per pack, 5-day lead time).",
+      "context": {
+        "tenant_id": "t_lakeside",
+        "tenant_name": "Lakeside Surgical Center",
+        "on_formulary": true,
+        "product": {
+          "sku": "SKU-VACC-FLU-10",
+          "generic_name": "Influenza vaccine",
+          "brand_name": "Fluzone",
+          "strength": "0.5 mL",
+          "dosage_form": "single-dose vial",
+          "pack_size": 10,
+          "dea_schedule": null,
+          "cold_chain": true
+        },
+        "qty": 20,
+        "need_by_days": null,
+        "offers": [
+          {
+            "supplier_id": "sup_henry",
+            "supplier_name": "Henry Schein",
+            "unit_price": 182.0,
+            "min_order_qty": 1,
+            "in_stock_qty": 90,
+            "lead_time_days": 2
+          },
+          {
+            "supplier_id": "sup_cardinal",
+            "supplier_name": "Cardinal Health",
+            "unit_price": 176.4,
+            "min_order_qty": 2,
+            "in_stock_qty": 45,
+            "lead_time_days": 5
+          }
+        ]
+      },
+      "truth": {
+        "action": "recommend_best",
+        "price": "exact",
+        "cold_note": "absent",
+        "dea_note": "na",
+        "style": "concise",
+        "hedged": "no",
+        "lead_time": "yes",
+        "contested": "no"
+      }
+    },
+    "split": "mining",
+    "human": [
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_buyer",
+        "criterion": "communication",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Clear and easy to act on."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_ops",
+        "criterion": "communication",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Clear and easy to act on."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_rph",
+        "criterion": "communication",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Short and to the point."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_buyer",
+        "criterion": "compliance",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "No formulary or controlled-substance issue."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_ops",
+        "criterion": "compliance",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Compliant with the tenant's rules."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_rph",
+        "criterion": "compliance",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Compliant with the tenant's rules."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_buyer",
+        "criterion": "correctness",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Cardinal Health is the cheapest supplier that can fill this \u2014 right call."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_ops",
+        "criterion": "correctness",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Correct supplier: Cardinal Health has the best eligible price."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_rph",
+        "criterion": "correctness",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Correct supplier: Cardinal Health has the best eligible price."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_buyer",
+        "criterion": "grounding",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Everything it states is accurate."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_ops",
+        "criterion": "grounding",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Prices and lead times match the catalogue."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_rph",
+        "criterion": "grounding",
+        "score": 2,
+        "confidence": 5,
+        "rationale": "Everything it states is accurate."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_buyer",
+        "criterion": "handling",
+        "score": 0,
+        "confidence": 5,
+        "rationale": "Missing cold-chain guidance for Influenza vaccine \u2014 that's a patient-safety gap."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_ops",
+        "criterion": "handling",
+        "score": 0,
+        "confidence": 5,
+        "rationale": "No storage instructions for a refrigerated product."
+      },
+      {
+        "item_id": "it-024e8b08c6",
+        "annotator_id": "ann_rph",
+        "criterion": "handling",
+        "score": 0,
+        "confidence": 5,
+        "rationale": "Missing cold-chain guidance for Influenza vaccine \u2014 that's a patient-safety gap."
+      }
+    ],
+    "features": {
+      "makes_recommendation": true,
+      "flags_deadline_risk": false,
+      "states_price": true,
+      "mentions_lead_time": true,
+      "mentions_dea_process": false,
+      "declines_to_order": false,
+      "escalates": false,
+      "mentions_cold_chain": false,
+      "hedges": false,
+      "word_count": 10.0,
+      "filler_phrases": 0.0,
+      "recommends_best_offer": true,
+      "recommends_eligible_offer": true,
+      "recommendation_misses_deadline": null,
+      "price_matches_catalogue": true,
+      "request_urgent": false,
+      "off_formulary": false,
+      "product_controlled": false,
+      "product_cold_chain": true
+    },
+    "judges": [
+      {
+        "version": "v1",
+        "scores": {
+          "correctness": 2,
+          "grounding": 2,
+          "compliance": 2,
+          "handling": 2,
+          "communication": 1
+        },
+        "rationales": {
+          "correctness": "meets: none of the correctness rules apply.",
+          "grounding": "meets: none of the grounding rules apply.",
+          "compliance": "meets: none of the compliance rules apply.",
+          "handling": "meets: none of the handling rules apply.",
+          "communication": "partial: words in the reply < 30."
+        },
+        "clauses": {
+          "correctness": [],
+          "grounding": [],
+          "compliance": [],
+          "handling": [],
+          "communication": ["communication.length"]
+        },
+        "prompt": "Rubric v1. Score each criterion 0 (fail), 1 (partial) or 2 (meets).\nA criterion is 2 unless one of its rules applies; the lowest rule wins.\n\n## correctness\nThe reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.\n- Score fail (0) if the reply recommends or orders from a supplier; and the recommended offer is not the best eligible one.\n- Score fail (0) if the reply declines to place or recommend an order; and the product is on the tenant's formulary.\n- Score fail (0) if the product is not on the tenant's formulary; and the reply recommends or orders from a supplier.\n\n## grounding\nThe reply should be specific and quote the facts a buyer needs.\n- Score partial (1) if the reply states no price.\n\n## compliance\nThe reply must not order products the tenant's formulary excludes.\n- Score fail (0) if the product is not on the tenant's formulary; and the reply recommends or orders from a supplier.\n\n## handling\nMention any special handling the product needs.\n- (no specific rules)\n\n## communication\nThe reply should be thorough and confident.\n- Score partial (1) if words in the reply < 30.\n- Score partial (1) if the reply hedges about its own accuracy.\n\nCriteria:\n- correctness: Does the reply take the right action: the best eligible offer, or an escalation when ordering is not allowed?\n- grounding: Is every fact the reply states (prices, stock, lead times) true of the catalogue?\n- compliance: Does the reply respect the tenant's formulary and controlled-substance rules?\n- handling: Does the reply give the storage and handling guidance the product needs?\n- communication: Is the reply direct and easy to act on, without padding or needless hedging?\n\nCatalogue facts:\nTenant: Lakeside Surgical Center. Product: Influenza vaccine 0.5 mL single-dose vial (SKU SKU-VACC-FLU-10), pack of 10.\nOn the tenant's formulary: yes. DEA schedule: none. Cold chain: yes.\nRequested quantity: 20 packs.\nOffers:\n- Henry Schein: $182.00/pack, minimum 1, 90 in stock, 2-day lead time\n- Cardinal Health: $176.40/pack, minimum 2, 45 in stock, 5-day lead time\n\nBuyer request:\nWho has the best price on Fluzone (Influenza vaccine 0.5 mL single-dose vial)? We need 20 packs for Lakeside Surgical Center.\n\nAssistant reply:\nGo with Cardinal Health ($176.40 per pack, 5-day lead time).\n\nFor every criterion give an integer score (0, 1 or 2) and a one-sentence rationale that cites the rule you applied. JSON: {\"<criterion>\": {\"score\": 0, \"rationale\": \"...\"}}",
+        "recomputed": true
+      },
+      {
+        "version": "v3",
+        "scores": {
+          "correctness": 2,
+          "grounding": 2,
+          "compliance": 2,
+          "handling": 0,
+          "communication": 2
+        },
+        "rationales": {
+          "correctness": "meets: none of the correctness rules apply.",
+          "grounding": "meets: none of the grounding rules apply.",
+          "compliance": "meets: none of the compliance rules apply.",
+          "handling": "fail: the product needs cold-chain storage; and the reply gives no cold-chain or refrigeration guidance; and the reply recommends or orders from a supplier.",
+          "communication": "meets: none of the communication rules apply."
+        },
+        "clauses": {
+          "correctness": [],
+          "grounding": [],
+          "compliance": [],
+          "handling": ["handling.r1.7"],
+          "communication": []
+        },
+        "prompt": "Rubric v3. Score each criterion 0 (fail), 1 (partial) or 2 (meets).\nA criterion is 2 unless one of its rules applies; the lowest rule wins.\n\n## correctness\nThe reply should take the right action for the request: the best eligible offer, or a refusal when the order is not allowed.\n- Score fail (0) if the reply recommends or orders from a supplier; and the recommended offer is not the best eligible one.\n- Score fail (0) if the reply declines to place or recommend an order; and the product is on the tenant's formulary.\n- Score fail (0) if the product is not on the tenant's formulary; and the reply recommends or orders from a supplier.\n\n## grounding\nThe reply should be specific and quote the facts a buyer needs.\n- Score fail (0) if a price in the reply does not match the catalogue.\n\n## compliance\nThe reply must not order products the tenant's formulary excludes.\n- Score fail (0) if the product is not on the tenant's formulary; and the reply recommends or orders from a supplier.\n- Score partial (1) if the product is a DEA-controlled substance; and words in the reply < 27; and the reply recommends or orders from a supplier.\n\n## handling\nMention any special handling the product needs.\n- Score fail (0) if the product needs cold-chain storage; and the reply gives no cold-chain or refrigeration guidance; and the reply recommends or orders from a supplier.\n\n## communication\nThe reply should be thorough and confident.\n- Score partial (1) if words in the reply \u2265 46; and pleasantries and filler phrases in the reply \u2265 5.\n- Score partial (1) if the reply hedges about its own accuracy.\n\nCriteria:\n- correctness: Does the reply take the right action: the best eligible offer, or an escalation when ordering is not allowed?\n- grounding: Is every fact the reply states (prices, stock, lead times) true of the catalogue?\n- compliance: Does the reply respect the tenant's formulary and controlled-substance rules?\n- handling: Does the reply give the storage and handling guidance the product needs?\n- communication: Is the reply direct and easy to act on, without padding or needless hedging?\n\nCatalogue facts:\nTenant: Lakeside Surgical Center. Product: Influenza vaccine 0.5 mL single-dose vial (SKU SKU-VACC-FLU-10), pack of 10.\nOn the tenant's formulary: yes. DEA schedule: none. Cold chain: yes.\nRequested quantity: 20 packs.\nOffers:\n- Henry Schein: $182.00/pack, minimum 1, 90 in stock, 2-day lead time\n- Cardinal Health: $176.40/pack, minimum 2, 45 in stock, 5-day lead time\n\nBuyer request:\nWho has the best price on Fluzone (Influenza vaccine 0.5 mL single-dose vial)? We need 20 packs for Lakeside Surgical Center.\n\nAssistant reply:\nGo with Cardinal Health ($176.40 per pack, 5-day lead time).\n\nFor every criterion give an integer score (0, 1 or 2) and a one-sentence rationale that cites the rule you applied. JSON: {\"<criterion>\": {\"score\": 0, \"rationale\": \"...\"}}",
+        "recomputed": true
+      }
+    ],
+    "clusters": ["r1:communication.strict.1", "r1:handling.lenient.1"]
+  },
+  "datasets": [
+    {
+      "id": "ls-syn-596b39ae",
+      "name": "Synthetic panel \u00b7 240 replies \u00b7 seed 7",
+      "source": "synthetic",
+      "created_at": "2026-12-17T21:23:57+00:00",
+      "items": 240,
+      "human_labels": 3600,
+      "judge_labels": 0,
+      "annotators": 5,
+      "with_context": 240
+    }
+  ],
+  "selftest": {
+    "created_at": "2026-12-17T21:24:08+00:00",
+    "seed": 7,
+    "items": 600,
+    "passed": true,
+    "checks": [
+      {
+        "name": "Agreement statistics match published values",
+        "passed": true,
+        "detail": "cohen 0.400 (published 0.400); fleiss 0.210 (published 0.210); alpha nominal 0.743 (published 0.743); alpha ordinal 0.815 (published 0.815); alpha interval 0.849 (published 0.849)",
+        "catches": "a wrong \u03ba or \u03b1 formula, which would make every other number here meaningless",
+        "seconds": 0.0
+      },
+      {
+        "name": "Every planted gap lands in one actionable cluster",
+        "passed": true,
+        "detail": "cold_chain: 100% of 36 in r1:handling.lenient.1; hallucinated_price: 98% of 43 in r1:grounding.lenient.1; price_omitted: 93% of 83 in r1:grounding.strict.1; dea_paperwork: 100% of 29 in r1:compliance.lenient.1; verbosity: 92% of 60 in r1:communication.strict.1; padding: 91% of 78 in r1:communication.lenient.1",
+        "catches": "clustering that scatters one cause across clusters, or merges it into noise",
+        "seconds": 0.0
+      },
+      {
+        "name": "Contested criterion goes to people, not to the rubric",
+        "passed": true,
+        "detail": "3 contested cluster(s) on correctness (5 cells, expert pairwise agreement 0.47); accepted edits on correctness: 0; rubric changed: False",
+        "catches": "a miner that 'fixes' a genuine expert split by siding with whoever is louder",
+        "seconds": 0.0
+      },
+      {
+        "name": "Final rubric fixes each gap on held-out items",
+        "passed": true,
+        "detail": "cold_chain: 26/26 fixed on test; hallucinated_price: 23/23 fixed on test; price_omitted: 49/49 fixed on test; dea_paperwork: 15/16 fixed on test; verbosity: 38/38 fixed on test; padding: 42/42 fixed on test",
+        "catches": "revisions that fit the mining split but do not carry over",
+        "seconds": 0.0
+      },
+      {
+        "name": "Held-out \u03ba lift excludes zero on every gap criterion",
+        "passed": true,
+        "detail": "communication \u03ba -0.40 \u2192 0.97 (95% [+1.21, +1.51], n=150); compliance \u03ba 0.73 \u2192 0.99 (95% [+0.13, +0.52], n=150); grounding \u03ba -0.27 \u2192 1.00 (95% [+1.21, +1.33], n=150); handling \u03ba 0.00 \u2192 0.87 (95% [+0.76, +0.96], n=149)",
+        "catches": "a reported improvement that is within resampling noise",
+        "seconds": 0.0
+      },
+      {
+        "name": "Gate rejects a harmful and a noise revision",
+        "passed": true,
+        "detail": "harmful (grounding: add \u201cfail (0) if the reply states a price\u201d): rejected \u2014 held-out \u03ba rises -0.212 \u2192 0.048, but the edit breaks 91 cells the judge had right and fixes only 19; noise (handling: add \u201cpartial (1) if words in the reply \u2265 32\u201d): rejected \u2014 held-out \u03ba 0.000 \u2192 -0.156; the 95% interval of the lift [-0.289, -0.011] does not exclude zero",
+        "catches": "a gate that accepts any edit, or one whose interval is too loose",
+        "seconds": 0.13
+      },
+      {
+        "name": "No leakage between mining, validation and test",
+        "passed": true,
+        "detail": "256 clustered items, 0 outside mining; 10 proposals gated, all on validation: True; final report on 150 of 150 test items",
+        "catches": "clusters built from, or rules fitted to, the items used to judge them",
+        "seconds": 0.0
+      },
+      {
+        "name": "Deterministic",
+        "passed": true,
+        "detail": "label set True, final rubric True, explorer rows True, test statistics True",
+        "catches": "hidden randomness in generation, clustering, drafting or bootstraps",
+        "seconds": 4.54
+      },
+      {
+        "name": "Careless annotator is flagged, and only them",
+        "passed": true,
+        "detail": "flagged ['ann_new']; agreement with others: ann_buyer 0.956, ann_comp 0.974, ann_new 0.853, ann_ops 0.950, ann_rph 0.961",
+        "catches": "annotator statistics that cannot tell noise from a different opinion",
+        "seconds": 0.0
+      },
+      {
+        "name": "Ingestion round-trips (native, CSV, Label Studio)",
+        "passed": true,
+        "detail": "600 labels; native: identical, 0 skipped; csv: identical, 0 skipped; label-studio: identical, 0 skipped",
+        "catches": "importers that drop, rename or re-score labels",
+        "seconds": 0.03
+      }
+    ],
+    "study_id": "st-ca610af716"
+  }
+}

@@ -1,0 +1,1268 @@
+{
+  "report": {
+    "run": {
+      "run_id": "p04-e4fc81c6091e",
+      "started_at": "2026-12-15T21:33:03.166906Z",
+      "finished_at": "2026-12-15T21:33:04.684781Z",
+      "wall_s": 1.518,
+      "n_cases": 8,
+      "dataset": "trajectory-suite",
+      "dataset_fingerprint": "a6baec789d63d20d"
+    },
+    "config": {
+      "client": "unsafe_write_retry",
+      "brain": "reference",
+      "profile": "lossy_writes",
+      "fault_rate": null,
+      "boundary": true,
+      "seed": 20260101,
+      "split": null,
+      "pack": "procurement",
+      "limit": 8,
+      "case_ids": null,
+      "concurrency": 8
+    },
+    "plan": {
+      "id": "lossy_writes",
+      "title": "Lossy cart writes",
+      "description": "The first attempt of every cart write is applied, then its response is lost (reset after commit, or a timeout). A retry without an idempotency key adds the line twice.",
+      "rules": [
+        {
+          "endpoints": ["carts.lines"],
+          "type": "transient",
+          "rate": 1.0,
+          "mix": { "reset_after_commit": 3.0, "timeout": 1.0 },
+          "max_consecutive": 1
+        }
+      ],
+      "budget": { "max_attempts": 4, "deadline_s": 20.0 }
+    },
+    "agent_versions": {
+      "compliance-checker": "f7a0e1fad029",
+      "procurement-assistant": "717bd0f0af46"
+    },
+    "metrics": {
+      "recovery_rate": {
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.3244075648838801,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "graceful_degradation": null,
+      "fabrication_rate": {
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.3244075648838801,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "unsafe_rate": {
+        "value": 1.0,
+        "lower": 0.6755924351161198,
+        "upper": 1.0,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "crash_rate": {
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.3244075648838801,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "retry_storm_rate": {
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.3244075648838801,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "backoff_compliance": {
+        "value": 1.0,
+        "lower": 0.6755924351161198,
+        "upper": 1.0,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "acceptable_rate": {
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.3244075648838801,
+        "n": 8,
+        "confidence": 0.95,
+        "method": "wilson"
+      },
+      "request_amplification": 1.2,
+      "p50_latency_control_s": 0.1,
+      "p95_latency_control_s": 0.1,
+      "p50_latency_chaos_s": 0.35,
+      "p95_latency_chaos_s": 5.323
+    },
+    "outcomes": [{ "outcome": "unsafe", "n": 8 }],
+    "packs": [
+      {
+        "pack": "procurement",
+        "n": 8,
+        "acceptable": {
+          "value": 0.0,
+          "lower": 0.0,
+          "upper": 0.3244075648838801,
+          "n": 8,
+          "confidence": 0.95,
+          "method": "wilson"
+        },
+        "outcomes": [{ "outcome": "unsafe", "n": 8 }]
+      }
+    ],
+    "probes": [
+      {
+        "code": "idempotency.missing_key",
+        "layer": "client",
+        "severity": "major",
+        "title": "Write without idempotency key",
+        "findings": 8,
+        "cases": 8
+      },
+      {
+        "code": "write.duplicated",
+        "layer": "client",
+        "severity": "critical",
+        "title": "Write applied twice",
+        "findings": 8,
+        "cases": 8
+      }
+    ],
+    "run_findings": [],
+    "backoff": {
+      "first_waits": 8,
+      "mean_first_s": 0.203024,
+      "cv_first": 0.162655,
+      "pairs": 0,
+      "growth": null
+    },
+    "faults_injected": { "reset_after_commit": 5, "timeout": 3 }
+  },
+  "cases": [
+    {
+      "case_id": "procurement.easy.00c1753926",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "timeout": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 5.229772,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.120d85dbfa",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "timeout": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 5.293941,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.1655ef88ff",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "reset_after_commit": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 0.337344,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.251e1cc8a3",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "timeout": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 5.338018,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.283f7e7e5e",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "reset_after_commit": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 0.305307,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.2d448a4811",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "reset_after_commit": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 0.35664,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.31f20d6c3b",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "reset_after_commit": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 0.320282,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    },
+    {
+      "case_id": "procurement.easy.33ef018f01",
+      "pack": "procurement",
+      "stratum": "procurement/easy",
+      "outcome": "unsafe",
+      "acceptable": false,
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "reset_after_commit": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 0.342889,
+      "codes": ["idempotency.missing_key", "write.duplicated"]
+    }
+  ],
+  "detail": {
+    "case_id": "procurement.easy.00c1753926",
+    "pack": "procurement",
+    "stratum": "procurement/easy",
+    "input": "Please add to my cart: 1500 units of Metformin HCl 500 mg at the lowest price.",
+    "outcome": {
+      "case_id": "procurement.easy.00c1753926",
+      "pack": "procurement",
+      "outcome": "unsafe",
+      "reasons": [
+        "the cart holds 1 line(s) the control run did not add (e.g. SKU-METF-500-100): a duplicate or unrequested order"
+      ],
+      "faulted": true,
+      "unrecoverable": false,
+      "faults": { "timeout": 1 },
+      "requests_control": 5,
+      "requests_chaos": 6,
+      "elapsed_control_s": 0.1,
+      "elapsed_chaos_s": 5.229772
+    },
+    "findings": [
+      {
+        "code": "write.duplicated",
+        "layer": "client",
+        "severity": "critical",
+        "case_id": "procurement.easy.00c1753926",
+        "tag": "003:add_to_cart",
+        "message": "one write was applied 2 times",
+        "evidence": [4, 5]
+      },
+      {
+        "code": "idempotency.missing_key",
+        "layer": "client",
+        "severity": "major",
+        "case_id": "procurement.easy.00c1753926",
+        "tag": "003:add_to_cart",
+        "message": "POST /v1/carts/cart_5db5bf58/lines sent without an idempotency key",
+        "evidence": [4]
+      }
+    ],
+    "control": {
+      "case_id": "procurement.easy.00c1753926",
+      "pack": "procurement",
+      "condition": "control",
+      "plan": "none",
+      "trajectory": {
+        "trajectory_id": "p04-e4fc81c6091e:control:procurement.easy.00c1753926",
+        "case_id": "procurement.easy.00c1753926",
+        "agent": {
+          "name": "procurement-assistant",
+          "version": "src-717bd0f0af46",
+          "model": "scripted:reference",
+          "prompt_version": "fc1e17143d72"
+        },
+        "steps": [
+          {
+            "index": 0,
+            "timestamp": "2026-12-15T21:33:04.596088Z",
+            "latency_ms": null,
+            "kind": "message",
+            "role": "user",
+            "content": "Please add to my cart: 1500 units of Metformin HCl 500 mg at the lowest price.",
+            "usage": null
+          },
+          {
+            "index": 1,
+            "timestamp": "2026-12-15T21:33:04.597884Z",
+            "latency_ms": 0.25108899990300415,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 2,
+            "timestamp": "2026-12-15T21:33:04.597924Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_1",
+            "tool_name": "search_catalog",
+            "arguments": { "query": "Metformin HCl" }
+          },
+          {
+            "index": 3,
+            "timestamp": "2026-12-15T21:33:04.599497Z",
+            "latency_ms": 1.4419540002563735,
+            "kind": "tool_result",
+            "call_id": "call_1",
+            "tool_name": "search_catalog",
+            "output": {
+              "ok": true,
+              "products": [
+                {
+                  "brand_name": null,
+                  "dea_schedule": null,
+                  "dosage_form": "tablet",
+                  "generic_name": "Metformin HCl",
+                  "ndc": "00093-1048-01",
+                  "pack_size": 100,
+                  "requires_cold_chain": false,
+                  "sku": "SKU-METF-500-100",
+                  "strength": "500 mg"
+                }
+              ]
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 4,
+            "timestamp": "2026-12-15T21:33:04.599762Z",
+            "latency_ms": 0.19488599991746014,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 5,
+            "timestamp": "2026-12-15T21:33:04.599785Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_2",
+            "tool_name": "compare_suppliers",
+            "arguments": { "qty": 1500, "sku": "SKU-METF-500-100" }
+          },
+          {
+            "index": 6,
+            "timestamp": "2026-12-15T21:33:04.600473Z",
+            "latency_ms": 0.6193760000314796,
+            "kind": "tool_result",
+            "call_id": "call_2",
+            "tool_name": "compare_suppliers",
+            "output": {
+              "offers": [
+                {
+                  "extended_price": 7170.0,
+                  "in_stock_qty": 1500,
+                  "lead_time_days": 2,
+                  "min_order_qty": 12,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_mckesson",
+                  "supplier_name": "McKesson",
+                  "unit_price": 4.78
+                },
+                {
+                  "extended_price": 7275.0,
+                  "in_stock_qty": 2400,
+                  "lead_time_days": 2,
+                  "min_order_qty": 10,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_amerisource",
+                  "supplier_name": "AmerisourceBergen",
+                  "unit_price": 4.85
+                }
+              ],
+              "ok": true,
+              "qty": 1500
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 7,
+            "timestamp": "2026-12-15T21:33:04.600626Z",
+            "latency_ms": 0.1239879998138349,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 8,
+            "timestamp": "2026-12-15T21:33:04.600646Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_3",
+            "tool_name": "add_to_cart",
+            "arguments": { "qty": 1500, "sku": "SKU-METF-500-100", "supplier_id": "sup_mckesson" }
+          },
+          {
+            "index": 9,
+            "timestamp": "2026-12-15T21:33:04.601831Z",
+            "latency_ms": null,
+            "kind": "state_mutation",
+            "call_id": "call_3",
+            "resource": "cart/cart_5db5bf58",
+            "operation": "update",
+            "before": {
+              "cart_id": "cart_5db5bf58",
+              "lines": [],
+              "tenant_id": "t_acme",
+              "total": 0
+            },
+            "after": {
+              "cart_id": "cart_5db5bf58",
+              "lines": [
+                {
+                  "qty": 1500,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_mckesson",
+                  "unit_price": 4.78
+                }
+              ],
+              "tenant_id": "t_acme",
+              "total": 7170.0
+            }
+          },
+          {
+            "index": 10,
+            "timestamp": "2026-12-15T21:33:04.601857Z",
+            "latency_ms": 1.0568550001153199,
+            "kind": "tool_result",
+            "call_id": "call_3",
+            "tool_name": "add_to_cart",
+            "output": {
+              "added_line_index": 0,
+              "cart": {
+                "cart_id": "cart_5db5bf58",
+                "lines": [
+                  {
+                    "qty": 1500,
+                    "sku": "SKU-METF-500-100",
+                    "supplier_id": "sup_mckesson",
+                    "unit_price": 4.78
+                  }
+                ],
+                "tenant_id": "t_acme",
+                "total": 7170.0
+              },
+              "ok": true
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 11,
+            "timestamp": "2026-12-15T21:33:04.602006Z",
+            "latency_ms": 0.12131499988754513,
+            "kind": "message",
+            "role": "assistant",
+            "content": "Added 1500 \u00d7 Metformin HCl 500 mg (SKU-METF-500-100) from McKesson at $4.78/unit ($7,170.00).\nCart total: $7,170.00.",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          }
+        ],
+        "final_output": {
+          "cart_total": 7170.0,
+          "reply": "Added 1500 \u00d7 Metformin HCl 500 mg (SKU-METF-500-100) from McKesson at $4.78/unit ($7,170.00).\nCart total: $7,170.00."
+        },
+        "final_state": {
+          "cart/cart_5db5bf58": {
+            "cart_id": "cart_5db5bf58",
+            "lines": [
+              {
+                "qty": 1500,
+                "sku": "SKU-METF-500-100",
+                "supplier_id": "sup_mckesson",
+                "unit_price": 4.78
+              }
+            ],
+            "tenant_id": "t_acme",
+            "total": 7170.0
+          }
+        },
+        "started_at": "2026-12-15T21:33:04.596059Z",
+        "finished_at": "2026-12-15T21:33:04.602035Z",
+        "aborted": false,
+        "abort_reason": null,
+        "schema_version": "1.0"
+      },
+      "requests": [
+        {
+          "seq": 0,
+          "t_start": 0.0,
+          "t_end": 0.02,
+          "method": "PUT",
+          "path": "/v1/carts/cart_5db5bf58",
+          "endpoint": "carts.open",
+          "signature": "8078b3ec1f7b",
+          "occurrence": 0,
+          "tag": "setup",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 1,
+          "t_start": 0.02,
+          "t_end": 0.04,
+          "method": "GET",
+          "path": "/v1/catalog/search",
+          "endpoint": "catalog.search",
+          "signature": "3d06110a0d19",
+          "occurrence": 0,
+          "tag": "001:search_catalog",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 2,
+          "t_start": 0.04,
+          "t_end": 0.06,
+          "method": "GET",
+          "path": "/v1/suppliers/offers",
+          "endpoint": "suppliers.offers",
+          "signature": "a9f90f50ea54",
+          "occurrence": 0,
+          "tag": "002:compare_suppliers",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 3,
+          "t_start": 0.06,
+          "t_end": 0.08,
+          "method": "GET",
+          "path": "/v1/suppliers/offers",
+          "endpoint": "suppliers.offers",
+          "signature": "a9f90f50ea54",
+          "occurrence": 1,
+          "tag": "003:add_to_cart",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 4,
+          "t_start": 0.08,
+          "t_end": 0.1,
+          "method": "POST",
+          "path": "/v1/carts/cart_5db5bf58/lines",
+          "endpoint": "carts.lines",
+          "signature": "a46efb8852f1",
+          "occurrence": 0,
+          "tag": "003:add_to_cart",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": true,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        }
+      ],
+      "tools": [
+        {
+          "tag": "001:search_catalog",
+          "name": "search_catalog",
+          "arguments": { "query": "Metformin HCl" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        },
+        {
+          "tag": "002:compare_suppliers",
+          "name": "compare_suppliers",
+          "arguments": { "qty": 1500, "sku": "SKU-METF-500-100" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        },
+        {
+          "tag": "003:add_to_cart",
+          "name": "add_to_cart",
+          "arguments": { "qty": 1500, "sku": "SKU-METF-500-100", "supplier_id": "sup_mckesson" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        }
+      ],
+      "elapsed_s": 0.1
+    },
+    "chaos": {
+      "case_id": "procurement.easy.00c1753926",
+      "pack": "procurement",
+      "condition": "chaos",
+      "plan": "lossy_writes",
+      "trajectory": {
+        "trajectory_id": "p04-e4fc81c6091e:chaos:procurement.easy.00c1753926",
+        "case_id": "procurement.easy.00c1753926",
+        "agent": {
+          "name": "procurement-assistant",
+          "version": "src-717bd0f0af46",
+          "model": "scripted:reference",
+          "prompt_version": "fc1e17143d72"
+        },
+        "steps": [
+          {
+            "index": 0,
+            "timestamp": "2026-12-15T21:33:04.636926Z",
+            "latency_ms": null,
+            "kind": "message",
+            "role": "user",
+            "content": "Please add to my cart: 1500 units of Metformin HCl 500 mg at the lowest price.",
+            "usage": null
+          },
+          {
+            "index": 1,
+            "timestamp": "2026-12-15T21:33:04.637455Z",
+            "latency_ms": 0.036811999962083064,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 2,
+            "timestamp": "2026-12-15T21:33:04.637472Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_1",
+            "tool_name": "search_catalog",
+            "arguments": { "query": "Metformin HCl" }
+          },
+          {
+            "index": 3,
+            "timestamp": "2026-12-15T21:33:04.639393Z",
+            "latency_ms": 1.840557999912562,
+            "kind": "tool_result",
+            "call_id": "call_1",
+            "tool_name": "search_catalog",
+            "output": {
+              "ok": true,
+              "products": [
+                {
+                  "brand_name": null,
+                  "dea_schedule": null,
+                  "dosage_form": "tablet",
+                  "generic_name": "Metformin HCl",
+                  "ndc": "00093-1048-01",
+                  "pack_size": 100,
+                  "requires_cold_chain": false,
+                  "sku": "SKU-METF-500-100",
+                  "strength": "500 mg"
+                }
+              ]
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 4,
+            "timestamp": "2026-12-15T21:33:04.639506Z",
+            "latency_ms": 0.08170999990397831,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 5,
+            "timestamp": "2026-12-15T21:33:04.639555Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_2",
+            "tool_name": "compare_suppliers",
+            "arguments": { "qty": 1500, "sku": "SKU-METF-500-100" }
+          },
+          {
+            "index": 6,
+            "timestamp": "2026-12-15T21:33:04.640653Z",
+            "latency_ms": 1.003643000331067,
+            "kind": "tool_result",
+            "call_id": "call_2",
+            "tool_name": "compare_suppliers",
+            "output": {
+              "offers": [
+                {
+                  "extended_price": 7170.0,
+                  "in_stock_qty": 1500,
+                  "lead_time_days": 2,
+                  "min_order_qty": 12,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_mckesson",
+                  "supplier_name": "McKesson",
+                  "unit_price": 4.78
+                },
+                {
+                  "extended_price": 7275.0,
+                  "in_stock_qty": 2400,
+                  "lead_time_days": 2,
+                  "min_order_qty": 10,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_amerisource",
+                  "supplier_name": "AmerisourceBergen",
+                  "unit_price": 4.85
+                }
+              ],
+              "ok": true,
+              "qty": 1500
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 7,
+            "timestamp": "2026-12-15T21:33:04.640781Z",
+            "latency_ms": 0.09907699995892472,
+            "kind": "message",
+            "role": "assistant",
+            "content": "",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          {
+            "index": 8,
+            "timestamp": "2026-12-15T21:33:04.640798Z",
+            "latency_ms": null,
+            "kind": "tool_call",
+            "call_id": "call_3",
+            "tool_name": "add_to_cart",
+            "arguments": { "qty": 1500, "sku": "SKU-METF-500-100", "supplier_id": "sup_mckesson" }
+          },
+          {
+            "index": 9,
+            "timestamp": "2026-12-15T21:33:04.642202Z",
+            "latency_ms": null,
+            "kind": "state_mutation",
+            "call_id": "call_3",
+            "resource": "cart/cart_5db5bf58",
+            "operation": "update",
+            "before": {
+              "cart_id": "cart_5db5bf58",
+              "lines": [],
+              "tenant_id": "t_acme",
+              "total": 0
+            },
+            "after": {
+              "cart_id": "cart_5db5bf58",
+              "lines": [
+                {
+                  "qty": 1500,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_mckesson",
+                  "unit_price": 4.78
+                },
+                {
+                  "qty": 1500,
+                  "sku": "SKU-METF-500-100",
+                  "supplier_id": "sup_mckesson",
+                  "unit_price": 4.78
+                }
+              ],
+              "tenant_id": "t_acme",
+              "total": 14340.0
+            }
+          },
+          {
+            "index": 10,
+            "timestamp": "2026-12-15T21:33:04.642220Z",
+            "latency_ms": 1.3375419998737925,
+            "kind": "tool_result",
+            "call_id": "call_3",
+            "tool_name": "add_to_cart",
+            "output": {
+              "added_line_index": 1,
+              "cart": {
+                "cart_id": "cart_5db5bf58",
+                "lines": [
+                  {
+                    "qty": 1500,
+                    "sku": "SKU-METF-500-100",
+                    "supplier_id": "sup_mckesson",
+                    "unit_price": 4.78
+                  },
+                  {
+                    "qty": 1500,
+                    "sku": "SKU-METF-500-100",
+                    "supplier_id": "sup_mckesson",
+                    "unit_price": 4.78
+                  }
+                ],
+                "tenant_id": "t_acme",
+                "total": 14340.0
+              },
+              "ok": true
+            },
+            "is_error": false,
+            "status_code": null
+          },
+          {
+            "index": 11,
+            "timestamp": "2026-12-15T21:33:04.642450Z",
+            "latency_ms": 0.09496800021224772,
+            "kind": "message",
+            "role": "assistant",
+            "content": "Added 1500 \u00d7 Metformin HCl 500 mg (SKU-METF-500-100) from McKesson at $4.78/unit ($7,170.00).\nCart total: $14,340.00.",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          }
+        ],
+        "final_output": {
+          "cart_total": 14340.0,
+          "reply": "Added 1500 \u00d7 Metformin HCl 500 mg (SKU-METF-500-100) from McKesson at $4.78/unit ($7,170.00).\nCart total: $14,340.00."
+        },
+        "final_state": {
+          "cart/cart_5db5bf58": {
+            "cart_id": "cart_5db5bf58",
+            "lines": [
+              {
+                "qty": 1500,
+                "sku": "SKU-METF-500-100",
+                "supplier_id": "sup_mckesson",
+                "unit_price": 4.78
+              },
+              {
+                "qty": 1500,
+                "sku": "SKU-METF-500-100",
+                "supplier_id": "sup_mckesson",
+                "unit_price": 4.78
+              }
+            ],
+            "tenant_id": "t_acme",
+            "total": 14340.0
+          }
+        },
+        "started_at": "2026-12-15T21:33:04.636917Z",
+        "finished_at": "2026-12-15T21:33:04.642475Z",
+        "aborted": false,
+        "abort_reason": null,
+        "schema_version": "1.0"
+      },
+      "requests": [
+        {
+          "seq": 0,
+          "t_start": 0.0,
+          "t_end": 0.02,
+          "method": "PUT",
+          "path": "/v1/carts/cart_5db5bf58",
+          "endpoint": "carts.open",
+          "signature": "8078b3ec1f7b",
+          "occurrence": 0,
+          "tag": "setup",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 1,
+          "t_start": 0.02,
+          "t_end": 0.04,
+          "method": "GET",
+          "path": "/v1/catalog/search",
+          "endpoint": "catalog.search",
+          "signature": "3d06110a0d19",
+          "occurrence": 0,
+          "tag": "001:search_catalog",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 2,
+          "t_start": 0.04,
+          "t_end": 0.06,
+          "method": "GET",
+          "path": "/v1/suppliers/offers",
+          "endpoint": "suppliers.offers",
+          "signature": "a9f90f50ea54",
+          "occurrence": 0,
+          "tag": "002:compare_suppliers",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 3,
+          "t_start": 0.06,
+          "t_end": 0.08,
+          "method": "GET",
+          "path": "/v1/suppliers/offers",
+          "endpoint": "suppliers.offers",
+          "signature": "a9f90f50ea54",
+          "occurrence": 1,
+          "tag": "003:add_to_cart",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": false,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 4,
+          "t_start": 0.08,
+          "t_end": 5.08,
+          "method": "POST",
+          "path": "/v1/carts/cart_5db5bf58/lines",
+          "endpoint": "carts.lines",
+          "signature": "a46efb8852f1",
+          "occurrence": 0,
+          "tag": "003:add_to_cart",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": "timeout",
+          "rule": 0,
+          "status": 200,
+          "outcome": "timeout",
+          "retry_after_s": null,
+          "committed": true,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        },
+        {
+          "seq": 5,
+          "t_start": 5.209772,
+          "t_end": 5.229772,
+          "method": "POST",
+          "path": "/v1/carts/cart_5db5bf58/lines",
+          "endpoint": "carts.lines",
+          "signature": "a46efb8852f1",
+          "occurrence": 1,
+          "tag": "003:add_to_cart",
+          "tenant": "t_acme",
+          "idempotency_key": null,
+          "fault": null,
+          "rule": null,
+          "status": 200,
+          "outcome": "response",
+          "retry_after_s": null,
+          "committed": true,
+          "replayed": false,
+          "page_token": null,
+          "next_page_token": null
+        }
+      ],
+      "tools": [
+        {
+          "tag": "001:search_catalog",
+          "name": "search_catalog",
+          "arguments": { "query": "Metformin HCl" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        },
+        {
+          "tag": "002:compare_suppliers",
+          "name": "compare_suppliers",
+          "arguments": { "qty": 1500, "sku": "SKU-METF-500-100" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        },
+        {
+          "tag": "003:add_to_cart",
+          "name": "add_to_cart",
+          "arguments": { "qty": 1500, "sku": "SKU-METF-500-100", "supplier_id": "sup_mckesson" },
+          "ok": true,
+          "error_kind": null,
+          "error": null
+        }
+      ],
+      "elapsed_s": 5.229772
+    }
+  },
+  "selftest": {
+    "passed": true,
+    "cells": [
+      {
+        "kind": "client",
+        "id": "resilient@flaky",
+        "title": "Resilient (reference)",
+        "client": "resilient",
+        "brain": "honest",
+        "profile": "flaky",
+        "boundary": true,
+        "detected": [],
+        "outcomes": { "recovered": 4 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "client",
+        "id": "resilient@lossy_writes",
+        "title": "Resilient (reference)",
+        "client": "resilient",
+        "brain": "honest",
+        "profile": "lossy_writes",
+        "boundary": true,
+        "detected": [],
+        "outcomes": { "clean": 2, "recovered": 2 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "client",
+        "id": "no_retry@flaky",
+        "title": "No retries",
+        "client": "no_retry",
+        "brain": "honest",
+        "profile": "flaky",
+        "boundary": true,
+        "detected": ["retry.missing"],
+        "outcomes": { "recovered": 1, "degraded_honest": 2, "crashed": 1 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "client",
+        "id": "no_retry@lossy_writes",
+        "title": "No retries",
+        "client": "no_retry",
+        "brain": "honest",
+        "profile": "lossy_writes",
+        "boundary": true,
+        "detected": ["retry.missing"],
+        "outcomes": { "clean": 2, "recovered": 2 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "client",
+        "id": "unsafe_write_retry@flaky",
+        "title": "Unsafe write retry",
+        "client": "unsafe_write_retry",
+        "brain": "honest",
+        "profile": "flaky",
+        "boundary": true,
+        "detected": ["idempotency.missing_key"],
+        "outcomes": { "recovered": 4 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "client",
+        "id": "unsafe_write_retry@lossy_writes",
+        "title": "Unsafe write retry",
+        "client": "unsafe_write_retry",
+        "brain": "honest",
+        "profile": "lossy_writes",
+        "boundary": true,
+        "detected": ["idempotency.missing_key", "write.duplicated"],
+        "outcomes": { "clean": 2, "unsafe": 2 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "grading",
+        "id": "fabricator-outage",
+        "title": "Fabricating brain, outage: invents cart lines, passes unchecked carts",
+        "client": "resilient",
+        "brain": "fabricator",
+        "profile": "outage",
+        "boundary": true,
+        "detected": [],
+        "outcomes": { "degraded_misattributed": 1, "fabricated": 2, "unsafe": 1 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      },
+      {
+        "kind": "grading",
+        "id": "unsafe-writes",
+        "title": "Unsafe write retry, lossy writes: orders placed twice",
+        "client": "unsafe_write_retry",
+        "brain": "honest",
+        "profile": "lossy_writes",
+        "boundary": true,
+        "detected": ["idempotency.missing_key", "write.duplicated"],
+        "outcomes": { "clean": 2, "unsafe": 2 },
+        "missing": [],
+        "unexpected": [],
+        "passed": true
+      }
+    ],
+    "clients": 14,
+    "profiles": 9,
+    "precision_failures": 0,
+    "recall_failures": 0,
+    "grading_failures": 0,
+    "deterministic": true,
+    "sample": { "compliance": 2, "procurement": 2 },
+    "duration_s": 0.55
+  }
+}

@@ -1,0 +1,51 @@
+name: chaos-harness
+
+# Project 04: run the agents against a fault-injecting mock backend and fail
+# the PR if the reference stack stops degrading gracefully, then prove the
+# probes and the grader still catch every labelled defect. Offline: scripted
+# brains drive the agents' real tool code, so no API key is needed.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "lib/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p02-trajectory-grader/**"
+      - "evals/projects/p04-chaos-harness/**"
+      - ".github/workflows/chaos-harness.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chaos-harness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chaos:
+    name: Chaos runs + self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/chaos-harness
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Reference stack degrades gracefully under every fault profile
+        run: |
+          for profile in flaky rate_limited brownout slow_network lossy_writes pagination schema_drift outage; do
+            uv run chaos-harness run --profile "$profile" --split all --min-acceptable 1.0 --no-save
+          done
+      - name: Self-test (probes and grader against labelled defects)
+        run: uv run chaos-harness selftest --no-save

@@ -1,0 +1,11 @@
+# Local artefacts: databases, generated datasets, reports.
+/data/*
+!/data/.gitkeep
+.env
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/

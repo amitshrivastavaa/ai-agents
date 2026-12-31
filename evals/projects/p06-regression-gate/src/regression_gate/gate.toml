@@ -1,0 +1,40 @@
+# Regression gate policy (Project 06). Changing this file changes what blocks
+# a merge, so it is reviewed like code. Drops are absolute fractions:
+# 0.02 = 2 percentage points.
+
+[gate]
+strict = false
+require_significance = false
+alpha = 0.05
+critical_tags = ["controlled"]
+block_on_critical_regression = true
+max_unreplayable = 0.0
+block_on_drift = []
+block_on_flaky = false
+min_paired = 20
+
+# A case's tool calls are incorrect if it has a finding with one of these
+# prefixes at or above this severity (missing/out-of-order/forbidden/unknown
+# calls, wrong arguments, budget overruns, aborted or crashed runs).
+tool_call_codes = ["tool.", "budget.", "trajectory.", "agent."]
+tool_call_min_severity = "major"
+
+[[gate.rules]]
+metric = "tool_call_accuracy"
+max_drop = 0.02
+action = "block"
+
+[[gate.rules]]
+metric = "pass_rate"
+max_drop = 0.02
+action = "block"
+
+[[gate.rules]]
+metric = "answer_accuracy"
+max_drop = 0.02
+action = "warn"
+
+[[gate.rules]]
+metric = "state_accuracy"
+max_drop = 0.02
+action = "warn"

@@ -1,0 +1,54 @@
+name: exec-sandbox
+
+# Project 11: prove the Docker sandbox is a boundary (22 escape attempts, each
+# with the in-process guard only observing, must all be held by the kernel),
+# then grade the labelled pool of 258 answers by execution and fail if any
+# verdict differs from its label, then run the self-test.
+# Offline: the pool and scripted profiles stand in for a model, so no API key
+# is needed.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/procurement_assistant/**"
+      - "evals/packages/evalkit/**"
+      - "evals/projects/p11-exec-sandbox/**"
+      - ".github/workflows/exec-sandbox.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exec-sandbox-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sandbox:
+    name: Containment + execution grading + self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: evals
+    env:
+      EVALKIT_DATA_DIR: ${{ runner.temp }}/exec-sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: evals/uv.lock
+      - run: uv sync --all-packages --all-extras --frozen
+      - name: Pull the sandbox image
+        run: docker pull python:3.12-slim
+      - name: Which backends work here
+        run: uv run exec-sandbox doctor
+      - name: Escape suite (the kernel must hold all 22 on docker)
+        run: uv run exec-sandbox escapes --backend docker --require-boundary
+      - name: Grade the labelled pool (every verdict must equal its label)
+        run: uv run exec-sandbox run --backend docker --require-labels
+      - name: Self-test
+        run: uv run exec-sandbox selftest --backend docker
